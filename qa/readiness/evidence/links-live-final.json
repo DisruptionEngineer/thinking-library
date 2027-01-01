@@ -1,0 +1,40 @@
+{
+  "base": "https://the-thinking-library.vercel.app",
+  "routesCrawled": 30,
+  "internalUnique": 41,
+  "badInternal": [],
+  "external": [
+    {
+      "href": "https://builduseful.io",
+      "status": 200
+    }
+  ],
+  "mailto": [
+    "mailto:howdy@builduseful.io"
+  ],
+  "anchors": [
+    "#main",
+    "#rules",
+    "#top",
+    "#record-frame",
+    "#record-reversibility",
+    "#record-invert",
+    "#record-crux",
+    "#record-smallest-test",
+    "#record-decide",
+    "#record-review",
+    "#problem",
+    "#bet",
+    "#vocabulary",
+    "#not",
+    "#use",
+    "#lineage",
+    "#prompt",
+    "#when",
+    "#example",
+    "#method",
+    "#watch",
+    "#pairs"
+  ],
+  "targetBlankWithoutNoopener": []
+}

@@ -1,0 +1,10 @@
+
+> thinking-library@1.0.0 preview
+> vite preview
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./src/lib/site" without a file extension (vite.config.ts:3:26). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+Port 4173 is in use, trying another one...
+Port 4174 is in use, trying another one...
+  ➜  Local:   http://127.0.0.1:4175/

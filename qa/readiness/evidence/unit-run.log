@@ -1,0 +1,16 @@
+
+> thinking-library@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/disruptionengineer/Code/thinking-library
+
+ ✓ tests/exports.test.ts (3 tests) 18ms
+ ✓ tests/stack.test.ts (18 tests) 25ms
+ ✓ tests/data.test.ts (10 tests) 27ms
+
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  01:39:29
+   Duration  390ms (import 33%, transform 29%, tests 23%, worker 14%)
+

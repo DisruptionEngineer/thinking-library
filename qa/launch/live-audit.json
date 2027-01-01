@@ -1,0 +1,177 @@
+{
+  "base": "https://the-thinking-library.vercel.app",
+  "startedAt": "2027-01-01T06:29:36.281Z",
+  "checks": {
+    "routes": {
+      "/": {
+        "title": "The Thinking Library — Have a second thought.",
+        "canonical": "https://the-thinking-library.vercel.app/",
+        "ogUrl": "https://the-thinking-library.vercel.app/",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "h1": "Have a second thought.",
+        "overflow": 0,
+        "robots": null
+      },
+      "/library": {
+        "title": "The 24 parts — The Thinking Library",
+        "canonical": "https://the-thinking-library.vercel.app/library",
+        "ogUrl": "https://the-thinking-library.vercel.app/library",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "h1": "All the parts. Pick your job.",
+        "overflow": 0,
+        "robots": null
+      },
+      "/parts/frame": {
+        "title": "Frame: Turn a fog into a choice — The Thinking Library",
+        "canonical": "https://the-thinking-library.vercel.app/parts/frame",
+        "ogUrl": "https://the-thinking-library.vercel.app/parts/frame",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "h1": "Frame",
+        "overflow": 0,
+        "robots": null
+      },
+      "/parts/premortem": {
+        "title": "Premortem: Assume it failed. Write the story — The Thinking Library",
+        "canonical": "https://the-thinking-library.vercel.app/parts/premortem",
+        "ogUrl": "https://the-thinking-library.vercel.app/parts/premortem",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "h1": "Premortem",
+        "overflow": 0,
+        "robots": null
+      },
+      "/stacks": {
+        "title": "Five stacks — The Thinking Library",
+        "canonical": "https://the-thinking-library.vercel.app/stacks",
+        "ogUrl": "https://the-thinking-library.vercel.app/stacks",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "h1": "Five ways through.",
+        "overflow": 0,
+        "robots": null
+      },
+      "/specimen": {
+        "title": "Specimen 001 — Should we hire a full-time designer? — The Thinking Library",
+        "canonical": "https://the-thinking-library.vercel.app/specimen",
+        "ogUrl": "https://the-thinking-library.vercel.app/specimen",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "h1": "Should we hire a full-time designer?",
+        "overflow": 0,
+        "robots": null
+      },
+      "/about": {
+        "title": "About & method — The Thinking Library",
+        "canonical": "https://the-thinking-library.vercel.app/about",
+        "ogUrl": "https://the-thinking-library.vercel.app/about",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "h1": "A library, not a lecture.",
+        "overflow": 0,
+        "robots": null
+      },
+      "/workbench?recipe=one-way-door": {
+        "title": "The workbench — The Thinking Library",
+        "canonical": "https://the-thinking-library.vercel.app/workbench",
+        "ogUrl": "https://the-thinking-library.vercel.app/workbench",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "h1": "Bring the brief. Build the stack.",
+        "overflow": 0,
+        "robots": null
+      }
+    },
+    "notFound": {
+      "h1": "That page isn’t in the library.",
+      "robots": "noindex",
+      "title": "Page not found — The Thinking Library"
+    },
+    "quickGate": {
+      "url": "https://the-thinking-library.vercel.app/workbench",
+      "quickVisible": true,
+      "items": 0,
+      "afterOverrideItems": 7
+    },
+    "recordGate": {
+      "copyDisabledBeforeMove": true,
+      "ruleVisible": true,
+      "copyEnabledAfterMove": true,
+      "ruleGoneAfterMove": true
+    },
+    "librarySearch": 4,
+    "libraryEmpty": true,
+    "mobileOverflow": [
+      {
+        "route": "/",
+        "o": 0
+      },
+      {
+        "route": "/library",
+        "o": 0
+      },
+      {
+        "route": "/parts/frame",
+        "o": 0
+      },
+      {
+        "route": "/parts/premortem",
+        "o": 0
+      },
+      {
+        "route": "/stacks",
+        "o": 0
+      },
+      {
+        "route": "/specimen",
+        "o": 0
+      },
+      {
+        "route": "/about",
+        "o": 0
+      },
+      {
+        "route": "/workbench?recipe=one-way-door",
+        "o": 0
+      }
+    ],
+    "mobileMenu": {
+      "visible": true,
+      "locked": true
+    },
+    "sitemap": {
+      "hasHome": true,
+      "hasPart": true,
+      "count": 30
+    },
+    "og": {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 113913,
+      "png": true
+    },
+    "exports": {
+      "parts": 24,
+      "stacks": 5,
+      "url": "https://the-thinking-library.vercel.app"
+    },
+    "llms": {
+      "hasCanonical": true,
+      "bytes": 7607
+    },
+    "headers": {
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
+      "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+      "cache-control": "public, max-age=0, must-revalidate"
+    },
+    "externalHosts": [],
+    "cookies": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "linkCrawl": {
+      "count": 41,
+      "brokenLinks": []
+    }
+  },
+  "failures": [],
+  "finishedAt": "2027-01-01T06:30:18.040Z",
+  "verdict": "PASS"
+}

@@ -8,6 +8,8 @@ A thinking library, built like a component library: **24 small, typed, reusable 
 
 **Live:** [the-thinking-library.vercel.app](https://the-thinking-library.vercel.app) · **Repo:** [DisruptionEngineer/thinking-library](https://github.com/DisruptionEngineer/thinking-library) · **Readiness:** [READINESS-REVIEW.md](READINESS-REVIEW.md) · **Launch copy:** [docs/linkedin-follow-up.md](docs/linkedin-follow-up.md)
 
+Questions or a part that should exist in Volume 02: [howdy@builduseful.io](mailto:howdy@builduseful.io).
+
 ![The Thinking Library — cover](docs/screenshots/home-desktop.png)
 
 ## The brief, and the two rules

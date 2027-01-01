@@ -1,0 +1,36 @@
+
+Running 26 tests using 1 worker
+
+(node:63492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/26] [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /
+[2/26] [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /library
+[3/26] [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /parts/frame
+[4/26] [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /stacks
+[5/26] [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /specimen
+[6/26] [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /about
+[7/26] [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /workbench?recipe=one-way-door
+[8/26] [chrome] › tests/e2e/a11y.spec.ts:27:3 › accessibility › workbench run, prompt, and record states stay clean
+[9/26] [chrome] › tests/e2e/a11y.spec.ts:58:3 › accessibility › the part picker dialog is labelled and accessible
+[10/26] [chrome] › tests/e2e/site.spec.ts:5:3 › the cover › loads with the headline, the rule band, and all 24 parts in the catalogue
+[11/26] [chrome] › tests/e2e/site.spec.ts:21:3 › the cover › turns a hero brief into a suggested stack in the workbench
+[12/26] [chrome] › tests/e2e/site.spec.ts:39:3 › the library › searches, filters, and opens a part
+[13/26] [chrome] › tests/e2e/site.spec.ts:67:3 › the library › filters by job and clears through the URL-backed controls
+[14/26] [chrome] › tests/e2e/site.spec.ts:78:3 › the library › has a useful empty state and a slash shortcut
+[15/26] [chrome] › tests/e2e/site.spec.ts:96:3 › a part page › shows its spec, copies its prompt, and adds itself to a stack
+[16/26] [chrome] › tests/e2e/site.spec.ts:117:3 › stacks and navigation › lists five stacks and opens one in the workbench
+[17/26] [chrome] › tests/e2e/site.spec.ts:130:3 › stacks and navigation › offers a real 404 route
+[18/26] [chrome] › tests/e2e/workbench.spec.ts:4:3 › the workbench › compiles a stack, runs the worksheet, and builds a thinking record
+[19/26] [chrome] › tests/e2e/workbench.spec.ts:59:3 › the workbench › house rule 01 stops a 15-second question before suggesting a stack
+[20/26] [chrome] › tests/e2e/workbench.spec.ts:76:3 › the workbench › shows the incoming type on each card and flags an end-of-route picker
+[21/26] [chrome] › tests/e2e/workbench.spec.ts:99:3 › the workbench › suggests a route from the brief, then lets the picker add a loose link
+[22/26] [chrome] › tests/e2e/workbench.spec.ts:126:3 › the workbench › reorders, removes, and starts fresh; loose starts are flagged but runnable
+[23/26] [chrome] › tests/e2e/workbench.spec.ts:145:3 › the workbench › copies a share link that restores the brief and stack
+[24/26] [chrome] › tests/e2e/workbench.spec.ts:167:3 › the workbench › adds a first part from the picker on a blank workbench
+(node:63917) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[25/26] [mobile-chrome] › tests/e2e/mobile.spec.ts:14:3 › mobile › no route scrolls sideways at 390px and the menu works
+[26/26] [mobile-chrome] › tests/e2e/mobile.spec.ts:55:3 › mobile › a hero brief and a workbench session work at phone width
+  26 passed (1.2m)

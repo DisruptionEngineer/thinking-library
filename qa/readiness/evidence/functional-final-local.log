@@ -1,0 +1,173 @@
+
+## share_roundtrip.link
+{
+  "link": "http://127.0.0.1:4175/workbench?stack=frame%2Creversibility%2Cinvert%2Ccrux%2Csmallest-test%2Cdecide%2Creview&brief=Should+we+hire+a+full-time+designer%3F&recipe=one-way-door",
+  "keys": [
+    "stack",
+    "brief",
+    "recipe"
+  ],
+  "hasAnswersParam": false,
+  "containsAnswerText": false
+}
+
+## share_roundtrip.fresh_context
+{
+  "stackName": "The One-Way Door",
+  "items": [
+    "Frame",
+    "Reversibility",
+    "Invert",
+    "Crux",
+    "Smallest Test",
+    "Decide",
+    "Review"
+  ],
+  "brief": "Should we hire a full-time designer?",
+  "url": "/workbench",
+  "ls": [
+    "thinking-library.draft.v1"
+  ],
+  "storage": "{\"brief\":\"Should we hire a full-time designer?\",\"stack\":[\"frame\",\"reversibility\",\"invert\",\"crux\",\"smallest-test\",\"decide\",\"review\"],\"answers\":{},\"recipeId\":\"one-way-door\",\"nextMove\":\"\"}",
+  "firstAnswerEmpty": true,
+  "pageErrors": []
+}
+edge case: dupes+invalid
+  done in 616 ms; stack= 2
+edge case: invalid-recipe
+  done in 438 ms; stack= 2
+edge case: mismatched-recipe
+  done in 374 ms; stack= 1
+edge case: valid-recipe-no-stack
+  done in 385 ms; stack= 7
+edge case: added-valid
+  done in 474 ms; stack= 7
+edge case: added-invalid
+  done in 383 ms; stack= 7
+edge case: suggest-empty
+  done in 394 ms; stack= 7
+edge case: view-run-no-stack
+  done in 499 ms; stack= 0
+edge case: view-run-with-stack
+  done in 376 ms; stack= 0
+edge case: huge-brief
+  done in 382 ms; stack= 2
+
+## share_edge_cases
+[
+  {
+    "name": "dupes+invalid",
+    "url": "/workbench",
+    "stack": 2,
+    "briefLen": 10,
+    "runHead": 0,
+    "toast": "STACK LOADED FROM LINK.",
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet",
+    "errs": []
+  },
+  {
+    "name": "invalid-recipe",
+    "url": "/workbench",
+    "stack": 2,
+    "briefLen": 10,
+    "runHead": 0,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet",
+    "errs": []
+  },
+  {
+    "name": "mismatched-recipe",
+    "url": "/workbench",
+    "stack": 1,
+    "briefLen": 8,
+    "runHead": 0,
+    "toast": "STACK LOADED FROM LINK.",
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet",
+    "errs": []
+  },
+  {
+    "name": "valid-recipe-no-stack",
+    "url": "/workbench",
+    "stack": 7,
+    "briefLen": 8,
+    "runHead": 0,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet",
+    "errs": []
+  },
+  {
+    "name": "added-valid",
+    "url": "/workbench",
+    "stack": 7,
+    "briefLen": 8,
+    "runHead": 0,
+    "toast": "CRUX ADDED TO THE END OF YOUR STACK.",
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet",
+    "errs": []
+  },
+  {
+    "name": "added-invalid",
+    "url": "/workbench",
+    "stack": 7,
+    "briefLen": 8,
+    "runHead": 0,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet",
+    "errs": []
+  },
+  {
+    "name": "suggest-empty",
+    "url": "/workbench",
+    "stack": 7,
+    "briefLen": 8,
+    "runHead": 0,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet",
+    "errs": []
+  },
+  {
+    "name": "view-run-no-stack",
+    "url": "/workbench?view=run",
+    "stack": 0,
+    "briefLen": null,
+    "runHead": 1,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | EDIT THE STACK | Your run sheet. |  | Work it through on the page, or copy the compiled prompt into any model. The choice is yours—",
+    "errs": []
+  },
+  {
+    "name": "view-run-with-stack",
+    "url": "/workbench?view=run",
+    "stack": 0,
+    "briefLen": null,
+    "runHead": 1,
+    "toast": "STACK LOADED FROM LINK.",
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | EDIT THE STACK | Your run sheet. |  | Work it through on the page, or copy the compiled prompt into any model. The choice is yours—",
+    "errs": []
+  },
+  {
+    "name": "huge-brief",
+    "url": "/workbench",
+    "stack": 2,
+    "briefLen": 8,
+    "runHead": 0,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet",
+    "errs": []
+  }
+]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /Copy link/i })[22m
+
+    at /Users/disruptionengineer/Code/thinking-library/qa/readiness/audit-functional.mjs:117:55 {
+  log: [ "  - waiting for getByRole('button', { name: /Copy link/i })" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
+EXIT=1

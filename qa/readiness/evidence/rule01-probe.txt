@@ -1,0 +1,12 @@
+GATED  | What should we have for lunch? -> The One-Way Door
+GATED  | Is it raining? -> The One-Way Door
+GATED  | Should I reply to Sam now? -> The One-Way Door
+GATED  | Can I skip the gym today? -> The Stuck Problem
+SUGGEST | What time is it? -> The Stuck Problem
+SUGGEST | What is 2+2? -> The Stuck Problem
+SUGGEST | What day is it? -> The Stuck Problem
+SUGGEST | Who owns this task? -> The Stuck Problem
+SUGGEST | Can you send me the file? -> The Stuck Problem
+SUGGEST | Is the meeting at 3? -> The One-Way Door
+GATED  | What should I have for lunch? -> The One-Way Door
+SUGGEST | What is the capital of France? -> The Stuck Problem

@@ -1,0 +1,841 @@
+
+## share_roundtrip.link
+{
+  "link": "https://the-thinking-library.vercel.app/workbench?stack=frame%2Creversibility%2Cinvert%2Ccrux%2Csmallest-test%2Cdecide%2Creview&brief=Should+we+hire+a+full-time+designer%3F&recipe=one-way-door",
+  "keys": [
+    "stack",
+    "brief",
+    "recipe"
+  ],
+  "hasAnswersParam": false,
+  "containsAnswerText": false
+}
+
+## share_roundtrip.fresh_context
+{
+  "stackName": "The One-Way Door",
+  "items": [
+    "Frame",
+    "Reversibility",
+    "Invert",
+    "Crux",
+    "Smallest Test",
+    "Decide",
+    "Review"
+  ],
+  "brief": "Should we hire a full-time designer?",
+  "url": "/workbench",
+  "ls": [
+    "thinking-library.draft.v1"
+  ],
+  "storage": "{\"brief\":\"Should we hire a full-time designer?\",\"stack\":[\"frame\",\"reversibility\",\"invert\",\"crux\",\"smallest-test\",\"decide\",\"review\"],\"answers\":{},\"recipeId\":\"one-way-door\",\"nextMove\":\"\"}",
+  "firstAnswerEmpty": true,
+  "pageErrors": []
+}
+edge case: dupes+invalid -> 2 items, 942 ms
+edge case: invalid-recipe -> 0 items, 1140 ms
+edge case: mismatched-recipe -> 1 items, 1117 ms
+edge case: valid-recipe-no-stack -> 7 items, 1213 ms
+edge case: added-valid -> 1 items, 1267 ms
+edge case: added-invalid -> 0 items, 1554 ms
+edge case: suggest-empty -> 0 items, 1578 ms
+edge case: view-run-no-stack -> 0 items, 1755 ms
+edge case: view-run-with-stack -> 0 items, 1882 ms
+edge case: brief-alone-ignored -> 0 items, 1956 ms
+edge case: huge-brief-suggest -> 6 items, 2055 ms
+edge case: html-in-brief -> 1 items, 2257 ms
+
+## share_edge_cases
+[
+  {
+    "name": "dupes+invalid",
+    "url": "/workbench",
+    "stack": 2,
+    "briefLen": 10,
+    "runHead": 0,
+    "toast": "STACK LOADED FROM LINK.",
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any mo",
+    "xss": null,
+    "errs": [],
+    "ms": 942
+  },
+  {
+    "name": "invalid-recipe",
+    "url": "/workbench",
+    "stack": 0,
+    "briefLen": 0,
+    "runHead": 0,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any mo",
+    "xss": null,
+    "errs": [],
+    "ms": 1140
+  },
+  {
+    "name": "mismatched-recipe",
+    "url": "/workbench",
+    "stack": 1,
+    "briefLen": 8,
+    "runHead": 0,
+    "toast": "STACK LOADED FROM LINK.",
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any mo",
+    "xss": null,
+    "errs": [],
+    "ms": 1117
+  },
+  {
+    "name": "valid-recipe-no-stack",
+    "url": "/workbench",
+    "stack": 7,
+    "briefLen": 8,
+    "runHead": 0,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any mo",
+    "xss": null,
+    "errs": [],
+    "ms": 1213
+  },
+  {
+    "name": "added-valid",
+    "url": "/workbench",
+    "stack": 1,
+    "briefLen": 0,
+    "runHead": 0,
+    "toast": "CRUX ADDED TO THE END OF YOUR STACK.",
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any mo",
+    "xss": null,
+    "errs": [],
+    "ms": 1267
+  },
+  {
+    "name": "added-invalid",
+    "url": "/workbench",
+    "stack": 0,
+    "briefLen": 0,
+    "runHead": 0,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any mo",
+    "xss": null,
+    "errs": [],
+    "ms": 1554
+  },
+  {
+    "name": "suggest-empty",
+    "url": "/workbench",
+    "stack": 0,
+    "briefLen": 0,
+    "runHead": 0,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any mo",
+    "xss": null,
+    "errs": [],
+    "ms": 1578
+  },
+  {
+    "name": "view-run-no-stack",
+    "url": "/workbench",
+    "stack": 0,
+    "briefLen": 0,
+    "runHead": 0,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any mo",
+    "xss": null,
+    "errs": [],
+    "ms": 1755
+  },
+  {
+    "name": "view-run-with-stack",
+    "url": "/workbench?view=run",
+    "stack": 0,
+    "briefLen": null,
+    "runHead": 1,
+    "toast": "STACK LOADED FROM LINK.",
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | EDIT THE STACK | Your run sheet. |  | Work it through on the page, or copy the compiled prompt into any model. The choice is yours—nothing here calls a",
+    "xss": null,
+    "errs": [],
+    "ms": 1882
+  },
+  {
+    "name": "brief-alone-ignored",
+    "url": "/workbench",
+    "stack": 0,
+    "briefLen": 0,
+    "runHead": 0,
+    "toast": null,
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any mo",
+    "xss": null,
+    "errs": [],
+    "ms": 1956
+  },
+  {
+    "name": "huge-brief-suggest",
+    "url": "/workbench",
+    "stack": 6,
+    "briefLen": 2000,
+    "runHead": 0,
+    "toast": "READS LIKE THE STUCK PROBLEM. STACK SUGGESTED.",
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any mo",
+    "xss": null,
+    "errs": [],
+    "ms": 2055
+  },
+  {
+    "name": "html-in-brief",
+    "url": "/workbench",
+    "stack": 1,
+    "briefLen": 65,
+    "runHead": 0,
+    "toast": "STACK LOADED FROM LINK.",
+    "bodyText": "THE WORKBENCH | DRAFTS STAY IN THIS BROWSER · NO ACCOUNT | START FRESH | Bring the brief. | Build the stack. |  | This page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any mo",
+    "xss": null,
+    "errs": [],
+    "ms": 2257
+  }
+]
+
+## empty_workbench_copy_link
+{
+  "copyLinkPresent": false,
+  "link": null
+}
+
+## persistence
+{
+  "persistedAfterReload": true,
+  "ls": {
+    "keys": [
+      "thinking-library.draft.v1"
+    ],
+    "ss": [],
+    "cookie": "",
+    "draftBytes": 213
+  },
+  "cookies": 0,
+  "corruptDraft": {
+    "h1": "Bring the brief. Build the stack.",
+    "pageErrors": []
+  }
+}
+
+## record
+{
+  "before": {
+    "copyDisabled": true,
+    "mdDisabled": true,
+    "printDisabled": true,
+    "rule": "HOUSE RULE 02\n\nIf it doesn’t change what you do next, it isn’t thinking yet. Name one concrete move in the field below to finish this record."
+  },
+  "after": {
+    "copyDisabled": false,
+    "printDisabled": false,
+    "ruleCount": 0
+  },
+  "download": {
+    "suggestedFilename": "thinking-record-2027-01-01.md",
+    "bytes": 944,
+    "hasBrief": true,
+    "hasAnswer": true,
+    "hasNextMove": true,
+    "head": "# Thinking Record\n\n**Brief:** Our cheapest package eats our week. Should we drop it?\n**Made:** 2027-01-01\n**Stack:** 01 Frame → 02 Subtract → 03 Tradeoff → 04 Say No → 05 Decide → 06 Review\n**Estimated time:** ~22 minute"
+  }
+}
+
+## print
+{
+  "header": "hidden",
+  "footer": "hidden",
+  "record": "visible",
+  "recordTextLen": 523,
+  "docHeight": 1000,
+  "pdfBytes": 35871
+}
+
+## 404
+{
+  "status": 200,
+  "h1": "That page isn’t in the library.",
+  "robots": "noindex",
+  "canonical": "https://the-thinking-library.vercel.app/definitely-not-a-page",
+  "title": "Page not found — The Thinking Library"
+}
+
+## all_routes
+{
+  "count": 31,
+  "rows": [
+    {
+      "route": "/",
+      "title": "The Thinking Library — Have a second thought.",
+      "h1": "Have a second thought.",
+      "canonical": "https://the-thinking-library.vercel.app/",
+      "ogUrl": "https://the-thinking-library.vercel.app/",
+      "descLen": 188,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/library",
+      "title": "The 24 parts — The Thinking Library",
+      "h1": "All the parts. Pick your job.",
+      "canonical": "https://the-thinking-library.vercel.app/library",
+      "ogUrl": "https://the-thinking-library.vercel.app/library",
+      "descLen": 118,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/stacks",
+      "title": "Five stacks — The Thinking Library",
+      "h1": "Five ways through.",
+      "canonical": "https://the-thinking-library.vercel.app/stacks",
+      "ogUrl": "https://the-thinking-library.vercel.app/stacks",
+      "descLen": 137,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/specimen",
+      "title": "Specimen 001 — Should we hire a full-time designer? — The Thinking Library",
+      "h1": "Should we hire a full-time designer?",
+      "canonical": "https://the-thinking-library.vercel.app/specimen",
+      "ogUrl": "https://the-thinking-library.vercel.app/specimen",
+      "descLen": 108,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/about",
+      "title": "About & method — The Thinking Library",
+      "h1": "A library, not a lecture.",
+      "canonical": "https://the-thinking-library.vercel.app/about",
+      "ogUrl": "https://the-thinking-library.vercel.app/about",
+      "descLen": 100,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/workbench",
+      "title": "The workbench — The Thinking Library",
+      "h1": "Bring the brief. Build the stack.",
+      "canonical": "https://the-thinking-library.vercel.app/workbench",
+      "ogUrl": "https://the-thinking-library.vercel.app/workbench",
+      "descLen": 127,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/workbench",
+      "title": "The workbench — The Thinking Library",
+      "h1": "Bring the brief. Build the stack.",
+      "canonical": "https://the-thinking-library.vercel.app/workbench",
+      "ogUrl": "https://the-thinking-library.vercel.app/workbench",
+      "descLen": 127,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/frame",
+      "title": "Frame: Turn a fog into a choice — The Thinking Library",
+      "h1": "Frame",
+      "canonical": "https://the-thinking-library.vercel.app/parts/frame",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/frame",
+      "descLen": 77,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/decompose",
+      "title": "Decompose: Cut along the decision, not the topic — The Thinking Library",
+      "h1": "Decompose",
+      "canonical": "https://the-thinking-library.vercel.app/parts/decompose",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/decompose",
+      "descLen": 95,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/zoom",
+      "title": "Zoom: Change the altitude, change the answer — The Thinking Library",
+      "h1": "Zoom",
+      "canonical": "https://the-thinking-library.vercel.app/parts/zoom",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/zoom",
+      "descLen": 91,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/backcast",
+      "title": "Backcast: Start at done. Work backwards — The Thinking Library",
+      "h1": "Backcast",
+      "canonical": "https://the-thinking-library.vercel.app/parts/backcast",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/backcast",
+      "descLen": 95,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/constrain",
+      "title": "Constrain: Change the rule, not the answer — The Thinking Library",
+      "h1": "Constrain",
+      "canonical": "https://the-thinking-library.vercel.app/parts/constrain",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/constrain",
+      "descLen": 82,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/causal-map",
+      "title": "Causal Map: Draw the machine, not the story — The Thinking Library",
+      "h1": "Causal Map",
+      "canonical": "https://the-thinking-library.vercel.app/parts/causal-map",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/causal-map",
+      "descLen": 94,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/diverge",
+      "title": "Diverge: Make twelve before you keep one — The Thinking Library",
+      "h1": "Diverge",
+      "canonical": "https://the-thinking-library.vercel.app/parts/diverge",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/diverge",
+      "descLen": 70,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/analogy",
+      "title": "Analogy: Steal the answer from another room — The Thinking Library",
+      "h1": "Analogy",
+      "canonical": "https://the-thinking-library.vercel.app/parts/analogy",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/analogy",
+      "descLen": 88,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/invert",
+      "title": "Invert: Ask how to guarantee failure — The Thinking Library",
+      "h1": "Invert",
+      "canonical": "https://the-thinking-library.vercel.app/parts/invert",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/invert",
+      "descLen": 89,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/subtract",
+      "title": "Subtract: Take something away. See what’s left — The Thinking Library",
+      "h1": "Subtract",
+      "canonical": "https://the-thinking-library.vercel.app/parts/subtract",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/subtract",
+      "descLen": 80,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/what-if",
+      "title": "What If: Change one rule of the world — The Thinking Library",
+      "h1": "What If",
+      "canonical": "https://the-thinking-library.vercel.app/parts/what-if",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/what-if",
+      "descLen": 85,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/combine",
+      "title": "Combine: Put two existing things together — The Thinking Library",
+      "h1": "Combine",
+      "canonical": "https://the-thinking-library.vercel.app/parts/combine",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/combine",
+      "descLen": 85,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/premortem",
+      "title": "Premortem: Assume it failed. Write the story — The Thinking Library",
+      "h1": "Premortem",
+      "canonical": "https://the-thinking-library.vercel.app/parts/premortem",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/premortem",
+      "descLen": 85,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/steelman",
+      "title": "Steelman: Make the other side’s best case — The Thinking Library",
+      "h1": "Steelman",
+      "canonical": "https://the-thinking-library.vercel.app/parts/steelman",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/steelman",
+      "descLen": 99,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/base-rate",
+      "title": "Base Rate: Start with what usually happens — The Thinking Library",
+      "h1": "Base Rate",
+      "canonical": "https://the-thinking-library.vercel.app/parts/base-rate",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/base-rate",
+      "descLen": 94,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/falsify",
+      "title": "Falsify: Name the receipt that would change your mind — The Thinking Library",
+      "h1": "Falsify",
+      "canonical": "https://the-thinking-library.vercel.app/parts/falsify",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/falsify",
+      "descLen": 88,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/second-order",
+      "title": "Second-Order: Then what? Then what? — The Thinking Library",
+      "h1": "Second-Order",
+      "canonical": "https://the-thinking-library.vercel.app/parts/second-order",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/second-order",
+      "descLen": 90,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/crux",
+      "title": "Crux: Find the one question that decides it — The Thinking Library",
+      "h1": "Crux",
+      "canonical": "https://the-thinking-library.vercel.app/parts/crux",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/crux",
+      "descLen": 88,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/tradeoff",
+      "title": "Tradeoff: Name the price of the choice — The Thinking Library",
+      "h1": "Tradeoff",
+      "canonical": "https://the-thinking-library.vercel.app/parts/tradeoff",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/tradeoff",
+      "descLen": 97,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/reversibility",
+      "title": "Reversibility: Match the speed to the exit — The Thinking Library",
+      "h1": "Reversibility",
+      "canonical": "https://the-thinking-library.vercel.app/parts/reversibility",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/reversibility",
+      "descLen": 72,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/smallest-test",
+      "title": "Smallest Test: Buy the answer cheaply — The Thinking Library",
+      "h1": "Smallest Test",
+      "canonical": "https://the-thinking-library.vercel.app/parts/smallest-test",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/smallest-test",
+      "descLen": 88,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/say-no",
+      "title": "Say No: Decide what you’re not doing — The Thinking Library",
+      "h1": "Say No",
+      "canonical": "https://the-thinking-library.vercel.app/parts/say-no",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/say-no",
+      "descLen": 77,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/decide",
+      "title": "Decide: Make the call. Leave a receipt — The Thinking Library",
+      "h1": "Decide",
+      "canonical": "https://the-thinking-library.vercel.app/parts/decide",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/decide",
+      "descLen": 85,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    },
+    {
+      "route": "/parts/review",
+      "title": "Review: Book the return trip — The Thinking Library",
+      "h1": "Review",
+      "canonical": "https://the-thinking-library.vercel.app/parts/review",
+      "ogUrl": "https://the-thinking-library.vercel.app/parts/review",
+      "descLen": 91,
+      "h1Count": 1,
+      "imgNoAlt": 0
+    }
+  ],
+  "errors": []
+}
+
+## mobile_overflow
+{
+  "checked": 32,
+  "overflow": []
+}
+
+## perf_home
+{
+  "loadMs": 758,
+  "metrics": {
+    "domContentLoaded": 622,
+    "loadEvent": 740,
+    "fcp": 680,
+    "resources": 10,
+    "transferBytes": 386332,
+    "byType": {
+      "script": {
+        "count": 1,
+        "transfer": 147795
+      },
+      "link": {
+        "count": 1,
+        "transfer": 32900
+      },
+      "css": {
+        "count": 8,
+        "transfer": 205637
+      }
+    },
+    "fontFaces": [
+      {
+        "family": "Archivo Variable",
+        "weight": "100 900",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Archivo Variable",
+        "weight": "100 900",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Archivo Variable",
+        "weight": "100 900",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Archivo Variable",
+        "weight": "100 900",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Instrument Serif",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Instrument Serif",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "Instrument Serif",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "Instrument Serif",
+        "weight": "400",
+        "style": "italic",
+        "status": "unloaded"
+      },
+      {
+        "family": "Instrument Serif",
+        "weight": "400",
+        "style": "italic",
+        "status": "loaded"
+      },
+      {
+        "family": "Instrument Serif",
+        "weight": "400",
+        "style": "italic",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "400",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "400",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "500",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "IBM Plex Mono",
+        "weight": "500",
+        "style": "normal",
+        "status": "unloaded"
+      }
+    ]
+  },
+  "requestCount": 41,
+  "sumContentLength": 203237,
+  "woff2": [
+    {
+      "url": "/assets/archivo-latin-standard-normal-BiZWqQLQ.woff2",
+      "len": 102884
+    },
+    {
+      "url": "/assets/instrument-serif-latin-400-italic-CuPPmNT2.woff2",
+      "len": 21528
+    },
+    {
+      "url": "/assets/ibm-plex-mono-extra-400-normal-Bwu_4jKf.woff2",
+      "len": 6072
+    },
+    {
+      "url": "/assets/archivo-extra-standard-normal-GtrVorfH.woff2",
+      "len": 22208
+    },
+    {
+      "url": "/assets/ibm-plex-mono-latin-400-normal-DTeCSTVy.woff2",
+      "len": 14672
+    },
+    {
+      "url": "/assets/instrument-serif-latin-400-normal-BP8xaIMw.woff2",
+      "len": 20436
+    },
+    {
+      "url": "/assets/ibm-plex-mono-latin-500-normal-drBo8nZk.woff2",
+      "len": 15120
+    }
+  ],
+  "biggest": [
+    {
+      "url": "/assets/archivo-latin-standard-normal-BiZWqQLQ.woff2",
+      "type": "font",
+      "status": 200,
+      "len": 102884
+    },
+    {
+      "url": "/assets/archivo-extra-standard-normal-GtrVorfH.woff2",
+      "type": "font",
+      "status": 200,
+      "len": 22208
+    },
+    {
+      "url": "/assets/instrument-serif-latin-400-italic-CuPPmNT2.woff2",
+      "type": "font",
+      "status": 200,
+      "len": 21528
+    },
+    {
+      "url": "/assets/instrument-serif-latin-400-normal-BP8xaIMw.woff2",
+      "type": "font",
+      "status": 200,
+      "len": 20436
+    },
+    {
+      "url": "/assets/ibm-plex-mono-latin-500-normal-drBo8nZk.woff2",
+      "type": "font",
+      "status": 200,
+      "len": 15120
+    },
+    {
+      "url": "/assets/ibm-plex-mono-latin-400-normal-DTeCSTVy.woff2",
+      "type": "font",
+      "status": 200,
+      "len": 14672
+    },
+    {
+      "url": "/assets/ibm-plex-mono-extra-400-normal-Bwu_4jKf.woff2",
+      "type": "font",
+      "status": 200,
+      "len": 6072
+    },
+    {
+      "url": "/grain.svg",
+      "type": "image",
+      "status": 200,
+      "len": 317
+    }
+  ]
+}
+
+Wrote qa/readiness/evidence/functional-live-final.json
+EXIT=0

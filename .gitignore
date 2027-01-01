@@ -4,6 +4,7 @@ qa/shots
 qa/tmp
 qa/e2e-run*.log
 qa/review/shots
+qa/readiness/tmp-dist
 .DS_Store
 test-results
 playwright-report

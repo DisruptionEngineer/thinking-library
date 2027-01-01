@@ -38,7 +38,7 @@ What’s the decision you keep circling? Tell me in the comments and I’ll run 
 #CriticalThinking #AI #BuildInPublic
 ```
 
-~255 words. No Markdown bold; plain text for LinkedIn.
+~240 words / 1,340 characters. No Markdown bold; plain text for LinkedIn.
 
 ## Link-in-comments version
 

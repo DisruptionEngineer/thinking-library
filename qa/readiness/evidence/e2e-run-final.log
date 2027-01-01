@@ -1,0 +1,84 @@
+
+> thinking-library@1.0.0 test:e2e
+> playwright test
+
+
+Running 26 tests using 1 worker
+
+(node:60696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on / (5.1s)
+  ✓   2 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /library (1.8s)
+  ✓   3 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /parts/frame (1.5s)
+  ✓   4 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /stacks (1.7s)
+  ✓   5 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /specimen (7.4s)
+  ✓   6 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /about (3.0s)
+  ✓   7 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /workbench?recipe=one-way-door (1.6s)
+  ✓   8 [chrome] › tests/e2e/a11y.spec.ts:27:3 › accessibility › workbench run, prompt, and record states stay clean (5.8s)
+  ✓   9 [chrome] › tests/e2e/a11y.spec.ts:58:3 › accessibility › the part picker dialog is labelled and accessible (2.1s)
+  ✓  10 [chrome] › tests/e2e/site.spec.ts:5:3 › the cover › loads with the headline, the rule band, and all 24 parts in the catalogue (594ms)
+  ✓  11 [chrome] › tests/e2e/site.spec.ts:21:3 › the cover › turns a hero brief into a suggested stack in the workbench (1.4s)
+  ✘  12 [chrome] › tests/e2e/site.spec.ts:39:3 › the library › searches, filters, and opens a part (8.2s)
+(node:61060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [chrome] › tests/e2e/site.spec.ts:67:3 › the library › filters by job and clears through the URL-backed controls (962ms)
+  ✓  14 [chrome] › tests/e2e/site.spec.ts:78:3 › the library › has a useful empty state and a slash shortcut (630ms)
+  ✓  15 [chrome] › tests/e2e/site.spec.ts:96:3 › a part page › shows its spec, copies its prompt, and adds itself to a stack (1.2s)
+  ✓  16 [chrome] › tests/e2e/site.spec.ts:117:3 › stacks and navigation › lists five stacks and opens one in the workbench (795ms)
+  ✓  17 [chrome] › tests/e2e/site.spec.ts:130:3 › stacks and navigation › offers a real 404 route (1.7s)
+  ✓  18 [chrome] › tests/e2e/workbench.spec.ts:4:3 › the workbench › compiles a stack, runs the worksheet, and builds a thinking record (7.0s)
+  ✓  19 [chrome] › tests/e2e/workbench.spec.ts:59:3 › the workbench › house rule 01 stops a 15-second question before suggesting a stack (1.2s)
+  ✓  20 [chrome] › tests/e2e/workbench.spec.ts:76:3 › the workbench › shows the incoming type on each card and flags an end-of-route picker (1.8s)
+  ✓  21 [chrome] › tests/e2e/workbench.spec.ts:99:3 › the workbench › suggests a route from the brief, then lets the picker add a loose link (1.2s)
+  ✓  22 [chrome] › tests/e2e/workbench.spec.ts:126:3 › the workbench › reorders, removes, and starts fresh; loose starts are flagged but runnable (748ms)
+  ✓  23 [chrome] › tests/e2e/workbench.spec.ts:145:3 › the workbench › copies a share link that restores the brief and stack (795ms)
+  ✓  24 [chrome] › tests/e2e/workbench.spec.ts:167:3 › the workbench › adds a first part from the picker on a blank workbench (1.2s)
+(node:61147) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [mobile-chrome] › tests/e2e/mobile.spec.ts:14:3 › mobile › no route scrolls sideways at 390px and the menu works (6.2s)
+  ✓  26 [mobile-chrome] › tests/e2e/mobile.spec.ts:55:3 › mobile › a hero brief and a workbench session work at phone width (4.3s)
+
+
+  1) [chrome] › tests/e2e/site.spec.ts:39:3 › the library › searches, filters, and opens a part ────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('meta[property="og:image"]')
+    Expected: "https://the-thinking-library.vercel.app/og.png"
+    Received: "/https://the-thinking-library.vercel.app/og.png"
+    Timeout:  7000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('meta[property="og:image"]') with timeout 7000ms
+      - waiting for locator('meta[property="og:image"]')
+        17 × locator resolved to <meta property="og:image" content="/https://the-thinking-library.vercel.app/og.png"/>
+           - unexpected value "/https://the-thinking-library.vercel.app/og.png"
+
+
+      59 |       `${SITE_URL}/parts/premortem`,
+      60 |     );
+    > 61 |     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+         |                                                             ^
+      62 |       "content",
+      63 |       `${SITE_URL}/og.png`,
+      64 |     );
+        at /Users/disruptionengineer/Code/thinking-library/tests/e2e/site.spec.ts:61:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/site-the-library-searches-filters-and-opens-a-part-chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/site-the-library-searches-filters-and-opens-a-part-chrome/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/site-the-library-searches-filters-and-opens-a-part-chrome/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/site-the-library-searches-filters-and-opens-a-part-chrome/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chrome] › tests/e2e/site.spec.ts:39:3 › the library › searches, filters, and opens a part ─────
+  25 passed (1.2m)
+EXIT=1

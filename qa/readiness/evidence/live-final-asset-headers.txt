@@ -1,0 +1,19 @@
+HTTP/2 200 
+access-control-allow-origin: *
+age: 66
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline; filename="index-Bx8HsNYs.js"
+content-encoding: br
+content-type: application/javascript; charset=utf-8
+date: Fri, 01 Jan 2027 06:30:24 GMT
+etag: W/"d03f2445faf0d4f03ad0cf175fad9bbb"
+last-modified: Fri, 01 Jan 2027 06:29:17 GMT
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-vercel-cache: HIT
+x-vercel-id: cle1::7zln6-1798785024015-35eeb60299ed
+

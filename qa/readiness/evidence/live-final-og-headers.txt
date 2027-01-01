@@ -1,0 +1,20 @@
+HTTP/2 200 
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 12
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline; filename="og.png"
+content-type: image/png
+date: Fri, 01 Jan 2027 06:30:20 GMT
+etag: "7245956a5c52f544c59ae8bdd40ffa67"
+last-modified: Fri, 01 Jan 2027 06:30:07 GMT
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-vercel-cache: HIT
+x-vercel-id: cle1::r7vbq-1798785020279-c6cc6a111dcd
+content-length: 113913
+

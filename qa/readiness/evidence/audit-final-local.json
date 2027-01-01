@@ -1,0 +1,2703 @@
+{
+  "base": "http://127.0.0.1:4175",
+  "label": "final-local",
+  "at": "2027-01-01T06:23:42.209Z",
+  "routes": {
+    "/": {
+      "status": 200,
+      "meta": {
+        "title": "The Thinking Library — Have a second thought.",
+        "description": "Twenty-four small, reusable thinking moves—each with a clear input, a clear output, and a prompt that runs anywhere. Frame a decision, widen your options, test the idea, and make the call.",
+        "canonical": "https://the-thinking-library.vercel.app/",
+        "ogTitle": "The Thinking Library — Have a second thought.",
+        "ogDescription": "Twenty-four small, reusable thinking moves—each with a clear input, a clear output, and a prompt that runs anywhere. Frame a decision, widen your options, test the idea, and make the call.",
+        "ogUrl": "https://the-thinking-library.vercel.app/",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "ogImageWidth": "1200",
+        "ogImageHeight": "630",
+        "ogImageAlt": "The Thinking Library — a component library for the work of thinking. 24 parts, four jobs.",
+        "twitterCard": "summary_large_image",
+        "twitterImage": "https://the-thinking-library.vercel.app/og.png",
+        "robots": null,
+        "h1": [
+          "Have a\nsecond thought."
+        ],
+        "imgsNoAlt": 0,
+        "links": [
+          {
+            "href": "#main",
+            "text": "SKIP TO CONTENT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/",
+            "text": "The Thinking Library\nVOL. 01\n·\n24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "ABOUT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "OR BROWSE ALL 24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#rules",
+            "text": "THE TWO RULES",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/frame",
+            "text": "01\nFrame\nsituation → frame",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/reversibility",
+            "text": "02\nReversibility\nframe → decision",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/invert",
+            "text": "03\nInvert\ndecision → risks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/crux",
+            "text": "04\nCrux\nrisks → question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/smallest-test",
+            "text": "05\nSmallest Test\nquestion → test",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decide",
+            "text": "06\nDecide\ntest → record",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/review",
+            "text": "07\nReview\nrecord → review",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=one-way-door",
+            "text": "OPEN THIS STACK",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "OPEN THE FULL LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "Orient",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/frame",
+            "text": "01\nFrame\nTurn a fog into a choice.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decompose",
+            "text": "02\nDecompose\nCut along the decision, not the topic.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/zoom",
+            "text": "03\nZoom\nChange the altitude, change the answer.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/backcast",
+            "text": "04\nBackcast\nStart at done. Work backwards.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/constrain",
+            "text": "05\nConstrain\nChange the rule, not the answer.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/causal-map",
+            "text": "06\nCausal Map\nDraw the machine, not the story.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=widen",
+            "text": "Widen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/diverge",
+            "text": "07\nDiverge\nMake twelve before you keep one.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/analogy",
+            "text": "08\nAnalogy\nSteal the answer from another room.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/invert",
+            "text": "09\nInvert\nAsk how to guarantee failure.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/subtract",
+            "text": "10\nSubtract\nTake something away. See what’s left.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/what-if",
+            "text": "11\nWhat If\nChange one rule of the world.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/combine",
+            "text": "12\nCombine\nPut two existing things together.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "Test",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/premortem",
+            "text": "13\nPremortem\nAssume it failed. Write the story.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/steelman",
+            "text": "14\nSteelman\nMake the other side’s best case.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/base-rate",
+            "text": "15\nBase Rate\nStart with what usually happens.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/falsify",
+            "text": "16\nFalsify\nName the receipt that would change your mind.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/second-order",
+            "text": "17\nSecond-Order\nThen what? Then what?",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/crux",
+            "text": "18\nCrux\nFind the one question that decides it.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=decide",
+            "text": "Decide",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/tradeoff",
+            "text": "19\nTradeoff\nName the price of the choice.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/reversibility",
+            "text": "20\nReversibility\nMatch the speed to the exit.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/smallest-test",
+            "text": "21\nSmallest Test\nBuy the answer cheaply.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/say-no",
+            "text": "22\nSay No\nDecide what you’re not doing.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decide",
+            "text": "23\nDecide\nMake the call. Leave a receipt.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/review",
+            "text": "24\nReview\nBook the return trip.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/frame",
+            "text": "READ PART 01: FRAME",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "SEARCH ALL 24",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "SEE ALL FIVE STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=one-way-door",
+            "text": "STACK 01\n7 PARTS · ~25 MIN\nThe One-Way Door\n\nFor the decisio",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=stuck-problem",
+            "text": "STACK 02\n6 PARTS · ~30 MIN\nThe Stuck Problem\n\nFor when the s",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=too-good-plan",
+            "text": "STACK 03\n6 PARTS · ~27 MIN\nThe Too-Good Plan\n\nFor the plan e",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=clean-no",
+            "text": "THE CLEAN NO",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=blank-page",
+            "text": "THE BLANK PAGE",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "full library",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "READ THE WHOLE RECORD",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=one-way-door",
+            "text": "RUN THIS STACK ON YOUR BRIEF",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "Orient — find the question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=widen",
+            "text": "Widen — make more options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "Test — try to break it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=decide",
+            "text": "Decide — make the call",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "All 24 parts",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "Five stacks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "The workbench",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "A worked specimen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "About & method",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/llms.txt",
+            "text": "llms.txt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/thinking-library.json",
+            "text": "Library JSON",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "https://builduseful.io",
+            "text": "BuildUseful ↗",
+            "target": "_blank",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "#top",
+            "text": "BACK TO TOP ↑",
+            "target": null,
+            "rel": null
+          }
+        ],
+        "h1count": 1
+      },
+      "externalHosts": [],
+      "requestCount": 11,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "/library": {
+      "status": 200,
+      "meta": {
+        "title": "The 24 parts — The Thinking Library",
+        "description": "Browse all 24 parts of The Thinking Library: small, typed thinking moves for framing, widening, testing, and deciding.",
+        "canonical": "https://the-thinking-library.vercel.app/library",
+        "ogTitle": "The 24 parts — The Thinking Library",
+        "ogDescription": "Browse all 24 parts of The Thinking Library: small, typed thinking moves for framing, widening, testing, and deciding.",
+        "ogUrl": "https://the-thinking-library.vercel.app/library",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "ogImageWidth": "1200",
+        "ogImageHeight": "630",
+        "ogImageAlt": "The Thinking Library — a component library for the work of thinking. 24 parts, four jobs.",
+        "twitterCard": "summary_large_image",
+        "twitterImage": "https://the-thinking-library.vercel.app/og.png",
+        "robots": null,
+        "h1": [
+          "All the parts.\nPick your job."
+        ],
+        "imgsNoAlt": 0,
+        "links": [
+          {
+            "href": "#main",
+            "text": "SKIP TO CONTENT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/",
+            "text": "The Thinking Library\nVOL. 01\n·\n24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "ABOUT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/frame",
+            "text": "PART 01\nORIENT\nFrame\n\nTurn a fog into a choice.\n\nTurn a vagu",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decompose",
+            "text": "PART 02\nORIENT\nDecompose\n\nCut along the decision, not the to",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/zoom",
+            "text": "PART 03\nORIENT\nZoom\n\nChange the altitude, change the answer.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/backcast",
+            "text": "PART 04\nORIENT\nBackcast\n\nStart at done. Work backwards.\n\nDes",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/constrain",
+            "text": "PART 05\nORIENT\nConstrain\n\nChange the rule, not the answer.\n\n",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/causal-map",
+            "text": "PART 06\nORIENT\nCausal Map\n\nDraw the machine, not the story.\n",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/diverge",
+            "text": "PART 07\nWIDEN\nDiverge\n\nMake twelve before you keep one.\n\nGen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/analogy",
+            "text": "PART 08\nWIDEN\nAnalogy\n\nSteal the answer from another room.\n\n",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/invert",
+            "text": "PART 09\nWIDEN\nInvert\n\nAsk how to guarantee failure.\n\nFlip th",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/subtract",
+            "text": "PART 10\nWIDEN\nSubtract\n\nTake something away. See what’s left",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/what-if",
+            "text": "PART 11\nWIDEN\nWhat If\n\nChange one rule of the world.\n\nBend o",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/combine",
+            "text": "PART 12\nWIDEN\nCombine\n\nPut two existing things together.\n\nJo",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/premortem",
+            "text": "PART 13\nTEST\nPremortem\n\nAssume it failed. Write the story.\n\n",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/steelman",
+            "text": "PART 14\nTEST\nSteelman\n\nMake the other side’s best case.\n\nSta",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/base-rate",
+            "text": "PART 15\nTEST\nBase Rate\n\nStart with what usually happens.\n\nFi",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/falsify",
+            "text": "PART 16\nTEST\nFalsify\n\nName the receipt that would change you",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/second-order",
+            "text": "PART 17\nTEST\nSecond-Order\n\nThen what? Then what?\n\nFollow the",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/crux",
+            "text": "PART 18\nTEST\nCrux\n\nFind the one question that decides it.\n\nI",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/tradeoff",
+            "text": "PART 19\nDECIDE\nTradeoff\n\nName the price of the choice.\n\nWrit",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/reversibility",
+            "text": "PART 20\nDECIDE\nReversibility\n\nMatch the speed to the exit.\n\n",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/smallest-test",
+            "text": "PART 21\nDECIDE\nSmallest Test\n\nBuy the answer cheaply.\n\nTurn ",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/say-no",
+            "text": "PART 22\nDECIDE\nSay No\n\nDecide what you’re not doing.\n\nTurn a",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decide",
+            "text": "PART 23\nDECIDE\nDecide\n\nMake the call. Leave a receipt.\n\nComm",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/review",
+            "text": "PART 24\nDECIDE\nReview\n\nBook the return trip.\n\nSet a date and",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "OR BROWSE THE FIVE PREBUILT STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "Orient — find the question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=widen",
+            "text": "Widen — make more options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "Test — try to break it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=decide",
+            "text": "Decide — make the call",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "All 24 parts",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "Five stacks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "The workbench",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "A worked specimen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "About & method",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/llms.txt",
+            "text": "llms.txt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/thinking-library.json",
+            "text": "Library JSON",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "https://builduseful.io",
+            "text": "BuildUseful ↗",
+            "target": "_blank",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "#top",
+            "text": "BACK TO TOP ↑",
+            "target": null,
+            "rel": null
+          }
+        ],
+        "h1count": 1
+      },
+      "externalHosts": [],
+      "requestCount": 10,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "/parts/frame": {
+      "status": 200,
+      "meta": {
+        "title": "Frame: Turn a fog into a choice — The Thinking Library",
+        "description": "Turn a vague worry into one decision with a chooser, a deadline, and a point.",
+        "canonical": "https://the-thinking-library.vercel.app/parts/frame",
+        "ogTitle": "Frame: Turn a fog into a choice — The Thinking Library",
+        "ogDescription": "Turn a vague worry into one decision with a chooser, a deadline, and a point.",
+        "ogUrl": "https://the-thinking-library.vercel.app/parts/frame",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "ogImageWidth": "1200",
+        "ogImageHeight": "630",
+        "ogImageAlt": "The Thinking Library — a component library for the work of thinking. 24 parts, four jobs.",
+        "twitterCard": "summary_large_image",
+        "twitterImage": "https://the-thinking-library.vercel.app/og.png",
+        "robots": null,
+        "h1": [
+          "Frame"
+        ],
+        "imgsNoAlt": 0,
+        "links": [
+          {
+            "href": "#main",
+            "text": "SKIP TO CONTENT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/",
+            "text": "The Thinking Library\nVOL. 01\n·\n24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "ABOUT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "THE LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "ORIENT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#prompt",
+            "text": "SEE THE PROMPT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decompose",
+            "text": "02 / ORIENT\nDecompose\nCut along the decision, not the topic.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/reversibility",
+            "text": "20 / DECIDE\nReversibility\nMatch the speed to the exit.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decide",
+            "text": "23 / DECIDE\nDecide\nMake the call. Leave a receipt.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "BACK TO\nThe Library",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decompose",
+            "text": "NEXT · 02\nDecompose",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#when",
+            "text": "When to use it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#example",
+            "text": "A worked example",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#method",
+            "text": "How to run it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#prompt",
+            "text": "The prompt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#watch",
+            "text": "Where it goes wrong",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#pairs",
+            "text": "Pairs well with",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=one-way-door",
+            "text": "The One-Way Door",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=clean-no",
+            "text": "The Clean No",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=blank-page",
+            "text": "The Blank Page",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "Orient — find the question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=widen",
+            "text": "Widen — make more options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "Test — try to break it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=decide",
+            "text": "Decide — make the call",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "All 24 parts",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "Five stacks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "The workbench",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "A worked specimen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "About & method",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/llms.txt",
+            "text": "llms.txt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/thinking-library.json",
+            "text": "Library JSON",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "https://builduseful.io",
+            "text": "BuildUseful ↗",
+            "target": "_blank",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "#top",
+            "text": "BACK TO TOP ↑",
+            "target": null,
+            "rel": null
+          }
+        ],
+        "h1count": 1
+      },
+      "externalHosts": [],
+      "requestCount": 10,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "/parts/crux": {
+      "status": 200,
+      "meta": {
+        "title": "Crux: Find the one question that decides it — The Thinking Library",
+        "description": "Isolate the single unknown that would most change your answer—and what would resolve it.",
+        "canonical": "https://the-thinking-library.vercel.app/parts/crux",
+        "ogTitle": "Crux: Find the one question that decides it — The Thinking Library",
+        "ogDescription": "Isolate the single unknown that would most change your answer—and what would resolve it.",
+        "ogUrl": "https://the-thinking-library.vercel.app/parts/crux",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "ogImageWidth": "1200",
+        "ogImageHeight": "630",
+        "ogImageAlt": "The Thinking Library — a component library for the work of thinking. 24 parts, four jobs.",
+        "twitterCard": "summary_large_image",
+        "twitterImage": "https://the-thinking-library.vercel.app/og.png",
+        "robots": null,
+        "h1": [
+          "Crux"
+        ],
+        "imgsNoAlt": 0,
+        "links": [
+          {
+            "href": "#main",
+            "text": "SKIP TO CONTENT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/",
+            "text": "The Thinking Library\nVOL. 01\n·\n24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "ABOUT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "THE LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "TEST",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#prompt",
+            "text": "SEE THE PROMPT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/base-rate",
+            "text": "15 / TEST\nBase Rate\nStart with what usually happens.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/falsify",
+            "text": "16 / TEST\nFalsify\nName the receipt that would change your mi",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/smallest-test",
+            "text": "21 / DECIDE\nSmallest Test\nBuy the answer cheaply.",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/second-order",
+            "text": "PREVIOUS · 17\nSecond-Order",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/tradeoff",
+            "text": "NEXT · 19\nTradeoff",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#when",
+            "text": "When to use it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#example",
+            "text": "A worked example",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#method",
+            "text": "How to run it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#prompt",
+            "text": "The prompt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#watch",
+            "text": "Where it goes wrong",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#pairs",
+            "text": "Pairs well with",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=one-way-door",
+            "text": "The One-Way Door",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=stuck-problem",
+            "text": "The Stuck Problem",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=too-good-plan",
+            "text": "The Too-Good Plan",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=blank-page",
+            "text": "The Blank Page",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "Orient — find the question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=widen",
+            "text": "Widen — make more options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "Test — try to break it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=decide",
+            "text": "Decide — make the call",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "All 24 parts",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "Five stacks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "The workbench",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "A worked specimen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "About & method",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/llms.txt",
+            "text": "llms.txt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/thinking-library.json",
+            "text": "Library JSON",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "https://builduseful.io",
+            "text": "BuildUseful ↗",
+            "target": "_blank",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "#top",
+            "text": "BACK TO TOP ↑",
+            "target": null,
+            "rel": null
+          }
+        ],
+        "h1count": 1
+      },
+      "externalHosts": [],
+      "requestCount": 10,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "/stacks": {
+      "status": 200,
+      "meta": {
+        "title": "Five stacks — The Thinking Library",
+        "description": "Five prebuilt sequences of thinking parts: for a one-way door, a stuck problem, a plan that feels too good, a clean no, and a blank page.",
+        "canonical": "https://the-thinking-library.vercel.app/stacks",
+        "ogTitle": "Five stacks — The Thinking Library",
+        "ogDescription": "Five prebuilt sequences of thinking parts: for a one-way door, a stuck problem, a plan that feels too good, a clean no, and a blank page.",
+        "ogUrl": "https://the-thinking-library.vercel.app/stacks",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "ogImageWidth": "1200",
+        "ogImageHeight": "630",
+        "ogImageAlt": "The Thinking Library — a component library for the work of thinking. 24 parts, four jobs.",
+        "twitterCard": "summary_large_image",
+        "twitterImage": "https://the-thinking-library.vercel.app/og.png",
+        "robots": null,
+        "h1": [
+          "Five ways\nthrough."
+        ],
+        "imgsNoAlt": 0,
+        "links": [
+          {
+            "href": "#main",
+            "text": "SKIP TO CONTENT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/",
+            "text": "The Thinking Library\nVOL. 01\n·\n24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "ABOUT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "BUILD YOUR OWN",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "BROWSE THE 24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=one-way-door",
+            "text": "RUN THIS STACK",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "SEE IT WORKED END TO END",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/frame",
+            "text": "01\nFrame\nsituation → frame",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/reversibility",
+            "text": "02\nReversibility\nframe → decision",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/invert",
+            "text": "03\nInvert\ndecision → risks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/crux",
+            "text": "04\nCrux\nrisks → question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/smallest-test",
+            "text": "05\nSmallest Test\nquestion → test",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decide",
+            "text": "06\nDecide\ntest → record",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/review",
+            "text": "07\nReview\nrecord → review",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=stuck-problem",
+            "text": "RUN THIS STACK",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decompose",
+            "text": "01\nDecompose\nsituation → map",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/causal-map",
+            "text": "02\nCausal Map\nmap → map",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/constrain",
+            "text": "03\nConstrain\nmap → options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/diverge",
+            "text": "04\nDiverge\noptions → options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/crux",
+            "text": "05\nCrux\noptions → question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/smallest-test",
+            "text": "06\nSmallest Test\nquestion → test",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=too-good-plan",
+            "text": "RUN THIS STACK",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/premortem",
+            "text": "01\nPremortem\nsituation → risks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/crux",
+            "text": "02\nCrux\nrisks → question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/base-rate",
+            "text": "03\nBase Rate\nquestion → evidence",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/falsify",
+            "text": "04\nFalsify\nevidence → test",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decide",
+            "text": "05\nDecide\ntest → record",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/review",
+            "text": "06\nReview\nrecord → review",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=clean-no",
+            "text": "RUN THIS STACK",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/frame",
+            "text": "01\nFrame\nsituation → frame",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/subtract",
+            "text": "02\nSubtract\nframe → options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/tradeoff",
+            "text": "03\nTradeoff\noptions → tradeoff",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/say-no",
+            "text": "04\nSay No\ntradeoff → decision",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decide",
+            "text": "05\nDecide\ndecision → record",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/review",
+            "text": "06\nReview\nrecord → review",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=blank-page",
+            "text": "RUN THIS STACK",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/frame",
+            "text": "01\nFrame\nsituation → frame",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/analogy",
+            "text": "02\nAnalogy\nframe → options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/what-if",
+            "text": "03\nWhat If\noptions → options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/diverge",
+            "text": "04\nDiverge\noptions → options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/crux",
+            "text": "05\nCrux\noptions → question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/smallest-test",
+            "text": "06\nSmallest Test\nquestion → test",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "Orient — find the question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=widen",
+            "text": "Widen — make more options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "Test — try to break it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=decide",
+            "text": "Decide — make the call",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "All 24 parts",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "Five stacks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "The workbench",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "A worked specimen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "About & method",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/llms.txt",
+            "text": "llms.txt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/thinking-library.json",
+            "text": "Library JSON",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "https://builduseful.io",
+            "text": "BuildUseful ↗",
+            "target": "_blank",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "#top",
+            "text": "BACK TO TOP ↑",
+            "target": null,
+            "rel": null
+          }
+        ],
+        "h1count": 1
+      },
+      "externalHosts": [],
+      "requestCount": 10,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "/specimen": {
+      "status": 200,
+      "meta": {
+        "title": "Specimen 001 — Should we hire a full-time designer? — The Thinking Library",
+        "description": "A complete Thinking Record, worked end to end with the One-Way Door stack: seven parts, one brief, one call.",
+        "canonical": "https://the-thinking-library.vercel.app/specimen",
+        "ogTitle": "Specimen 001 — Should we hire a full-time designer? — The Thinking Library",
+        "ogDescription": "A complete Thinking Record, worked end to end with the One-Way Door stack: seven parts, one brief, one call.",
+        "ogUrl": "https://the-thinking-library.vercel.app/specimen",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "ogImageWidth": "1200",
+        "ogImageHeight": "630",
+        "ogImageAlt": "The Thinking Library — a component library for the work of thinking. 24 parts, four jobs.",
+        "twitterCard": "summary_large_image",
+        "twitterImage": "https://the-thinking-library.vercel.app/og.png",
+        "robots": null,
+        "h1": [
+          "Should we hire a full-time designer?"
+        ],
+        "imgsNoAlt": 0,
+        "links": [
+          {
+            "href": "#main",
+            "text": "SKIP TO CONTENT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/",
+            "text": "The Thinking Library\nVOL. 01\n·\n24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "ABOUT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=one-way-door",
+            "text": "RUN THIS STACK ON YOUR BRIEF",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#record-frame",
+            "text": "01\nFrame",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#record-reversibility",
+            "text": "02\nReversibility",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#record-invert",
+            "text": "03\nInvert",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#record-crux",
+            "text": "04\nCrux",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#record-smallest-test",
+            "text": "05\nSmallest Test",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#record-decide",
+            "text": "06\nDecide",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#record-review",
+            "text": "07\nReview",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/frame",
+            "text": "Read the part: Frame",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/reversibility",
+            "text": "Read the part: Reversibility",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/invert",
+            "text": "Read the part: Invert",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/crux",
+            "text": "Read the part: Crux",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/smallest-test",
+            "text": "Read the part: Smallest Test",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decide",
+            "text": "Read the part: Decide",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/review",
+            "text": "Read the part: Review",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench?recipe=one-way-door",
+            "text": "RUN THE ONE-WAY DOOR",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "ALL FIVE STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "Orient — find the question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=widen",
+            "text": "Widen — make more options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "Test — try to break it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=decide",
+            "text": "Decide — make the call",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "All 24 parts",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "Five stacks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "The workbench",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "A worked specimen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "About & method",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/llms.txt",
+            "text": "llms.txt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/thinking-library.json",
+            "text": "Library JSON",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "https://builduseful.io",
+            "text": "BuildUseful ↗",
+            "target": "_blank",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "#top",
+            "text": "BACK TO TOP ↑",
+            "target": null,
+            "rel": null
+          }
+        ],
+        "h1count": 1
+      },
+      "externalHosts": [],
+      "requestCount": 11,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "/about": {
+      "status": 200,
+      "meta": {
+        "title": "About & method — The Thinking Library",
+        "description": "Why The Thinking Library exists, how the parts work, the two rules, and where these moves come from.",
+        "canonical": "https://the-thinking-library.vercel.app/about",
+        "ogTitle": "About & method — The Thinking Library",
+        "ogDescription": "Why The Thinking Library exists, how the parts work, the two rules, and where these moves come from.",
+        "ogUrl": "https://the-thinking-library.vercel.app/about",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "ogImageWidth": "1200",
+        "ogImageHeight": "630",
+        "ogImageAlt": "The Thinking Library — a component library for the work of thinking. 24 parts, four jobs.",
+        "twitterCard": "summary_large_image",
+        "twitterImage": "https://the-thinking-library.vercel.app/og.png",
+        "robots": null,
+        "h1": [
+          "A library,\nnot a lecture."
+        ],
+        "imgsNoAlt": 0,
+        "links": [
+          {
+            "href": "#main",
+            "text": "SKIP TO CONTENT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/",
+            "text": "The Thinking Library\nVOL. 01\n·\n24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "ABOUT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "READ THE PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "TRY THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#problem",
+            "text": "01\nThe problem",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#bet",
+            "text": "02\nThe bet",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#vocabulary",
+            "text": "03\nThe vocabulary",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#rules",
+            "text": "04\nThe two rules",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#not",
+            "text": "05\nWhat this is not",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#use",
+            "text": "06\nHow to use it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "#lineage",
+            "text": "07\nLineage & colophon",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "TAKE SOMETHING TO THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "OR JUST BROWSE THE PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "https://builduseful.io",
+            "text": "BuildUseful ↗",
+            "target": "_blank",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "/llms.txt",
+            "text": "llms.txt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/thinking-library.json",
+            "text": "Library JSON",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "mailto:howdy@builduseful.io",
+            "text": "howdy@builduseful.io",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "Orient — find the question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=widen",
+            "text": "Widen — make more options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "Test — try to break it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=decide",
+            "text": "Decide — make the call",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "All 24 parts",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "Five stacks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "The workbench",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "A worked specimen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "About & method",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/llms.txt",
+            "text": "llms.txt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/thinking-library.json",
+            "text": "Library JSON",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "https://builduseful.io",
+            "text": "BuildUseful ↗",
+            "target": "_blank",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "#top",
+            "text": "BACK TO TOP ↑",
+            "target": null,
+            "rel": null
+          }
+        ],
+        "h1count": 1
+      },
+      "externalHosts": [],
+      "requestCount": 9,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "/workbench": {
+      "status": 200,
+      "meta": {
+        "title": "The workbench — The Thinking Library",
+        "description": "Bring a brief, build a stack from the 24 thinking parts, and compile a run sheet you can use with any model or fill in by hand.",
+        "canonical": "https://the-thinking-library.vercel.app/workbench",
+        "ogTitle": "The workbench — The Thinking Library",
+        "ogDescription": "Bring a brief, build a stack from the 24 thinking parts, and compile a run sheet you can use with any model or fill in by hand.",
+        "ogUrl": "https://the-thinking-library.vercel.app/workbench",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "ogImageWidth": "1200",
+        "ogImageHeight": "630",
+        "ogImageAlt": "The Thinking Library — a component library for the work of thinking. 24 parts, four jobs.",
+        "twitterCard": "summary_large_image",
+        "twitterImage": "https://the-thinking-library.vercel.app/og.png",
+        "robots": null,
+        "h1": [
+          "Bring the brief.\nBuild the stack."
+        ],
+        "imgsNoAlt": 0,
+        "links": [
+          {
+            "href": "#main",
+            "text": "SKIP TO CONTENT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/",
+            "text": "The Thinking Library\nVOL. 01\n·\n24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "ABOUT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "OR READ THE 24 SPECS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "Orient — find the question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=widen",
+            "text": "Widen — make more options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "Test — try to break it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=decide",
+            "text": "Decide — make the call",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "All 24 parts",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "Five stacks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "The workbench",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "A worked specimen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "About & method",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/llms.txt",
+            "text": "llms.txt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/thinking-library.json",
+            "text": "Library JSON",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "https://builduseful.io",
+            "text": "BuildUseful ↗",
+            "target": "_blank",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "#top",
+            "text": "BACK TO TOP ↑",
+            "target": null,
+            "rel": null
+          }
+        ],
+        "h1count": 1
+      },
+      "externalHosts": [],
+      "requestCount": 9,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "/workbench?recipe=one-way-door": {
+      "status": 200,
+      "meta": {
+        "title": "The workbench — The Thinking Library",
+        "description": "Bring a brief, build a stack from the 24 thinking parts, and compile a run sheet you can use with any model or fill in by hand.",
+        "canonical": "https://the-thinking-library.vercel.app/workbench",
+        "ogTitle": "The workbench — The Thinking Library",
+        "ogDescription": "Bring a brief, build a stack from the 24 thinking parts, and compile a run sheet you can use with any model or fill in by hand.",
+        "ogUrl": "https://the-thinking-library.vercel.app/workbench",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "ogImageWidth": "1200",
+        "ogImageHeight": "630",
+        "ogImageAlt": "The Thinking Library — a component library for the work of thinking. 24 parts, four jobs.",
+        "twitterCard": "summary_large_image",
+        "twitterImage": "https://the-thinking-library.vercel.app/og.png",
+        "robots": null,
+        "h1": [
+          "Bring the brief.\nBuild the stack."
+        ],
+        "imgsNoAlt": 0,
+        "links": [
+          {
+            "href": "#main",
+            "text": "SKIP TO CONTENT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/",
+            "text": "The Thinking Library\nVOL. 01\n·\n24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "ABOUT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/frame",
+            "text": "",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/frame",
+            "text": "Frame",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/reversibility",
+            "text": "",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/reversibility",
+            "text": "Reversibility",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/invert",
+            "text": "",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/invert",
+            "text": "Invert",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/crux",
+            "text": "",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/crux",
+            "text": "Crux",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/smallest-test",
+            "text": "",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/smallest-test",
+            "text": "Smallest Test",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decide",
+            "text": "",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/decide",
+            "text": "Decide",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/review",
+            "text": "",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/parts/review",
+            "text": "Review",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "Orient — find the question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=widen",
+            "text": "Widen — make more options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "Test — try to break it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=decide",
+            "text": "Decide — make the call",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "All 24 parts",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "Five stacks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "The workbench",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "A worked specimen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "About & method",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/llms.txt",
+            "text": "llms.txt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/thinking-library.json",
+            "text": "Library JSON",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "https://builduseful.io",
+            "text": "BuildUseful ↗",
+            "target": "_blank",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "#top",
+            "text": "BACK TO TOP ↑",
+            "target": null,
+            "rel": null
+          }
+        ],
+        "h1count": 1
+      },
+      "externalHosts": [],
+      "requestCount": 10,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "/not-a-real-page": {
+      "status": 200,
+      "meta": {
+        "title": "Page not found — The Thinking Library",
+        "description": "Twenty-four small, reusable thinking moves—each with a clear input, a clear output, and a prompt that runs anywhere. Frame a decision, widen your options, test the idea, and make the call.",
+        "canonical": "https://the-thinking-library.vercel.app/not-a-real-page",
+        "ogTitle": "Page not found — The Thinking Library",
+        "ogDescription": "Twenty-four small, reusable thinking moves—each with a clear input, a clear output, and a prompt that runs anywhere. Frame a decision, widen your options, test the idea, and make the call.",
+        "ogUrl": "https://the-thinking-library.vercel.app/not-a-real-page",
+        "ogImage": "https://the-thinking-library.vercel.app/og.png",
+        "ogImageWidth": "1200",
+        "ogImageHeight": "630",
+        "ogImageAlt": "The Thinking Library — a component library for the work of thinking. 24 parts, four jobs.",
+        "twitterCard": "summary_large_image",
+        "twitterImage": "https://the-thinking-library.vercel.app/og.png",
+        "robots": "noindex",
+        "h1": [
+          "That page isn’t\nin the library."
+        ],
+        "imgsNoAlt": 0,
+        "links": [
+          {
+            "href": "#main",
+            "text": "SKIP TO CONTENT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/",
+            "text": "The Thinking Library\nVOL. 01\n·\n24 PARTS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "STACKS",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "ABOUT",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "BROWSE THE LIBRARY",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/",
+            "text": "BACK TO THE COVER",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "OPEN THE WORKBENCH",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=orient",
+            "text": "Orient — find the question",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=widen",
+            "text": "Widen — make more options",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=test",
+            "text": "Test — try to break it",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library?family=decide",
+            "text": "Decide — make the call",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/library",
+            "text": "All 24 parts",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/stacks",
+            "text": "Five stacks",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/workbench",
+            "text": "The workbench",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/specimen",
+            "text": "A worked specimen",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/about",
+            "text": "About & method",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/llms.txt",
+            "text": "llms.txt",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "/thinking-library.json",
+            "text": "Library JSON",
+            "target": null,
+            "rel": null
+          },
+          {
+            "href": "https://builduseful.io",
+            "text": "BuildUseful ↗",
+            "target": "_blank",
+            "rel": "noreferrer"
+          },
+          {
+            "href": "#top",
+            "text": "BACK TO TOP ↑",
+            "target": null,
+            "rel": null
+          }
+        ],
+        "h1count": 1
+      },
+      "externalHosts": [],
+      "requestCount": 9,
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  }
+}

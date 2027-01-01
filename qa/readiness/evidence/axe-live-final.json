@@ -1,0 +1,18 @@
+{
+  "base": "https://the-thinking-library.vercel.app",
+  "at": "2027-01-01T06:33:23.595Z",
+  "routes": {
+    "/": [],
+    "/library": [],
+    "/parts/frame": [],
+    "/stacks": [],
+    "/specimen": [],
+    "/about": [],
+    "/workbench": [],
+    "/no-such-page": [],
+    "workbench:worksheet": [],
+    "workbench:prompt": [],
+    "workbench:record": [],
+    "mobile:/": []
+  }
+}
