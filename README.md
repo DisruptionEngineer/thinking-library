@@ -6,7 +6,7 @@ A thinking library, built like a component library: **24 small, typed, reusable 
 
 > A framework tells you what to think about. A part gives you something to do.
 
-**Live:** [the-thinking-library.vercel.app](https://the-thinking-library.vercel.app) · **Readiness:** [READINESS-REVIEW.md](READINESS-REVIEW.md) · **Launch copy:** [docs/linkedin-follow-up.md](docs/linkedin-follow-up.md)
+**Live:** [the-thinking-library.vercel.app](https://the-thinking-library.vercel.app) · **Repo:** [DisruptionEngineer/thinking-library](https://github.com/DisruptionEngineer/thinking-library) · **Readiness:** [READINESS-REVIEW.md](READINESS-REVIEW.md) · **Launch copy:** [docs/linkedin-follow-up.md](docs/linkedin-follow-up.md)
 
 ![The Thinking Library — cover](docs/screenshots/home-desktop.png)
 
@@ -199,4 +199,4 @@ The two rules came in with the brief. Rule 02 arrived blank; we wrote the line w
 
 Set in Instrument Serif, Archivo and IBM Plex Mono. Built with Vite, React and TypeScript. A BuildUseful project: thinking is the product; the software is proof.
 
-Code and copy: MIT, 2026, BuildUseful. Copy freely.
+Code and copy: MIT, 2026–2027, BuildUseful. Copy freely.

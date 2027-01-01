@@ -1,0 +1,24 @@
+My last post was about better prompts starting with better thinking. I meant it.
+
+But I left you with a slogan and no tools.
+
+So I built The Thinking Library: 24 small, reusable moves for the work before the prompt. Four jobs — Orient, Widen, Test, Decide. Each part has a typed input, a typed output, a method, a worked example, and a prompt you can run anywhere. Chain them into a stack.
+
+The premise is a component library, not a framework. A framework tells you what to think about. A part gives you something to do.
+
+The build brief arrived with two rules:
+
+01 — If a human could answer it within 15 seconds, answer it and proceed.
+02 — [blank]
+
+I filled in the blank: “If it doesn’t change what you do next, it isn’t thinking yet.”
+
+Then I made the site obey both. Ask it what to have for lunch and it refuses to recommend a 7-part stack. Write a Thinking Record without a next move and it stays a draft — copy, download and print are locked until you name one concrete action.
+
+24 parts. Five stacks. One worked specimen. No account, no chatbot, no tracking. It doesn’t think for you; it gives the thought somewhere to go.
+
+Bring a decision you’re sitting on: https://the-thinking-library.vercel.app
+
+What’s the decision you keep circling? Tell me in the comments and I’ll run it through a stack.
+
+#CriticalThinking #AI #BuildInPublic

@@ -40,8 +40,20 @@ export function usePageMeta(
     setMeta("name", "twitter:title", pageTitle);
     setMeta("name", "twitter:description", pageDescription);
 
+    let origin = SITE_URL;
+    try {
+      const canonicalHref = document
+        .querySelector<HTMLLinkElement>('link[rel="canonical"]')
+        ?.getAttribute("href");
+      if (canonicalHref) origin = new URL(canonicalHref).origin;
+    } catch {
+      // keep the production default
+    }
+    setMeta("property", "og:image", `${origin}/og.png`);
+    setMeta("name", "twitter:image", `${origin}/og.png`);
+
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
-    const canonical = `${SITE_URL}${path === "/" ? "/" : path}`;
+    const canonical = `${origin}${path === "/" ? "/" : path}`;
     setCanonical(canonical);
     setMeta("property", "og:url", canonical);
 

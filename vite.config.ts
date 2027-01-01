@@ -6,9 +6,12 @@ import { SITE_URL } from "./src/lib/site";
 function siteUrlMeta(): Plugin {
   return {
     name: "site-url-meta",
-    transformIndexHtml(html) {
-      const origin = (process.env.SITE_URL ?? SITE_URL).replace(/\/$/, "");
-      return html.replaceAll("__SITE_URL__", origin);
+    transformIndexHtml: {
+      order: "pre",
+      handler(html) {
+        const origin = (process.env.SITE_URL ?? SITE_URL).replace(/\/$/, "");
+        return html.replaceAll("__SITE_URL__", origin);
+      },
     },
   };
 }
