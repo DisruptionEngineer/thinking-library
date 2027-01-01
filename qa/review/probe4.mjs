@@ -1,0 +1,13 @@
+import { chromium } from "/Users/disruptionengineer/Code/thinking-library/node_modules/@playwright/test/index.mjs";
+const b=await chromium.launch();
+const ctx=await b.newContext({viewport:{width:1440,height:1000}});
+const p=await ctx.newPage();
+await p.goto("http://127.0.0.1:5173/workbench",{waitUntil:"domcontentloaded"});
+await p.waitForTimeout(900);
+await p.locator("#wb-brief").fill("What should we have for lunch?");
+await p.waitForTimeout(500);
+await p.locator(".wb-suggest").scrollIntoViewIfNeeded();
+await p.waitForTimeout(400);
+await p.screenshot({path:"/Users/disruptionengineer/Code/thinking-library/qa/review/shots/desk-wb-lunch-suggest.png"});
+console.log(await p.locator(".wb-suggest").innerText());
+await b.close();

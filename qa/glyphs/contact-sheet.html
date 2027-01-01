@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Thinking Library — Part Glyph Specimen</title>
+<style>
+  @font-face { font-family:"Instrument Serif"; src:url("../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:block; }
+  @font-face { font-family:"Instrument Serif"; src:url("../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:block; }
+  @font-face { font-family:"Archivo Variable"; src:url("../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2") format("woff2"); font-weight:100 900; font-style:normal; font-display:block; }
+  @font-face { font-family:"IBM Plex Mono"; src:url("../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight:400; font-style:normal; font-display:block; }
+  @font-face { font-family:"IBM Plex Mono"; src:url("../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight:500; font-style:normal; font-display:block; }
+
+  :root {
+    --paper:#f2eee2; --paper-2:#eae4d3; --paper-3:#e3dccb; --white:#fbf9f3;
+    --ink:#151510; --ink-2:#2b2a23; --muted:#6c6759;
+    --hair:rgba(21,21,16,.16); --hair-2:rgba(21,21,16,.34);
+    --blue:#1d3fd8; --blue-soft:#e7e9fb;
+    --orange:#ef4a1a; --orange-soft:#fbe8e0;
+    --green:#0d6b46; --green-soft:#e0efe6;
+    --violet:#6b2db6; --violet-soft:#ece3f7;
+    --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+    --sans:"Archivo Variable","Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  * { box-sizing:border-box; }
+  html { background:var(--paper); }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:14px; line-height:1.45; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  h1,h2,h3,p { margin:0; }
+  svg { display:block; }
+  .mono { font-family:var(--mono); }
+  .page { max-width:1600px; margin:0 auto; }
+  .reg { width:22px; height:22px; opacity:.5; }
+
+  /* ---- Masthead ---- */
+  .masthead { background:var(--ink); color:var(--paper); padding:24px 44px 46px; position:relative; overflow:hidden; }
+  .masthead .reg { position:absolute; color:var(--paper); opacity:.45; }
+  .masthead .reg--tl { top:18px; left:16px; }
+  .masthead .reg--tr { top:18px; right:16px; }
+  .masthead .reg--bl { bottom:18px; left:16px; }
+  .masthead .reg--br { bottom:18px; right:16px; }
+  .masthead__top { display:flex; justify-content:space-between; gap:16px; padding:0 26px; font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:rgba(242,238,226,.62); }
+  .masthead__main { display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:40px; align-items:end; padding:58px 26px 0; }
+  .eyebrow { font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--paper); }
+  .eyebrow b { color:var(--orange); font-weight:500; }
+  h1 { font-family:var(--serif); font-weight:400; font-size:112px; line-height:.86; letter-spacing:-.025em; margin:18px 0 0 -4px; }
+  h1 .dot { color:var(--orange); }
+  .lede { max-width:34em; margin-top:22px; font-size:16.5px; line-height:1.5; color:rgba(242,238,226,.82); }
+  .specs { list-style:none; margin:0 0 6px; padding:0; border-top:1px solid rgba(242,238,226,.32); }
+  .specs li { display:flex; justify-content:space-between; gap:16px; padding:9px 0; border-bottom:1px solid rgba(242,238,226,.16); font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; }
+  .specs li span:first-child { color:rgba(242,238,226,.5); }
+  .specs li span:last-child { color:var(--paper); }
+  .famkey { display:flex; gap:16px; margin-top:20px; padding:0 26px; }
+  .famkey .key { display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:rgba(242,238,226,.74); }
+  .key i { width:9px; height:9px; background:var(--fc); border-radius:50%; display:inline-block; }
+  .key em { font-style:normal; color:rgba(242,238,226,.4); letter-spacing:.02em; }
+
+  /* ---- Section chrome ---- */
+  section.block { padding:46px 44px 54px; }
+  .sec-head { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; border-top:2px solid var(--ink); padding-top:13px; margin-bottom:24px; }
+  .sec-kicker { font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .sec-kicker b { color:var(--ink); font-weight:500; }
+  .sec-title { font-family:var(--serif); font-weight:400; font-size:46px; line-height:1; letter-spacing:-.012em; margin-top:5px; }
+  .sec-note { max-width:38ch; font-size:12.5px; line-height:1.45; color:var(--muted); text-align:right; }
+  .sec-note b { color:var(--ink); font-weight:600; }
+
+  /* ---- 01 Contact sheet ---- */
+  .family { display:grid; grid-template-columns:150px minmax(0,1fr); gap:28px; border-top:1px solid var(--hair-2); padding:20px 0 24px; }
+  .family:first-of-type { border-top:0; }
+  .family-rail { position:relative; padding-right:16px; }
+  .family-no { font-size:10px; letter-spacing:.08em; color:var(--muted); display:block; }
+  .family-no i { font-style:normal; opacity:.55; }
+  .family-name { font-family:var(--serif); font-weight:400; font-size:42px; line-height:1; color:var(--fc); margin-top:8px; letter-spacing:-.01em; }
+  .family-job { font-size:9px; letter-spacing:.07em; line-height:1.45; text-transform:uppercase; color:var(--muted); margin-top:8px; max-width:15ch; }
+  .family-swatch { display:block; width:32px; height:5px; background:var(--fc); margin-top:14px; }
+  .family-cells { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px 18px; }
+  .cell { border-left:1px solid var(--hair); padding:2px 0 6px 12px; display:flex; flex-direction:column; min-height:134px; }
+  .cell-top { display:flex; justify-content:space-between; font-size:9.5px; letter-spacing:.07em; color:var(--muted); text-transform:uppercase; }
+  .cell-glyph { height:66px; display:flex; align-items:center; margin:4px 0 2px; }
+  .cell-small { display:flex; align-items:center; gap:8px; margin-top:auto; }
+  .cell-glyph22 { flex:0 0 22px; height:22px; display:block; }
+  .cell-name { font-size:13px; font-weight:610; letter-spacing:-.012em; line-height:1.1; }
+
+  /* ---- 02 Working sizes ---- */
+  .ramp { padding:26px 44px 46px; }
+  .ramp__row { display:grid; grid-template-columns:118px minmax(0,1fr); align-items:center; gap:20px; border-top:1px solid var(--hair); padding:13px 0; }
+  .ramp__row--key { border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); background:rgba(251,249,243,.55); margin:0 -14px; padding-left:14px; padding-right:14px; }
+  .ramp__label { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  .ramp__label b { color:var(--ink); font-weight:500; font-size:11.5px; }
+  .ramp__glyphs { display:flex; justify-content:space-between; align-items:flex-end; gap:8px; }
+  .ramp__item { display:flex; flex-direction:column; align-items:center; gap:4px; flex:0 0 auto; }
+  .ramp__n { font-size:8px; letter-spacing:.03em; color:var(--muted); }
+  .ramp__row--dark { background:var(--ink); color:var(--paper); border-top:0; margin:0 -14px; padding:18px 14px; }
+  .ramp__row--dark .ramp__label { color:rgba(242,238,226,.55); }
+  .ramp__row--dark .ramp__label b { color:var(--paper); }
+  .ramp__row--dark .ramp__n { color:rgba(242,238,226,.45); }
+  .ramp__row--dark + .ramp__row { border-top:0; }
+
+  /* ---- 03 Big proof ---- */
+  .proof { padding:46px 44px 54px; }
+  .proof-row { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:12px; }
+  .proof-card { background:var(--white); border:1px solid var(--hair); padding:11px 14px 16px; display:flex; flex-direction:column; min-height:282px; position:relative; overflow:hidden; }
+  .proof-card::after { content:""; position:absolute; top:0; left:0; width:100%; height:3px; background:var(--fc); }
+  .proof-top { display:flex; justify-content:space-between; font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .proof-family { color:var(--fc); }
+  .proof-glyph { width:100%; height:164px; display:flex; align-items:center; justify-content:center; color:var(--fc); background-image:linear-gradient(to right, rgba(21,21,16,.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(21,21,16,.055) 1px, transparent 1px); background-size:calc(100% / 8) calc(100% / 8); margin:4px 0 8px; }
+  .proof-name { font-family:var(--serif); font-weight:400; font-size:30px; line-height:1; letter-spacing:-.012em; }
+  .proof-slug { font-size:9px; letter-spacing:.06em; color:var(--muted); margin-top:3px; }
+  .proof-note { font-size:11.5px; line-height:1.38; color:var(--ink-2); margin-top:8px; max-width:30ch; }
+
+  /* ---- 04 Notes ---- */
+  .notes { padding:8px 44px 48px; }
+  .notes-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:2px solid var(--ink); border-bottom:1px solid var(--hair-2); }
+  .note { padding:16px 22px 20px 0; border-right:1px solid var(--hair); margin-right:22px; }
+  .note:last-child { border-right:0; margin-right:0; padding-right:0; }
+  .note-no { font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; color:var(--muted); display:block; margin-bottom:8px; }
+  .note h3 { font-family:var(--serif); font-weight:400; font-size:24px; line-height:1.05; letter-spacing:-.01em; margin-bottom:6px; }
+  .note p { font-size:12px; line-height:1.5; color:var(--ink-2); }
+  .colorkey { display:flex; flex-wrap:wrap; gap:20px; margin-top:18px; font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
+  .colorkey .key { display:flex; align-items:center; gap:6px; }
+  .colorkey .key i { width:8px; height:8px; border-radius:50%; background:var(--fc); display:inline-block; }
+  .colorkey em { font-style:normal; opacity:.6; }
+  footer { padding:14px 44px 40px; display:flex; justify-content:space-between; gap:20px; font-family:var(--mono); font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); border-top:1px solid var(--hair); }
+
+  @media print { .masthead { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead" id="masthead">
+    <svg class="reg reg--tl" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0v28M0 14h28" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg class="reg reg--tr" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0v28M0 14h28" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg class="reg reg--bl" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0v28M0 14h28" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1"/></svg><svg class="reg reg--br" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 0v28M0 14h28" stroke="currentColor" stroke-width="1" fill="none"/><circle cx="14" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+    <div class="masthead__top mono">
+      <span>The Thinking Library</span>
+      <span>Parts Catalogue — Specimen Sheet</span>
+      <span>24 Parts / 4 Families / Rev. 01</span>
+    </div>
+    <div class="masthead__main">
+      <div>
+        <p class="eyebrow">Design QA &nbsp;<b>/</b>&nbsp; 24 of 24 glyphs</p>
+        <h1>The 24 part glyphs<span class="dot">.</span></h1>
+        <p class="lede">A diagrammatic alphabet for the work of thinking. One 48-unit grid, one stroke, one way of drawing an arrow — and a solid dot marking the point each move turns on.</p>
+      </div>
+      <div>
+        <ul class="specs">
+          <li><span>ViewBox</span><span>0 0 48 48</span></li>
+          <li><span>Stroke</span><span>2 units · round caps &amp; joins</span></li>
+          <li><span>Optical field</span><span>8 → 40</span></li>
+          <li><span>Filled shapes</span><span>Dots · 1 overlap</span></li>
+          <li><span>Icon libraries</span><span>None</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="famkey"><span class="key" style="--fc:var(--blue)"><i></i>Orient <em>#1d3fd8</em></span><span class="key" style="--fc:var(--orange)"><i></i>Widen <em>#ef4a1a</em></span><span class="key" style="--fc:var(--green)"><i></i>Test <em>#0d6b46</em></span><span class="key" style="--fc:var(--violet)"><i></i>Decide <em>#6b2db6</em></span></div>
+  </header>
+
+  <section class="block" id="contact">
+    <header class="sec-head">
+      <div>
+        <p class="sec-kicker"><b>01</b> &nbsp;/&nbsp; Contact sheet</p>
+        <h2 class="sec-title">Every part, at 48 and 22.</h2>
+      </div>
+      <p class="sec-note">Family colour on the large mark; ink at small size. Every glyph is drawn from the same primitives — nodes, chevrons, rules and solid dots.</p>
+    </header>
+    
+      <section class="family" aria-labelledby="family-orient">
+        <aside class="family-rail" style="--fc:var(--blue);--fs:var(--blue-soft)">
+          <span class="family-no mono">01 <i>/ 04</i></span>
+          <h3 class="family-name" id="family-orient">Orient</h3>
+          <p class="family-job mono">Find the real question</p>
+          <span class="family-swatch" aria-hidden="true"></span>
+        </aside>
+        <div class="family-cells">
+          
+        <article class="cell" data-part="frame">
+          <div class="cell-top mono"><span>01</span><span>frame</span></div>
+          <div class="cell-glyph" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8"></path><circle cx="24" cy="24" r="2.7" fill="currentColor" stroke="none"></circle></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8"></path><circle cx="24" cy="24" r="2.7" fill="currentColor" stroke="none"></circle></svg></span>
+            <span class="cell-name">Frame</span>
+          </div>
+        </article>
+        <article class="cell" data-part="decompose">
+          <div class="cell-top mono"><span>02</span><span>decompose</span></div>
+          <div class="cell-glyph" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="2.4" fill="currentColor" stroke="none"></circle><path d="M24 11.5V18.5M24 18.5L11 29.5M24 18.5V29.7M24 18.5L37 29"></path><circle cx="11" cy="33.5" r="4"></circle><rect x="20.2" y="29.7" width="7.6" height="7.6" rx="1.8"></rect><path d="M37 29L41.4 33.4 37 37.8 32.6 33.4Z"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="2.4" fill="currentColor" stroke="none"></circle><path d="M24 11.5V18.5M24 18.5L11 29.5M24 18.5V29.7M24 18.5L37 29"></path><circle cx="11" cy="33.5" r="4"></circle><rect x="20.2" y="29.7" width="7.6" height="7.6" rx="1.8"></rect><path d="M37 29L41.4 33.4 37 37.8 32.6 33.4Z"></path></svg></span>
+            <span class="cell-name">Decompose</span>
+          </div>
+        </article>
+        <article class="cell" data-part="zoom">
+          <div class="cell-top mono"><span>03</span><span>zoom</span></div>
+          <div class="cell-glyph" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="32" height="32" rx="2.4"></rect><rect x="16" y="16" width="16" height="16" rx="2"></rect><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"></circle><path d="M24 24L41.6 4.4"></path><path d="M40.8 9.2L41.6 4.4L36.9 5.7"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="32" height="32" rx="2.4"></rect><rect x="16" y="16" width="16" height="16" rx="2"></rect><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"></circle><path d="M24 24L41.6 4.4"></path><path d="M40.8 9.2L41.6 4.4L36.9 5.7"></path></svg></span>
+            <span class="cell-name">Zoom</span>
+          </div>
+        </article>
+        <article class="cell" data-part="backcast">
+          <div class="cell-top mono"><span>04</span><span>backcast</span></div>
+          <div class="cell-glyph" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="34" cy="14" r="5.2"></circle><circle cx="34" cy="14" r="2.4" fill="currentColor" stroke="none"></circle><path d="M30.3 17.7L23 25V31.5H13V38"></path><path d="M10.3 33.9L13 38L15.7 33.9"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="34" cy="14" r="5.2"></circle><circle cx="34" cy="14" r="2.4" fill="currentColor" stroke="none"></circle><path d="M30.3 17.7L23 25V31.5H13V38"></path><path d="M10.3 33.9L13 38L15.7 33.9"></path></svg></span>
+            <span class="cell-name">Backcast</span>
+          </div>
+        </article>
+        <article class="cell" data-part="constrain">
+          <div class="cell-top mono"><span>05</span><span>constrain</span></div>
+          <div class="cell-glyph" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8H13V40H8M40 8H35V40H40"></path><ellipse cx="24" cy="24" rx="8" ry="11.5"></ellipse></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8H13V40H8M40 8H35V40H40"></path><ellipse cx="24" cy="24" rx="8" ry="11.5"></ellipse></svg></span>
+            <span class="cell-name">Constrain</span>
+          </div>
+        </article>
+        <article class="cell" data-part="causal-map">
+          <div class="cell-top mono"><span>06</span><span>causal-map</span></div>
+          <div class="cell-glyph" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="11" r="4"></circle><circle cx="36.1" cy="32" r="4"></circle><circle cx="11.9" cy="32" r="4"></circle><path d="M29.9 12.3A14 14 0 0 1 37.9 26.2"></path><path d="M35.6 21.9L37.9 26.2L40.9 22.3"></path><path d="M32 36.5A14 14 0 0 1 16 36.5"></path><path d="M20.9 36.7L16 36.5L17.8 41"></path><path d="M10.1 26.2A14 14 0 0 1 18.1 12.3"></path><path d="M15.5 16.5L18.1 12.3L13.2 11.6"></path><circle cx="24" cy="25" r="2.4" fill="currentColor" stroke="none"></circle></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="11" r="4"></circle><circle cx="36.1" cy="32" r="4"></circle><circle cx="11.9" cy="32" r="4"></circle><path d="M29.9 12.3A14 14 0 0 1 37.9 26.2"></path><path d="M35.6 21.9L37.9 26.2L40.9 22.3"></path><path d="M32 36.5A14 14 0 0 1 16 36.5"></path><path d="M20.9 36.7L16 36.5L17.8 41"></path><path d="M10.1 26.2A14 14 0 0 1 18.1 12.3"></path><path d="M15.5 16.5L18.1 12.3L13.2 11.6"></path><circle cx="24" cy="25" r="2.4" fill="currentColor" stroke="none"></circle></svg></span>
+            <span class="cell-name">Causal Map</span>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section class="family" aria-labelledby="family-widen">
+        <aside class="family-rail" style="--fc:var(--orange);--fs:var(--orange-soft)">
+          <span class="family-no mono">02 <i>/ 04</i></span>
+          <h3 class="family-name" id="family-widen">Widen</h3>
+          <p class="family-job mono">Get past the first two options</p>
+          <span class="family-swatch" aria-hidden="true"></span>
+        </aside>
+        <div class="family-cells">
+          
+        <article class="cell" data-part="diverge">
+          <div class="cell-top mono"><span>07</span><span>diverge</span></div>
+          <div class="cell-glyph" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="24" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 24L35.4 8.1M10 24L38.8 15.7M10 24H40M10 24L38.8 32.3M10 24L35.4 39.9"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="24" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 24L35.4 8.1M10 24L38.8 15.7M10 24H40M10 24L38.8 32.3M10 24L35.4 39.9"></path></svg></span>
+            <span class="cell-name">Diverge</span>
+          </div>
+        </article>
+        <article class="cell" data-part="analogy">
+          <div class="cell-top mono"><span>08</span><span>analogy</span></div>
+          <div class="cell-glyph" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="27.5" r="8.2"></circle><rect x="28" y="19.9" width="14.6" height="14.6" rx="2.6"></rect><circle cx="14" cy="27.5" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="35.3" cy="27.2" r="2.3" fill="currentColor" stroke="none"></circle><path d="M16.7 18.8Q24.5 6.1 31.1 19.1"></path><path d="M26.9 16.6L31.1 19.1L31.6 14.2"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="27.5" r="8.2"></circle><rect x="28" y="19.9" width="14.6" height="14.6" rx="2.6"></rect><circle cx="14" cy="27.5" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="35.3" cy="27.2" r="2.3" fill="currentColor" stroke="none"></circle><path d="M16.7 18.8Q24.5 6.1 31.1 19.1"></path><path d="M26.9 16.6L31.1 19.1L31.6 14.2"></path></svg></span>
+            <span class="cell-name">Analogy</span>
+          </div>
+        </article>
+        <article class="cell" data-part="invert">
+          <div class="cell-top mono"><span>09</span><span>invert</span></div>
+          <div class="cell-glyph" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 24H41M7 21.5V26.5M41 21.5V26.5"></path><path d="M24 20.4V7.5"></path><path d="M26.7 11.6L24 7.5L21.3 11.6"></path><path d="M24 27.6V40.5" stroke-dasharray="2.4 3.2"></path><path d="M21.3 36.4L24 40.5L26.7 36.4"></path><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"></circle></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 24H41M7 21.5V26.5M41 21.5V26.5"></path><path d="M24 20.4V7.5"></path><path d="M26.7 11.6L24 7.5L21.3 11.6"></path><path d="M24 27.6V40.5" stroke-dasharray="2.4 3.2"></path><path d="M21.3 36.4L24 40.5L26.7 36.4"></path><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"></circle></svg></span>
+            <span class="cell-name">Invert</span>
+          </div>
+        </article>
+        <article class="cell" data-part="subtract">
+          <div class="cell-top mono"><span>10</span><span>subtract</span></div>
+          <div class="cell-glyph" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.4"></rect><rect x="8" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="8" width="12" height="12" rx="2.4" stroke-dasharray="2.4 3.2"></rect><path d="M31 14H37"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.4"></rect><rect x="8" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="8" width="12" height="12" rx="2.4" stroke-dasharray="2.4 3.2"></rect><path d="M31 14H37"></path></svg></span>
+            <span class="cell-name">Subtract</span>
+          </div>
+        </article>
+        <article class="cell" data-part="what-if">
+          <div class="cell-top mono"><span>11</span><span>what-if</span></div>
+          <div class="cell-glyph" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 37H40"></path><path d="M13 33.5V40.5M35 33.5V40.5"></path><circle cx="24" cy="37" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 34.5C24 26 27 19 33.5 15.4" stroke-dasharray="2.4 3.2"></path><path d="M36.5 8.7V17.3M32.8 10.85L40.2 15.15M40.2 10.85L32.8 15.15"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 37H40"></path><path d="M13 33.5V40.5M35 33.5V40.5"></path><circle cx="24" cy="37" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 34.5C24 26 27 19 33.5 15.4" stroke-dasharray="2.4 3.2"></path><path d="M36.5 8.7V17.3M32.8 10.85L40.2 15.15M40.2 10.85L32.8 15.15"></path></svg></span>
+            <span class="cell-name">What If</span>
+          </div>
+        </article>
+        <article class="cell" data-part="combine">
+          <div class="cell-top mono"><span>12</span><span>combine</span></div>
+          <div class="cell-glyph" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="9" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="14" height="18" rx="2.5" fill="currentColor" stroke="none"></rect></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="9" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="14" height="18" rx="2.5" fill="currentColor" stroke="none"></rect></svg></span>
+            <span class="cell-name">Combine</span>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section class="family" aria-labelledby="family-test">
+        <aside class="family-rail" style="--fc:var(--green);--fs:var(--green-soft)">
+          <span class="family-no mono">03 <i>/ 04</i></span>
+          <h3 class="family-name" id="family-test">Test</h3>
+          <p class="family-job mono">Try to break it before reality does</p>
+          <span class="family-swatch" aria-hidden="true"></span>
+        </aside>
+        <div class="family-cells">
+          
+        <article class="cell" data-part="premortem">
+          <div class="cell-top mono"><span>13</span><span>premortem</span></div>
+          <div class="cell-glyph" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="37.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M10.6 36.3L14.2 34.4M19.7 31.1L23.3 28.7"></path><path d="M28.1 24.6L32.9 19.4" stroke-dasharray="2.4 3.2"></path><circle cx="17" cy="32.8" r="3.2"></circle><circle cx="26" cy="27" r="3.2"></circle><path d="M28.3 10.2L41.7 23.6M41.7 10.2L28.3 23.6"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="37.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M10.6 36.3L14.2 34.4M19.7 31.1L23.3 28.7"></path><path d="M28.1 24.6L32.9 19.4" stroke-dasharray="2.4 3.2"></path><circle cx="17" cy="32.8" r="3.2"></circle><circle cx="26" cy="27" r="3.2"></circle><path d="M28.3 10.2L41.7 23.6M41.7 10.2L28.3 23.6"></path></svg></span>
+            <span class="cell-name">Premortem</span>
+          </div>
+        </article>
+        <article class="cell" data-part="steelman">
+          <div class="cell-top mono"><span>14</span><span>steelman</span></div>
+          <div class="cell-glyph" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16H38V21H27.5V33H38V38H10V33H20.5V21H10Z"></path><path d="M24 8.5V14.8"></path><path d="M21.3 10.7L24 14.8L26.7 10.7"></path><circle cx="24" cy="27" r="1.9" fill="currentColor" stroke="none"></circle></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16H38V21H27.5V33H38V38H10V33H20.5V21H10Z"></path><path d="M24 8.5V14.8"></path><path d="M21.3 10.7L24 14.8L26.7 10.7"></path><circle cx="24" cy="27" r="1.9" fill="currentColor" stroke="none"></circle></svg></span>
+            <span class="cell-name">Steelman</span>
+          </div>
+        </article>
+        <article class="cell" data-part="base-rate">
+          <div class="cell-top mono"><span>15</span><span>base-rate</span></div>
+          <div class="cell-glyph" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 36H41"></path><rect x="8.5" y="27" width="6" height="9" rx="0.8"></rect><rect x="16.9" y="19" width="6" height="17" rx="0.8"></rect><rect x="25.3" y="12" width="6" height="24" rx="0.8"></rect><rect x="33.7" y="22" width="6" height="14" rx="0.8"></rect><path d="M6 20.5H42" stroke-dasharray="2.4 3.2"></path><circle cx="40.5" cy="20.5" r="2.4" fill="currentColor" stroke="none"></circle></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 36H41"></path><rect x="8.5" y="27" width="6" height="9" rx="0.8"></rect><rect x="16.9" y="19" width="6" height="17" rx="0.8"></rect><rect x="25.3" y="12" width="6" height="24" rx="0.8"></rect><rect x="33.7" y="22" width="6" height="14" rx="0.8"></rect><path d="M6 20.5H42" stroke-dasharray="2.4 3.2"></path><circle cx="40.5" cy="20.5" r="2.4" fill="currentColor" stroke="none"></circle></svg></span>
+            <span class="cell-name">Base Rate</span>
+          </div>
+        </article>
+        <article class="cell" data-part="falsify">
+          <div class="cell-top mono"><span>16</span><span>falsify</span></div>
+          <div class="cell-glyph" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 10Q14 8 16 8H32Q34 8 34 10V34L32 38 30 34 28 38 26 34 24 38 22 34 20 38 18 34 16 38 14 34Z"></path><path d="M18.5 14H29.5"></path><path d="M18.5 20L29.5 32M29.5 20L18.5 32"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 10Q14 8 16 8H32Q34 8 34 10V34L32 38 30 34 28 38 26 34 24 38 22 34 20 38 18 34 16 38 14 34Z"></path><path d="M18.5 14H29.5"></path><path d="M18.5 20L29.5 32M29.5 20L18.5 32"></path></svg></span>
+            <span class="cell-name">Falsify</span>
+          </div>
+        </article>
+        <article class="cell" data-part="second-order">
+          <div class="cell-top mono"><span>17</span><span>second-order</span></div>
+          <div class="cell-glyph" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="37" r="2.6" fill="currentColor" stroke="none"></circle><circle cx="20.5" cy="29" r="4.2"></circle><circle cx="35" cy="17" r="6"></circle><path d="M11.1 35.5L16.7 31.6"></path><path d="M14.8 36.1L16.7 31.6L11.8 31.8"></path><path d="M23.7 26.3L30.1 21.1"></path><path d="M28.6 25.8L30.1 21.1L25.2 21.7"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="37" r="2.6" fill="currentColor" stroke="none"></circle><circle cx="20.5" cy="29" r="4.2"></circle><circle cx="35" cy="17" r="6"></circle><path d="M11.1 35.5L16.7 31.6"></path><path d="M14.8 36.1L16.7 31.6L11.8 31.8"></path><path d="M23.7 26.3L30.1 21.1"></path><path d="M28.6 25.8L30.1 21.1L25.2 21.7"></path></svg></span>
+            <span class="cell-name">Second-Order</span>
+          </div>
+        </article>
+        <article class="cell" data-part="crux">
+          <div class="cell-top mono"><span>18</span><span>crux</span></div>
+          <div class="cell-glyph" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 14.5L33.5 24 24 33.5 14.5 24Z"></path><path d="M24 7V11.8M24 36.2V41M7 24H11.8M36.2 24H41"></path><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"></circle></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 14.5L33.5 24 24 33.5 14.5 24Z"></path><path d="M24 7V11.8M24 36.2V41M7 24H11.8M36.2 24H41"></path><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"></circle></svg></span>
+            <span class="cell-name">Crux</span>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section class="family" aria-labelledby="family-decide">
+        <aside class="family-rail" style="--fc:var(--violet);--fs:var(--violet-soft)">
+          <span class="family-no mono">04 <i>/ 04</i></span>
+          <h3 class="family-name" id="family-decide">Decide</h3>
+          <p class="family-job mono">Turn thought into a move</p>
+          <span class="family-swatch" aria-hidden="true"></span>
+        </aside>
+        <div class="family-cells">
+          
+        <article class="cell" data-part="tradeoff">
+          <div class="cell-top mono"><span>19</span><span>tradeoff</span></div>
+          <div class="cell-glyph" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 10L35.5 19"></path><circle cx="24" cy="14.5" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 14.5V38M17 38H31"></path><path d="M12.5 10L7.5 17M12.5 10L17.5 17M7.5 17Q12.5 26 17.5 17"></path><path d="M35.5 19L30.5 26M35.5 19L40.5 26M30.5 26Q35.5 35 40.5 26"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 10L35.5 19"></path><circle cx="24" cy="14.5" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 14.5V38M17 38H31"></path><path d="M12.5 10L7.5 17M12.5 10L17.5 17M7.5 17Q12.5 26 17.5 17"></path><path d="M35.5 19L30.5 26M35.5 19L40.5 26M30.5 26Q35.5 35 40.5 26"></path></svg></span>
+            <span class="cell-name">Tradeoff</span>
+          </div>
+        </article>
+        <article class="cell" data-part="reversibility">
+          <div class="cell-top mono"><span>20</span><span>reversibility</span></div>
+          <div class="cell-glyph" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="32" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 32H33A7.5 7.5 0 0 0 33 17H13"></path><path d="M17.1 14.3L13 17L17.1 19.7"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="32" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 32H33A7.5 7.5 0 0 0 33 17H13"></path><path d="M17.1 14.3L13 17L17.1 19.7"></path></svg></span>
+            <span class="cell-name">Reversibility</span>
+          </div>
+        </article>
+        <article class="cell" data-part="smallest-test">
+          <div class="cell-top mono"><span>21</span><span>smallest-test</span></div>
+          <div class="cell-glyph" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 9V17.5L13.5 32.5Q12 37 16.5 37H31.5Q36 37 34.5 32.5L27.5 17.5V9"></path><path d="M17.5 9H30.5"></path><path d="M15.4 29.5H32.6"></path><circle cx="24" cy="33.4" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="20" cy="31.2" r="1.4"></circle></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 9V17.5L13.5 32.5Q12 37 16.5 37H31.5Q36 37 34.5 32.5L27.5 17.5V9"></path><path d="M17.5 9H30.5"></path><path d="M15.4 29.5H32.6"></path><circle cx="24" cy="33.4" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="20" cy="31.2" r="1.4"></circle></svg></span>
+            <span class="cell-name">Smallest Test</span>
+          </div>
+        </article>
+        <article class="cell" data-part="say-no">
+          <div class="cell-top mono"><span>22</span><span>say-no</span></div>
+          <div class="cell-glyph" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8.8H31L39.2 17V31L31 39.2H17L8.8 31V17Z"></path><path d="M15 33L33 15"></path><circle cx="28.8" cy="29.2" r="2.2" fill="currentColor" stroke="none"></circle></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8.8H31L39.2 17V31L31 39.2H17L8.8 31V17Z"></path><path d="M15 33L33 15"></path><circle cx="28.8" cy="29.2" r="2.2" fill="currentColor" stroke="none"></circle></svg></span>
+            <span class="cell-name">Say No</span>
+          </div>
+        </article>
+        <article class="cell" data-part="decide">
+          <div class="cell-top mono"><span>23</span><span>decide</span></div>
+          <div class="cell-glyph" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 39.5V28"></path><path d="M16.5 39.5H31.5"></path><circle cx="24" cy="28" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 28L10 11"></path><path d="M14.7 12.4L10 11L10.6 15.9"></path><path d="M24 28L38 12" stroke-dasharray="2.4 3.2"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 39.5V28"></path><path d="M16.5 39.5H31.5"></path><circle cx="24" cy="28" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 28L10 11"></path><path d="M14.7 12.4L10 11L10.6 15.9"></path><path d="M24 28L38 12" stroke-dasharray="2.4 3.2"></path></svg></span>
+            <span class="cell-name">Decide</span>
+          </div>
+        </article>
+        <article class="cell" data-part="review">
+          <div class="cell-top mono"><span>24</span><span>review</span></div>
+          <div class="cell-glyph" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="26" r="8.3"></circle><path d="M24 26V19.8M24 26H29.8"></path><circle cx="24" cy="26" r="2.3" fill="currentColor" stroke="none"></circle><path d="M13.3 36.7A15.2 15.2 0 1 1 34.7 36.7"></path><path d="M35.7 31.9L34.7 36.7L39.5 35.7"></path></svg></div>
+          <div class="cell-small">
+            <span class="cell-glyph22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="26" r="8.3"></circle><path d="M24 26V19.8M24 26H29.8"></path><circle cx="24" cy="26" r="2.3" fill="currentColor" stroke="none"></circle><path d="M13.3 36.7A15.2 15.2 0 1 1 34.7 36.7"></path><path d="M35.7 31.9L34.7 36.7L39.5 35.7"></path></svg></span>
+            <span class="cell-name">Review</span>
+          </div>
+        </article>
+        </div>
+      </section>
+  </section>
+
+  <section class="ramp" id="ramp">
+    <header class="sec-head">
+      <div>
+        <p class="sec-kicker"><b>02</b> &nbsp;/&nbsp; Working size</p>
+        <h2 class="sec-title">Read at the density of the catalogue.</h2>
+      </div>
+      <p class="sec-note">The same 24 marks at <b>27</b>, <b>22</b>, <b>17</b> and <b>15 px</b> — from catalogue rows to picker chips — then reversed on ink at 22 px. The PartPage hero (150 px at a 1.45 stroke) was also checked at size.</p>
+    </header>
+    
+        <div class="ramp__row">
+          <div class="ramp__label mono"><b>27 px</b><span>Catalogue rows · stroke 1.8</span></div>
+          <div class="ramp__glyphs"><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8"></path><circle cx="24" cy="24" r="2.7" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">01</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="2.4" fill="currentColor" stroke="none"></circle><path d="M24 11.5V18.5M24 18.5L11 29.5M24 18.5V29.7M24 18.5L37 29"></path><circle cx="11" cy="33.5" r="4"></circle><rect x="20.2" y="29.7" width="7.6" height="7.6" rx="1.8"></rect><path d="M37 29L41.4 33.4 37 37.8 32.6 33.4Z"></path></svg><span class="ramp__n mono">02</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="32" height="32" rx="2.4"></rect><rect x="16" y="16" width="16" height="16" rx="2"></rect><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"></circle><path d="M24 24L41.6 4.4"></path><path d="M40.8 9.2L41.6 4.4L36.9 5.7"></path></svg><span class="ramp__n mono">03</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="34" cy="14" r="5.2"></circle><circle cx="34" cy="14" r="2.4" fill="currentColor" stroke="none"></circle><path d="M30.3 17.7L23 25V31.5H13V38"></path><path d="M10.3 33.9L13 38L15.7 33.9"></path></svg><span class="ramp__n mono">04</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8H13V40H8M40 8H35V40H40"></path><ellipse cx="24" cy="24" rx="8" ry="11.5"></ellipse></svg><span class="ramp__n mono">05</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="11" r="4"></circle><circle cx="36.1" cy="32" r="4"></circle><circle cx="11.9" cy="32" r="4"></circle><path d="M29.9 12.3A14 14 0 0 1 37.9 26.2"></path><path d="M35.6 21.9L37.9 26.2L40.9 22.3"></path><path d="M32 36.5A14 14 0 0 1 16 36.5"></path><path d="M20.9 36.7L16 36.5L17.8 41"></path><path d="M10.1 26.2A14 14 0 0 1 18.1 12.3"></path><path d="M15.5 16.5L18.1 12.3L13.2 11.6"></path><circle cx="24" cy="25" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">06</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="24" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 24L35.4 8.1M10 24L38.8 15.7M10 24H40M10 24L38.8 32.3M10 24L35.4 39.9"></path></svg><span class="ramp__n mono">07</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="27.5" r="8.2"></circle><rect x="28" y="19.9" width="14.6" height="14.6" rx="2.6"></rect><circle cx="14" cy="27.5" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="35.3" cy="27.2" r="2.3" fill="currentColor" stroke="none"></circle><path d="M16.7 18.8Q24.5 6.1 31.1 19.1"></path><path d="M26.9 16.6L31.1 19.1L31.6 14.2"></path></svg><span class="ramp__n mono">08</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 24H41M7 21.5V26.5M41 21.5V26.5"></path><path d="M24 20.4V7.5"></path><path d="M26.7 11.6L24 7.5L21.3 11.6"></path><path d="M24 27.6V40.5" stroke-dasharray="2.4 3.2"></path><path d="M21.3 36.4L24 40.5L26.7 36.4"></path><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">09</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.4"></rect><rect x="8" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="8" width="12" height="12" rx="2.4" stroke-dasharray="2.4 3.2"></rect><path d="M31 14H37"></path></svg><span class="ramp__n mono">10</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 37H40"></path><path d="M13 33.5V40.5M35 33.5V40.5"></path><circle cx="24" cy="37" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 34.5C24 26 27 19 33.5 15.4" stroke-dasharray="2.4 3.2"></path><path d="M36.5 8.7V17.3M32.8 10.85L40.2 15.15M40.2 10.85L32.8 15.15"></path></svg><span class="ramp__n mono">11</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="9" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="14" height="18" rx="2.5" fill="currentColor" stroke="none"></rect></svg><span class="ramp__n mono">12</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="37.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M10.6 36.3L14.2 34.4M19.7 31.1L23.3 28.7"></path><path d="M28.1 24.6L32.9 19.4" stroke-dasharray="2.4 3.2"></path><circle cx="17" cy="32.8" r="3.2"></circle><circle cx="26" cy="27" r="3.2"></circle><path d="M28.3 10.2L41.7 23.6M41.7 10.2L28.3 23.6"></path></svg><span class="ramp__n mono">13</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16H38V21H27.5V33H38V38H10V33H20.5V21H10Z"></path><path d="M24 8.5V14.8"></path><path d="M21.3 10.7L24 14.8L26.7 10.7"></path><circle cx="24" cy="27" r="1.9" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">14</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 36H41"></path><rect x="8.5" y="27" width="6" height="9" rx="0.8"></rect><rect x="16.9" y="19" width="6" height="17" rx="0.8"></rect><rect x="25.3" y="12" width="6" height="24" rx="0.8"></rect><rect x="33.7" y="22" width="6" height="14" rx="0.8"></rect><path d="M6 20.5H42" stroke-dasharray="2.4 3.2"></path><circle cx="40.5" cy="20.5" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">15</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 10Q14 8 16 8H32Q34 8 34 10V34L32 38 30 34 28 38 26 34 24 38 22 34 20 38 18 34 16 38 14 34Z"></path><path d="M18.5 14H29.5"></path><path d="M18.5 20L29.5 32M29.5 20L18.5 32"></path></svg><span class="ramp__n mono">16</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="37" r="2.6" fill="currentColor" stroke="none"></circle><circle cx="20.5" cy="29" r="4.2"></circle><circle cx="35" cy="17" r="6"></circle><path d="M11.1 35.5L16.7 31.6"></path><path d="M14.8 36.1L16.7 31.6L11.8 31.8"></path><path d="M23.7 26.3L30.1 21.1"></path><path d="M28.6 25.8L30.1 21.1L25.2 21.7"></path></svg><span class="ramp__n mono">17</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 14.5L33.5 24 24 33.5 14.5 24Z"></path><path d="M24 7V11.8M24 36.2V41M7 24H11.8M36.2 24H41"></path><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">18</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 10L35.5 19"></path><circle cx="24" cy="14.5" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 14.5V38M17 38H31"></path><path d="M12.5 10L7.5 17M12.5 10L17.5 17M7.5 17Q12.5 26 17.5 17"></path><path d="M35.5 19L30.5 26M35.5 19L40.5 26M30.5 26Q35.5 35 40.5 26"></path></svg><span class="ramp__n mono">19</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="32" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 32H33A7.5 7.5 0 0 0 33 17H13"></path><path d="M17.1 14.3L13 17L17.1 19.7"></path></svg><span class="ramp__n mono">20</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 9V17.5L13.5 32.5Q12 37 16.5 37H31.5Q36 37 34.5 32.5L27.5 17.5V9"></path><path d="M17.5 9H30.5"></path><path d="M15.4 29.5H32.6"></path><circle cx="24" cy="33.4" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="20" cy="31.2" r="1.4"></circle></svg><span class="ramp__n mono">21</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8.8H31L39.2 17V31L31 39.2H17L8.8 31V17Z"></path><path d="M15 33L33 15"></path><circle cx="28.8" cy="29.2" r="2.2" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">22</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 39.5V28"></path><path d="M16.5 39.5H31.5"></path><circle cx="24" cy="28" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 28L10 11"></path><path d="M14.7 12.4L10 11L10.6 15.9"></path><path d="M24 28L38 12" stroke-dasharray="2.4 3.2"></path></svg><span class="ramp__n mono">23</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="26" r="8.3"></circle><path d="M24 26V19.8M24 26H29.8"></path><circle cx="24" cy="26" r="2.3" fill="currentColor" stroke="none"></circle><path d="M13.3 36.7A15.2 15.2 0 1 1 34.7 36.7"></path><path d="M35.7 31.9L34.7 36.7L39.5 35.7"></path></svg><span class="ramp__n mono">24</span></span></div>
+        </div>
+    
+        <div class="ramp__row ramp__row--key">
+          <div class="ramp__label mono"><b>22 px</b><span>Dense rows · key test · stroke 1.8</span></div>
+          <div class="ramp__glyphs"><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8"></path><circle cx="24" cy="24" r="2.7" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">01</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="2.4" fill="currentColor" stroke="none"></circle><path d="M24 11.5V18.5M24 18.5L11 29.5M24 18.5V29.7M24 18.5L37 29"></path><circle cx="11" cy="33.5" r="4"></circle><rect x="20.2" y="29.7" width="7.6" height="7.6" rx="1.8"></rect><path d="M37 29L41.4 33.4 37 37.8 32.6 33.4Z"></path></svg><span class="ramp__n mono">02</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="32" height="32" rx="2.4"></rect><rect x="16" y="16" width="16" height="16" rx="2"></rect><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"></circle><path d="M24 24L41.6 4.4"></path><path d="M40.8 9.2L41.6 4.4L36.9 5.7"></path></svg><span class="ramp__n mono">03</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="34" cy="14" r="5.2"></circle><circle cx="34" cy="14" r="2.4" fill="currentColor" stroke="none"></circle><path d="M30.3 17.7L23 25V31.5H13V38"></path><path d="M10.3 33.9L13 38L15.7 33.9"></path></svg><span class="ramp__n mono">04</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8H13V40H8M40 8H35V40H40"></path><ellipse cx="24" cy="24" rx="8" ry="11.5"></ellipse></svg><span class="ramp__n mono">05</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="11" r="4"></circle><circle cx="36.1" cy="32" r="4"></circle><circle cx="11.9" cy="32" r="4"></circle><path d="M29.9 12.3A14 14 0 0 1 37.9 26.2"></path><path d="M35.6 21.9L37.9 26.2L40.9 22.3"></path><path d="M32 36.5A14 14 0 0 1 16 36.5"></path><path d="M20.9 36.7L16 36.5L17.8 41"></path><path d="M10.1 26.2A14 14 0 0 1 18.1 12.3"></path><path d="M15.5 16.5L18.1 12.3L13.2 11.6"></path><circle cx="24" cy="25" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">06</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="24" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 24L35.4 8.1M10 24L38.8 15.7M10 24H40M10 24L38.8 32.3M10 24L35.4 39.9"></path></svg><span class="ramp__n mono">07</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="27.5" r="8.2"></circle><rect x="28" y="19.9" width="14.6" height="14.6" rx="2.6"></rect><circle cx="14" cy="27.5" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="35.3" cy="27.2" r="2.3" fill="currentColor" stroke="none"></circle><path d="M16.7 18.8Q24.5 6.1 31.1 19.1"></path><path d="M26.9 16.6L31.1 19.1L31.6 14.2"></path></svg><span class="ramp__n mono">08</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 24H41M7 21.5V26.5M41 21.5V26.5"></path><path d="M24 20.4V7.5"></path><path d="M26.7 11.6L24 7.5L21.3 11.6"></path><path d="M24 27.6V40.5" stroke-dasharray="2.4 3.2"></path><path d="M21.3 36.4L24 40.5L26.7 36.4"></path><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">09</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.4"></rect><rect x="8" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="8" width="12" height="12" rx="2.4" stroke-dasharray="2.4 3.2"></rect><path d="M31 14H37"></path></svg><span class="ramp__n mono">10</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 37H40"></path><path d="M13 33.5V40.5M35 33.5V40.5"></path><circle cx="24" cy="37" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 34.5C24 26 27 19 33.5 15.4" stroke-dasharray="2.4 3.2"></path><path d="M36.5 8.7V17.3M32.8 10.85L40.2 15.15M40.2 10.85L32.8 15.15"></path></svg><span class="ramp__n mono">11</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="9" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="14" height="18" rx="2.5" fill="currentColor" stroke="none"></rect></svg><span class="ramp__n mono">12</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="37.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M10.6 36.3L14.2 34.4M19.7 31.1L23.3 28.7"></path><path d="M28.1 24.6L32.9 19.4" stroke-dasharray="2.4 3.2"></path><circle cx="17" cy="32.8" r="3.2"></circle><circle cx="26" cy="27" r="3.2"></circle><path d="M28.3 10.2L41.7 23.6M41.7 10.2L28.3 23.6"></path></svg><span class="ramp__n mono">13</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16H38V21H27.5V33H38V38H10V33H20.5V21H10Z"></path><path d="M24 8.5V14.8"></path><path d="M21.3 10.7L24 14.8L26.7 10.7"></path><circle cx="24" cy="27" r="1.9" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">14</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 36H41"></path><rect x="8.5" y="27" width="6" height="9" rx="0.8"></rect><rect x="16.9" y="19" width="6" height="17" rx="0.8"></rect><rect x="25.3" y="12" width="6" height="24" rx="0.8"></rect><rect x="33.7" y="22" width="6" height="14" rx="0.8"></rect><path d="M6 20.5H42" stroke-dasharray="2.4 3.2"></path><circle cx="40.5" cy="20.5" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">15</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 10Q14 8 16 8H32Q34 8 34 10V34L32 38 30 34 28 38 26 34 24 38 22 34 20 38 18 34 16 38 14 34Z"></path><path d="M18.5 14H29.5"></path><path d="M18.5 20L29.5 32M29.5 20L18.5 32"></path></svg><span class="ramp__n mono">16</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="37" r="2.6" fill="currentColor" stroke="none"></circle><circle cx="20.5" cy="29" r="4.2"></circle><circle cx="35" cy="17" r="6"></circle><path d="M11.1 35.5L16.7 31.6"></path><path d="M14.8 36.1L16.7 31.6L11.8 31.8"></path><path d="M23.7 26.3L30.1 21.1"></path><path d="M28.6 25.8L30.1 21.1L25.2 21.7"></path></svg><span class="ramp__n mono">17</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 14.5L33.5 24 24 33.5 14.5 24Z"></path><path d="M24 7V11.8M24 36.2V41M7 24H11.8M36.2 24H41"></path><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">18</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 10L35.5 19"></path><circle cx="24" cy="14.5" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 14.5V38M17 38H31"></path><path d="M12.5 10L7.5 17M12.5 10L17.5 17M7.5 17Q12.5 26 17.5 17"></path><path d="M35.5 19L30.5 26M35.5 19L40.5 26M30.5 26Q35.5 35 40.5 26"></path></svg><span class="ramp__n mono">19</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="32" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 32H33A7.5 7.5 0 0 0 33 17H13"></path><path d="M17.1 14.3L13 17L17.1 19.7"></path></svg><span class="ramp__n mono">20</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 9V17.5L13.5 32.5Q12 37 16.5 37H31.5Q36 37 34.5 32.5L27.5 17.5V9"></path><path d="M17.5 9H30.5"></path><path d="M15.4 29.5H32.6"></path><circle cx="24" cy="33.4" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="20" cy="31.2" r="1.4"></circle></svg><span class="ramp__n mono">21</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8.8H31L39.2 17V31L31 39.2H17L8.8 31V17Z"></path><path d="M15 33L33 15"></path><circle cx="28.8" cy="29.2" r="2.2" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">22</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 39.5V28"></path><path d="M16.5 39.5H31.5"></path><circle cx="24" cy="28" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 28L10 11"></path><path d="M14.7 12.4L10 11L10.6 15.9"></path><path d="M24 28L38 12" stroke-dasharray="2.4 3.2"></path></svg><span class="ramp__n mono">23</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="26" r="8.3"></circle><path d="M24 26V19.8M24 26H29.8"></path><circle cx="24" cy="26" r="2.3" fill="currentColor" stroke="none"></circle><path d="M13.3 36.7A15.2 15.2 0 1 1 34.7 36.7"></path><path d="M35.7 31.9L34.7 36.7L39.5 35.7"></path></svg><span class="ramp__n mono">24</span></span></div>
+        </div>
+    
+        <div class="ramp__row">
+          <div class="ramp__label mono"><b>17 px</b><span>Recipe flows · stroke 1.8</span></div>
+          <div class="ramp__glyphs"><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8"></path><circle cx="24" cy="24" r="2.7" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">01</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="2.4" fill="currentColor" stroke="none"></circle><path d="M24 11.5V18.5M24 18.5L11 29.5M24 18.5V29.7M24 18.5L37 29"></path><circle cx="11" cy="33.5" r="4"></circle><rect x="20.2" y="29.7" width="7.6" height="7.6" rx="1.8"></rect><path d="M37 29L41.4 33.4 37 37.8 32.6 33.4Z"></path></svg><span class="ramp__n mono">02</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="32" height="32" rx="2.4"></rect><rect x="16" y="16" width="16" height="16" rx="2"></rect><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"></circle><path d="M24 24L41.6 4.4"></path><path d="M40.8 9.2L41.6 4.4L36.9 5.7"></path></svg><span class="ramp__n mono">03</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="34" cy="14" r="5.2"></circle><circle cx="34" cy="14" r="2.4" fill="currentColor" stroke="none"></circle><path d="M30.3 17.7L23 25V31.5H13V38"></path><path d="M10.3 33.9L13 38L15.7 33.9"></path></svg><span class="ramp__n mono">04</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8H13V40H8M40 8H35V40H40"></path><ellipse cx="24" cy="24" rx="8" ry="11.5"></ellipse></svg><span class="ramp__n mono">05</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="11" r="4"></circle><circle cx="36.1" cy="32" r="4"></circle><circle cx="11.9" cy="32" r="4"></circle><path d="M29.9 12.3A14 14 0 0 1 37.9 26.2"></path><path d="M35.6 21.9L37.9 26.2L40.9 22.3"></path><path d="M32 36.5A14 14 0 0 1 16 36.5"></path><path d="M20.9 36.7L16 36.5L17.8 41"></path><path d="M10.1 26.2A14 14 0 0 1 18.1 12.3"></path><path d="M15.5 16.5L18.1 12.3L13.2 11.6"></path><circle cx="24" cy="25" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">06</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="24" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 24L35.4 8.1M10 24L38.8 15.7M10 24H40M10 24L38.8 32.3M10 24L35.4 39.9"></path></svg><span class="ramp__n mono">07</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="27.5" r="8.2"></circle><rect x="28" y="19.9" width="14.6" height="14.6" rx="2.6"></rect><circle cx="14" cy="27.5" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="35.3" cy="27.2" r="2.3" fill="currentColor" stroke="none"></circle><path d="M16.7 18.8Q24.5 6.1 31.1 19.1"></path><path d="M26.9 16.6L31.1 19.1L31.6 14.2"></path></svg><span class="ramp__n mono">08</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 24H41M7 21.5V26.5M41 21.5V26.5"></path><path d="M24 20.4V7.5"></path><path d="M26.7 11.6L24 7.5L21.3 11.6"></path><path d="M24 27.6V40.5" stroke-dasharray="2.4 3.2"></path><path d="M21.3 36.4L24 40.5L26.7 36.4"></path><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">09</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.4"></rect><rect x="8" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="8" width="12" height="12" rx="2.4" stroke-dasharray="2.4 3.2"></rect><path d="M31 14H37"></path></svg><span class="ramp__n mono">10</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 37H40"></path><path d="M13 33.5V40.5M35 33.5V40.5"></path><circle cx="24" cy="37" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 34.5C24 26 27 19 33.5 15.4" stroke-dasharray="2.4 3.2"></path><path d="M36.5 8.7V17.3M32.8 10.85L40.2 15.15M40.2 10.85L32.8 15.15"></path></svg><span class="ramp__n mono">11</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="9" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="14" height="18" rx="2.5" fill="currentColor" stroke="none"></rect></svg><span class="ramp__n mono">12</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="37.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M10.6 36.3L14.2 34.4M19.7 31.1L23.3 28.7"></path><path d="M28.1 24.6L32.9 19.4" stroke-dasharray="2.4 3.2"></path><circle cx="17" cy="32.8" r="3.2"></circle><circle cx="26" cy="27" r="3.2"></circle><path d="M28.3 10.2L41.7 23.6M41.7 10.2L28.3 23.6"></path></svg><span class="ramp__n mono">13</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16H38V21H27.5V33H38V38H10V33H20.5V21H10Z"></path><path d="M24 8.5V14.8"></path><path d="M21.3 10.7L24 14.8L26.7 10.7"></path><circle cx="24" cy="27" r="1.9" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">14</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 36H41"></path><rect x="8.5" y="27" width="6" height="9" rx="0.8"></rect><rect x="16.9" y="19" width="6" height="17" rx="0.8"></rect><rect x="25.3" y="12" width="6" height="24" rx="0.8"></rect><rect x="33.7" y="22" width="6" height="14" rx="0.8"></rect><path d="M6 20.5H42" stroke-dasharray="2.4 3.2"></path><circle cx="40.5" cy="20.5" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">15</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 10Q14 8 16 8H32Q34 8 34 10V34L32 38 30 34 28 38 26 34 24 38 22 34 20 38 18 34 16 38 14 34Z"></path><path d="M18.5 14H29.5"></path><path d="M18.5 20L29.5 32M29.5 20L18.5 32"></path></svg><span class="ramp__n mono">16</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="37" r="2.6" fill="currentColor" stroke="none"></circle><circle cx="20.5" cy="29" r="4.2"></circle><circle cx="35" cy="17" r="6"></circle><path d="M11.1 35.5L16.7 31.6"></path><path d="M14.8 36.1L16.7 31.6L11.8 31.8"></path><path d="M23.7 26.3L30.1 21.1"></path><path d="M28.6 25.8L30.1 21.1L25.2 21.7"></path></svg><span class="ramp__n mono">17</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 14.5L33.5 24 24 33.5 14.5 24Z"></path><path d="M24 7V11.8M24 36.2V41M7 24H11.8M36.2 24H41"></path><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">18</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 10L35.5 19"></path><circle cx="24" cy="14.5" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 14.5V38M17 38H31"></path><path d="M12.5 10L7.5 17M12.5 10L17.5 17M7.5 17Q12.5 26 17.5 17"></path><path d="M35.5 19L30.5 26M35.5 19L40.5 26M30.5 26Q35.5 35 40.5 26"></path></svg><span class="ramp__n mono">19</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="32" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 32H33A7.5 7.5 0 0 0 33 17H13"></path><path d="M17.1 14.3L13 17L17.1 19.7"></path></svg><span class="ramp__n mono">20</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 9V17.5L13.5 32.5Q12 37 16.5 37H31.5Q36 37 34.5 32.5L27.5 17.5V9"></path><path d="M17.5 9H30.5"></path><path d="M15.4 29.5H32.6"></path><circle cx="24" cy="33.4" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="20" cy="31.2" r="1.4"></circle></svg><span class="ramp__n mono">21</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8.8H31L39.2 17V31L31 39.2H17L8.8 31V17Z"></path><path d="M15 33L33 15"></path><circle cx="28.8" cy="29.2" r="2.2" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">22</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 39.5V28"></path><path d="M16.5 39.5H31.5"></path><circle cx="24" cy="28" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 28L10 11"></path><path d="M14.7 12.4L10 11L10.6 15.9"></path><path d="M24 28L38 12" stroke-dasharray="2.4 3.2"></path></svg><span class="ramp__n mono">23</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="26" r="8.3"></circle><path d="M24 26V19.8M24 26H29.8"></path><circle cx="24" cy="26" r="2.3" fill="currentColor" stroke="none"></circle><path d="M13.3 36.7A15.2 15.2 0 1 1 34.7 36.7"></path><path d="M35.7 31.9L34.7 36.7L39.5 35.7"></path></svg><span class="ramp__n mono">24</span></span></div>
+        </div>
+    
+        <div class="ramp__row">
+          <div class="ramp__label mono"><b>15 px</b><span>Picker chips · stroke 1.9</span></div>
+          <div class="ramp__glyphs"><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8"></path><circle cx="24" cy="24" r="2.7" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">01</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="2.4" fill="currentColor" stroke="none"></circle><path d="M24 11.5V18.5M24 18.5L11 29.5M24 18.5V29.7M24 18.5L37 29"></path><circle cx="11" cy="33.5" r="4"></circle><rect x="20.2" y="29.7" width="7.6" height="7.6" rx="1.8"></rect><path d="M37 29L41.4 33.4 37 37.8 32.6 33.4Z"></path></svg><span class="ramp__n mono">02</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="32" height="32" rx="2.4"></rect><rect x="16" y="16" width="16" height="16" rx="2"></rect><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"></circle><path d="M24 24L41.6 4.4"></path><path d="M40.8 9.2L41.6 4.4L36.9 5.7"></path></svg><span class="ramp__n mono">03</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="34" cy="14" r="5.2"></circle><circle cx="34" cy="14" r="2.4" fill="currentColor" stroke="none"></circle><path d="M30.3 17.7L23 25V31.5H13V38"></path><path d="M10.3 33.9L13 38L15.7 33.9"></path></svg><span class="ramp__n mono">04</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8H13V40H8M40 8H35V40H40"></path><ellipse cx="24" cy="24" rx="8" ry="11.5"></ellipse></svg><span class="ramp__n mono">05</span></span><span class="ramp__item" style="color:var(--blue)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="11" r="4"></circle><circle cx="36.1" cy="32" r="4"></circle><circle cx="11.9" cy="32" r="4"></circle><path d="M29.9 12.3A14 14 0 0 1 37.9 26.2"></path><path d="M35.6 21.9L37.9 26.2L40.9 22.3"></path><path d="M32 36.5A14 14 0 0 1 16 36.5"></path><path d="M20.9 36.7L16 36.5L17.8 41"></path><path d="M10.1 26.2A14 14 0 0 1 18.1 12.3"></path><path d="M15.5 16.5L18.1 12.3L13.2 11.6"></path><circle cx="24" cy="25" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">06</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="24" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 24L35.4 8.1M10 24L38.8 15.7M10 24H40M10 24L38.8 32.3M10 24L35.4 39.9"></path></svg><span class="ramp__n mono">07</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="27.5" r="8.2"></circle><rect x="28" y="19.9" width="14.6" height="14.6" rx="2.6"></rect><circle cx="14" cy="27.5" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="35.3" cy="27.2" r="2.3" fill="currentColor" stroke="none"></circle><path d="M16.7 18.8Q24.5 6.1 31.1 19.1"></path><path d="M26.9 16.6L31.1 19.1L31.6 14.2"></path></svg><span class="ramp__n mono">08</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 24H41M7 21.5V26.5M41 21.5V26.5"></path><path d="M24 20.4V7.5"></path><path d="M26.7 11.6L24 7.5L21.3 11.6"></path><path d="M24 27.6V40.5" stroke-dasharray="2.4 3.2"></path><path d="M21.3 36.4L24 40.5L26.7 36.4"></path><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">09</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.4"></rect><rect x="8" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="8" width="12" height="12" rx="2.4" stroke-dasharray="2.4 3.2"></rect><path d="M31 14H37"></path></svg><span class="ramp__n mono">10</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 37H40"></path><path d="M13 33.5V40.5M35 33.5V40.5"></path><circle cx="24" cy="37" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 34.5C24 26 27 19 33.5 15.4" stroke-dasharray="2.4 3.2"></path><path d="M36.5 8.7V17.3M32.8 10.85L40.2 15.15M40.2 10.85L32.8 15.15"></path></svg><span class="ramp__n mono">11</span></span><span class="ramp__item" style="color:var(--orange)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="9" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="14" height="18" rx="2.5" fill="currentColor" stroke="none"></rect></svg><span class="ramp__n mono">12</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="37.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M10.6 36.3L14.2 34.4M19.7 31.1L23.3 28.7"></path><path d="M28.1 24.6L32.9 19.4" stroke-dasharray="2.4 3.2"></path><circle cx="17" cy="32.8" r="3.2"></circle><circle cx="26" cy="27" r="3.2"></circle><path d="M28.3 10.2L41.7 23.6M41.7 10.2L28.3 23.6"></path></svg><span class="ramp__n mono">13</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16H38V21H27.5V33H38V38H10V33H20.5V21H10Z"></path><path d="M24 8.5V14.8"></path><path d="M21.3 10.7L24 14.8L26.7 10.7"></path><circle cx="24" cy="27" r="1.9" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">14</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 36H41"></path><rect x="8.5" y="27" width="6" height="9" rx="0.8"></rect><rect x="16.9" y="19" width="6" height="17" rx="0.8"></rect><rect x="25.3" y="12" width="6" height="24" rx="0.8"></rect><rect x="33.7" y="22" width="6" height="14" rx="0.8"></rect><path d="M6 20.5H42" stroke-dasharray="2.4 3.2"></path><circle cx="40.5" cy="20.5" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">15</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 10Q14 8 16 8H32Q34 8 34 10V34L32 38 30 34 28 38 26 34 24 38 22 34 20 38 18 34 16 38 14 34Z"></path><path d="M18.5 14H29.5"></path><path d="M18.5 20L29.5 32M29.5 20L18.5 32"></path></svg><span class="ramp__n mono">16</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="37" r="2.6" fill="currentColor" stroke="none"></circle><circle cx="20.5" cy="29" r="4.2"></circle><circle cx="35" cy="17" r="6"></circle><path d="M11.1 35.5L16.7 31.6"></path><path d="M14.8 36.1L16.7 31.6L11.8 31.8"></path><path d="M23.7 26.3L30.1 21.1"></path><path d="M28.6 25.8L30.1 21.1L25.2 21.7"></path></svg><span class="ramp__n mono">17</span></span><span class="ramp__item" style="color:var(--green)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 14.5L33.5 24 24 33.5 14.5 24Z"></path><path d="M24 7V11.8M24 36.2V41M7 24H11.8M36.2 24H41"></path><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">18</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 10L35.5 19"></path><circle cx="24" cy="14.5" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 14.5V38M17 38H31"></path><path d="M12.5 10L7.5 17M12.5 10L17.5 17M7.5 17Q12.5 26 17.5 17"></path><path d="M35.5 19L30.5 26M35.5 19L40.5 26M30.5 26Q35.5 35 40.5 26"></path></svg><span class="ramp__n mono">19</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="32" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 32H33A7.5 7.5 0 0 0 33 17H13"></path><path d="M17.1 14.3L13 17L17.1 19.7"></path></svg><span class="ramp__n mono">20</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 9V17.5L13.5 32.5Q12 37 16.5 37H31.5Q36 37 34.5 32.5L27.5 17.5V9"></path><path d="M17.5 9H30.5"></path><path d="M15.4 29.5H32.6"></path><circle cx="24" cy="33.4" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="20" cy="31.2" r="1.4"></circle></svg><span class="ramp__n mono">21</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8.8H31L39.2 17V31L31 39.2H17L8.8 31V17Z"></path><path d="M15 33L33 15"></path><circle cx="28.8" cy="29.2" r="2.2" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">22</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 39.5V28"></path><path d="M16.5 39.5H31.5"></path><circle cx="24" cy="28" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 28L10 11"></path><path d="M14.7 12.4L10 11L10.6 15.9"></path><path d="M24 28L38 12" stroke-dasharray="2.4 3.2"></path></svg><span class="ramp__n mono">23</span></span><span class="ramp__item" style="color:var(--violet)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="26" r="8.3"></circle><path d="M24 26V19.8M24 26H29.8"></path><circle cx="24" cy="26" r="2.3" fill="currentColor" stroke="none"></circle><path d="M13.3 36.7A15.2 15.2 0 1 1 34.7 36.7"></path><path d="M35.7 31.9L34.7 36.7L39.5 35.7"></path></svg><span class="ramp__n mono">24</span></span></div>
+        </div>
+    
+        <div class="ramp__row ramp__row--dark">
+          <div class="ramp__label mono"><b>22 px</b><span>Reversed · stroke 1.8</span></div>
+          <div class="ramp__glyphs"><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8"></path><circle cx="24" cy="24" r="2.7" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">01</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="2.4" fill="currentColor" stroke="none"></circle><path d="M24 11.5V18.5M24 18.5L11 29.5M24 18.5V29.7M24 18.5L37 29"></path><circle cx="11" cy="33.5" r="4"></circle><rect x="20.2" y="29.7" width="7.6" height="7.6" rx="1.8"></rect><path d="M37 29L41.4 33.4 37 37.8 32.6 33.4Z"></path></svg><span class="ramp__n mono">02</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="32" height="32" rx="2.4"></rect><rect x="16" y="16" width="16" height="16" rx="2"></rect><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"></circle><path d="M24 24L41.6 4.4"></path><path d="M40.8 9.2L41.6 4.4L36.9 5.7"></path></svg><span class="ramp__n mono">03</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="34" cy="14" r="5.2"></circle><circle cx="34" cy="14" r="2.4" fill="currentColor" stroke="none"></circle><path d="M30.3 17.7L23 25V31.5H13V38"></path><path d="M10.3 33.9L13 38L15.7 33.9"></path></svg><span class="ramp__n mono">04</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8H13V40H8M40 8H35V40H40"></path><ellipse cx="24" cy="24" rx="8" ry="11.5"></ellipse></svg><span class="ramp__n mono">05</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="11" r="4"></circle><circle cx="36.1" cy="32" r="4"></circle><circle cx="11.9" cy="32" r="4"></circle><path d="M29.9 12.3A14 14 0 0 1 37.9 26.2"></path><path d="M35.6 21.9L37.9 26.2L40.9 22.3"></path><path d="M32 36.5A14 14 0 0 1 16 36.5"></path><path d="M20.9 36.7L16 36.5L17.8 41"></path><path d="M10.1 26.2A14 14 0 0 1 18.1 12.3"></path><path d="M15.5 16.5L18.1 12.3L13.2 11.6"></path><circle cx="24" cy="25" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">06</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="24" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 24L35.4 8.1M10 24L38.8 15.7M10 24H40M10 24L38.8 32.3M10 24L35.4 39.9"></path></svg><span class="ramp__n mono">07</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="27.5" r="8.2"></circle><rect x="28" y="19.9" width="14.6" height="14.6" rx="2.6"></rect><circle cx="14" cy="27.5" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="35.3" cy="27.2" r="2.3" fill="currentColor" stroke="none"></circle><path d="M16.7 18.8Q24.5 6.1 31.1 19.1"></path><path d="M26.9 16.6L31.1 19.1L31.6 14.2"></path></svg><span class="ramp__n mono">08</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 24H41M7 21.5V26.5M41 21.5V26.5"></path><path d="M24 20.4V7.5"></path><path d="M26.7 11.6L24 7.5L21.3 11.6"></path><path d="M24 27.6V40.5" stroke-dasharray="2.4 3.2"></path><path d="M21.3 36.4L24 40.5L26.7 36.4"></path><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">09</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.4"></rect><rect x="8" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="8" width="12" height="12" rx="2.4" stroke-dasharray="2.4 3.2"></rect><path d="M31 14H37"></path></svg><span class="ramp__n mono">10</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 37H40"></path><path d="M13 33.5V40.5M35 33.5V40.5"></path><circle cx="24" cy="37" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 34.5C24 26 27 19 33.5 15.4" stroke-dasharray="2.4 3.2"></path><path d="M36.5 8.7V17.3M32.8 10.85L40.2 15.15M40.2 10.85L32.8 15.15"></path></svg><span class="ramp__n mono">11</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="9" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="14" height="18" rx="2.5" fill="currentColor" stroke="none"></rect></svg><span class="ramp__n mono">12</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="37.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M10.6 36.3L14.2 34.4M19.7 31.1L23.3 28.7"></path><path d="M28.1 24.6L32.9 19.4" stroke-dasharray="2.4 3.2"></path><circle cx="17" cy="32.8" r="3.2"></circle><circle cx="26" cy="27" r="3.2"></circle><path d="M28.3 10.2L41.7 23.6M41.7 10.2L28.3 23.6"></path></svg><span class="ramp__n mono">13</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16H38V21H27.5V33H38V38H10V33H20.5V21H10Z"></path><path d="M24 8.5V14.8"></path><path d="M21.3 10.7L24 14.8L26.7 10.7"></path><circle cx="24" cy="27" r="1.9" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">14</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 36H41"></path><rect x="8.5" y="27" width="6" height="9" rx="0.8"></rect><rect x="16.9" y="19" width="6" height="17" rx="0.8"></rect><rect x="25.3" y="12" width="6" height="24" rx="0.8"></rect><rect x="33.7" y="22" width="6" height="14" rx="0.8"></rect><path d="M6 20.5H42" stroke-dasharray="2.4 3.2"></path><circle cx="40.5" cy="20.5" r="2.4" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">15</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 10Q14 8 16 8H32Q34 8 34 10V34L32 38 30 34 28 38 26 34 24 38 22 34 20 38 18 34 16 38 14 34Z"></path><path d="M18.5 14H29.5"></path><path d="M18.5 20L29.5 32M29.5 20L18.5 32"></path></svg><span class="ramp__n mono">16</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="37" r="2.6" fill="currentColor" stroke="none"></circle><circle cx="20.5" cy="29" r="4.2"></circle><circle cx="35" cy="17" r="6"></circle><path d="M11.1 35.5L16.7 31.6"></path><path d="M14.8 36.1L16.7 31.6L11.8 31.8"></path><path d="M23.7 26.3L30.1 21.1"></path><path d="M28.6 25.8L30.1 21.1L25.2 21.7"></path></svg><span class="ramp__n mono">17</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 14.5L33.5 24 24 33.5 14.5 24Z"></path><path d="M24 7V11.8M24 36.2V41M7 24H11.8M36.2 24H41"></path><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">18</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 10L35.5 19"></path><circle cx="24" cy="14.5" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 14.5V38M17 38H31"></path><path d="M12.5 10L7.5 17M12.5 10L17.5 17M7.5 17Q12.5 26 17.5 17"></path><path d="M35.5 19L30.5 26M35.5 19L40.5 26M30.5 26Q35.5 35 40.5 26"></path></svg><span class="ramp__n mono">19</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="32" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 32H33A7.5 7.5 0 0 0 33 17H13"></path><path d="M17.1 14.3L13 17L17.1 19.7"></path></svg><span class="ramp__n mono">20</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 9V17.5L13.5 32.5Q12 37 16.5 37H31.5Q36 37 34.5 32.5L27.5 17.5V9"></path><path d="M17.5 9H30.5"></path><path d="M15.4 29.5H32.6"></path><circle cx="24" cy="33.4" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="20" cy="31.2" r="1.4"></circle></svg><span class="ramp__n mono">21</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8.8H31L39.2 17V31L31 39.2H17L8.8 31V17Z"></path><path d="M15 33L33 15"></path><circle cx="28.8" cy="29.2" r="2.2" fill="currentColor" stroke="none"></circle></svg><span class="ramp__n mono">22</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 39.5V28"></path><path d="M16.5 39.5H31.5"></path><circle cx="24" cy="28" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 28L10 11"></path><path d="M14.7 12.4L10 11L10.6 15.9"></path><path d="M24 28L38 12" stroke-dasharray="2.4 3.2"></path></svg><span class="ramp__n mono">23</span></span><span class="ramp__item" style="color:var(--paper)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="26" r="8.3"></circle><path d="M24 26V19.8M24 26H29.8"></path><circle cx="24" cy="26" r="2.3" fill="currentColor" stroke="none"></circle><path d="M13.3 36.7A15.2 15.2 0 1 1 34.7 36.7"></path><path d="M35.7 31.9L34.7 36.7L39.5 35.7"></path></svg><span class="ramp__n mono">24</span></span></div>
+        </div>
+  </section>
+
+  <section class="proof" id="proof">
+    <header class="sec-head">
+      <div>
+        <p class="sec-kicker"><b>03</b> &nbsp;/&nbsp; Big proof</p>
+        <h2 class="sec-title">The same 24, at 148 pixels.</h2>
+      </div>
+      <p class="sec-note">A drafting grid sits behind each mark. House rules: a solid dot is the decision point; a dashed stroke is what is unselected, implied, or removed.</p>
+    </header>
+    
+      <div class="proof-row" data-family="orient">
+        
+        <article class="proof-card" style="--fc:var(--blue);--fs:var(--blue-soft)">
+          <div class="proof-top mono">
+            <span>01</span>
+            <span class="proof-family">Orient</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 16V8h8M32 8h8v8M40 32v8h-8M16 40H8v-8"></path><circle cx="24" cy="24" r="2.7" fill="currentColor" stroke="none"></circle></svg></div>
+          <h3 class="proof-name">Frame</h3>
+          <div class="proof-slug mono">frame</div>
+          <p class="proof-note">Four crop brackets close around one solid choice.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--blue);--fs:var(--blue-soft)">
+          <div class="proof-top mono">
+            <span>02</span>
+            <span class="proof-family">Orient</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="9" r="2.4" fill="currentColor" stroke="none"></circle><path d="M24 11.5V18.5M24 18.5L11 29.5M24 18.5V29.7M24 18.5L37 29"></path><circle cx="11" cy="33.5" r="4"></circle><rect x="20.2" y="29.7" width="7.6" height="7.6" rx="1.8"></rect><path d="M37 29L41.4 33.4 37 37.8 32.6 33.4Z"></path></svg></div>
+          <h3 class="proof-name">Decompose</h3>
+          <div class="proof-slug mono">decompose</div>
+          <p class="proof-note">One root branches into three unlike parts: ring, square, diamond.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--blue);--fs:var(--blue-soft)">
+          <div class="proof-top mono">
+            <span>03</span>
+            <span class="proof-family">Orient</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="32" height="32" rx="2.4"></rect><rect x="16" y="16" width="16" height="16" rx="2"></rect><circle cx="24" cy="24" r="2.8" fill="currentColor" stroke="none"></circle><path d="M24 24L41.6 4.4"></path><path d="M40.8 9.2L41.6 4.4L36.9 5.7"></path></svg></div>
+          <h3 class="proof-name">Zoom</h3>
+          <div class="proof-slug mono">zoom</div>
+          <p class="proof-note">Nested frames around one point; an arrow climbs out of the frame to the horizon.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--blue);--fs:var(--blue-soft)">
+          <div class="proof-top mono">
+            <span>04</span>
+            <span class="proof-family">Orient</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="34" cy="14" r="5.2"></circle><circle cx="34" cy="14" r="2.4" fill="currentColor" stroke="none"></circle><path d="M30.3 17.7L23 25V31.5H13V38"></path><path d="M10.3 33.9L13 38L15.7 33.9"></path></svg></div>
+          <h3 class="proof-name">Backcast</h3>
+          <div class="proof-slug mono">backcast</div>
+          <p class="proof-note">A target at the finish and a staircase path running backwards from it.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--blue);--fs:var(--blue-soft)">
+          <div class="proof-top mono">
+            <span>05</span>
+            <span class="proof-family">Orient</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8H13V40H8M40 8H35V40H40"></path><ellipse cx="24" cy="24" rx="8" ry="11.5"></ellipse></svg></div>
+          <h3 class="proof-name">Constrain</h3>
+          <div class="proof-slug mono">constrain</div>
+          <p class="proof-note">A tall oval squeezed between two heavy, capped walls.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--blue);--fs:var(--blue-soft)">
+          <div class="proof-top mono">
+            <span>06</span>
+            <span class="proof-family">Orient</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="11" r="4"></circle><circle cx="36.1" cy="32" r="4"></circle><circle cx="11.9" cy="32" r="4"></circle><path d="M29.9 12.3A14 14 0 0 1 37.9 26.2"></path><path d="M35.6 21.9L37.9 26.2L40.9 22.3"></path><path d="M32 36.5A14 14 0 0 1 16 36.5"></path><path d="M20.9 36.7L16 36.5L17.8 41"></path><path d="M10.1 26.2A14 14 0 0 1 18.1 12.3"></path><path d="M15.5 16.5L18.1 12.3L13.2 11.6"></path><circle cx="24" cy="25" r="2.4" fill="currentColor" stroke="none"></circle></svg></div>
+          <h3 class="proof-name">Causal Map</h3>
+          <div class="proof-slug mono">causal-map</div>
+          <p class="proof-note">Three nodes circle one outcome in a clockwise loop of arrows.</p>
+        </article>
+      </div>
+      <div class="proof-row" data-family="widen">
+        
+        <article class="proof-card" style="--fc:var(--orange);--fs:var(--orange-soft)">
+          <div class="proof-top mono">
+            <span>07</span>
+            <span class="proof-family">Widen</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="24" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 24L35.4 8.1M10 24L38.8 15.7M10 24H40M10 24L38.8 32.3M10 24L35.4 39.9"></path></svg></div>
+          <h3 class="proof-name">Diverge</h3>
+          <div class="proof-slug mono">diverge</div>
+          <p class="proof-note">One point fans into five equal rays.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--orange);--fs:var(--orange-soft)">
+          <div class="proof-top mono">
+            <span>08</span>
+            <span class="proof-family">Widen</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="14" cy="27.5" r="8.2"></circle><rect x="28" y="19.9" width="14.6" height="14.6" rx="2.6"></rect><circle cx="14" cy="27.5" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="35.3" cy="27.2" r="2.3" fill="currentColor" stroke="none"></circle><path d="M16.7 18.8Q24.5 6.1 31.1 19.1"></path><path d="M26.9 16.6L31.1 19.1L31.6 14.2"></path></svg></div>
+          <h3 class="proof-name">Analogy</h3>
+          <div class="proof-slug mono">analogy</div>
+          <p class="proof-note">A circle and a square each carry the same solid point, linked by a borrowing arrow.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--orange);--fs:var(--orange-soft)">
+          <div class="proof-top mono">
+            <span>09</span>
+            <span class="proof-family">Widen</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 24H41M7 21.5V26.5M41 21.5V26.5"></path><path d="M24 20.4V7.5"></path><path d="M26.7 11.6L24 7.5L21.3 11.6"></path><path d="M24 27.6V40.5" stroke-dasharray="2.4 3.2"></path><path d="M21.3 36.4L24 40.5L26.7 36.4"></path><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"></circle></svg></div>
+          <h3 class="proof-name">Invert</h3>
+          <div class="proof-slug mono">invert</div>
+          <p class="proof-note">A goal arrow reflected upside-down across a mirror rule.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--orange);--fs:var(--orange-soft)">
+          <div class="proof-top mono">
+            <span>10</span>
+            <span class="proof-family">Widen</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2.4"></rect><rect x="8" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="28" width="12" height="12" rx="2.4"></rect><rect x="28" y="8" width="12" height="12" rx="2.4" stroke-dasharray="2.4 3.2"></rect><path d="M31 14H37"></path></svg></div>
+          <h3 class="proof-name">Subtract</h3>
+          <div class="proof-slug mono">subtract</div>
+          <p class="proof-note">Four tiles; the top-right one is dashed away and crossed with a minus.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--orange);--fs:var(--orange-soft)">
+          <div class="proof-top mono">
+            <span>11</span>
+            <span class="proof-family">Widen</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 37H40"></path><path d="M13 33.5V40.5M35 33.5V40.5"></path><circle cx="24" cy="37" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 34.5C24 26 27 19 33.5 15.4" stroke-dasharray="2.4 3.2"></path><path d="M36.5 8.7V17.3M32.8 10.85L40.2 15.15M40.2 10.85L32.8 15.15"></path></svg></div>
+          <h3 class="proof-name">What If</h3>
+          <div class="proof-slug mono">what-if</div>
+          <p class="proof-note">Three premises on a world line; one lifts off as a dashed branch to an asterisk.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--orange);--fs:var(--orange-soft)">
+          <div class="proof-top mono">
+            <span>12</span>
+            <span class="proof-family">Widen</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="9" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="24" height="24" rx="2.5"></rect><rect x="17" y="15" width="14" height="18" rx="2.5" fill="currentColor" stroke="none"></rect></svg></div>
+          <h3 class="proof-name">Combine</h3>
+          <div class="proof-slug mono">combine</div>
+          <p class="proof-note">Two offset frames overlap into a solid third thing.</p>
+        </article>
+      </div>
+      <div class="proof-row" data-family="test">
+        
+        <article class="proof-card" style="--fc:var(--green);--fs:var(--green-soft)">
+          <div class="proof-top mono">
+            <span>13</span>
+            <span class="proof-family">Test</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.5" cy="37.5" r="2.4" fill="currentColor" stroke="none"></circle><path d="M10.6 36.3L14.2 34.4M19.7 31.1L23.3 28.7"></path><path d="M28.1 24.6L32.9 19.4" stroke-dasharray="2.4 3.2"></path><circle cx="17" cy="32.8" r="3.2"></circle><circle cx="26" cy="27" r="3.2"></circle><path d="M28.3 10.2L41.7 23.6M41.7 10.2L28.3 23.6"></path></svg></div>
+          <h3 class="proof-name">Premortem</h3>
+          <div class="proof-slug mono">premortem</div>
+          <p class="proof-note">A rising plan path, two checkpoints, and the large X at its end.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--green);--fs:var(--green-soft)">
+          <div class="proof-top mono">
+            <span>14</span>
+            <span class="proof-family">Test</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 16H38V21H27.5V33H38V38H10V33H20.5V21H10Z"></path><path d="M24 8.5V14.8"></path><path d="M21.3 10.7L24 14.8L26.7 10.7"></path><circle cx="24" cy="27" r="1.9" fill="currentColor" stroke="none"></circle></svg></div>
+          <h3 class="proof-name">Steelman</h3>
+          <div class="proof-slug mono">steelman</div>
+          <p class="proof-note">An I-beam — the steel man — takes a downward load; the strongest case, built to bear weight.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--green);--fs:var(--green-soft)">
+          <div class="proof-top mono">
+            <span>15</span>
+            <span class="proof-family">Test</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 36H41"></path><rect x="8.5" y="27" width="6" height="9" rx="0.8"></rect><rect x="16.9" y="19" width="6" height="17" rx="0.8"></rect><rect x="25.3" y="12" width="6" height="24" rx="0.8"></rect><rect x="33.7" y="22" width="6" height="14" rx="0.8"></rect><path d="M6 20.5H42" stroke-dasharray="2.4 3.2"></path><circle cx="40.5" cy="20.5" r="2.4" fill="currentColor" stroke="none"></circle></svg></div>
+          <h3 class="proof-name">Base Rate</h3>
+          <div class="proof-slug mono">base-rate</div>
+          <p class="proof-note">A histogram of ordinary outcomes, with a dashed typical line across it.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--green);--fs:var(--green-soft)">
+          <div class="proof-top mono">
+            <span>16</span>
+            <span class="proof-family">Test</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 10Q14 8 16 8H32Q34 8 34 10V34L32 38 30 34 28 38 26 34 24 38 22 34 20 38 18 34 16 38 14 34Z"></path><path d="M18.5 14H29.5"></path><path d="M18.5 20L29.5 32M29.5 20L18.5 32"></path></svg></div>
+          <h3 class="proof-name">Falsify</h3>
+          <div class="proof-slug mono">falsify</div>
+          <p class="proof-note">A claim on a torn receipt, struck through with an X.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--green);--fs:var(--green-soft)">
+          <div class="proof-top mono">
+            <span>17</span>
+            <span class="proof-family">Test</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="37" r="2.6" fill="currentColor" stroke="none"></circle><circle cx="20.5" cy="29" r="4.2"></circle><circle cx="35" cy="17" r="6"></circle><path d="M11.1 35.5L16.7 31.6"></path><path d="M14.8 36.1L16.7 31.6L11.8 31.8"></path><path d="M23.7 26.3L30.1 21.1"></path><path d="M28.6 25.8L30.1 21.1L25.2 21.7"></path></svg></div>
+          <h3 class="proof-name">Second-Order</h3>
+          <div class="proof-slug mono">second-order</div>
+          <p class="proof-note">One point, two arrows, two widening rings — then what? then what?</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--green);--fs:var(--green-soft)">
+          <div class="proof-top mono">
+            <span>18</span>
+            <span class="proof-family">Test</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 14.5L33.5 24 24 33.5 14.5 24Z"></path><path d="M24 7V11.8M24 36.2V41M7 24H11.8M36.2 24H41"></path><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"></circle></svg></div>
+          <h3 class="proof-name">Crux</h3>
+          <div class="proof-slug mono">crux</div>
+          <p class="proof-note">A diamond datum mark, crosshaired by four ticks, holding the decisive point.</p>
+        </article>
+      </div>
+      <div class="proof-row" data-family="decide">
+        
+        <article class="proof-card" style="--fc:var(--violet);--fs:var(--violet-soft)">
+          <div class="proof-top mono">
+            <span>19</span>
+            <span class="proof-family">Decide</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 10L35.5 19"></path><circle cx="24" cy="14.5" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 14.5V38M17 38H31"></path><path d="M12.5 10L7.5 17M12.5 10L17.5 17M7.5 17Q12.5 26 17.5 17"></path><path d="M35.5 19L30.5 26M35.5 19L40.5 26M30.5 26Q35.5 35 40.5 26"></path></svg></div>
+          <h3 class="proof-name">Tradeoff</h3>
+          <div class="proof-slug mono">tradeoff</div>
+          <p class="proof-note">A balance with one pan lower than the other.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--violet);--fs:var(--violet-soft)">
+          <div class="proof-top mono">
+            <span>20</span>
+            <span class="proof-family">Decide</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="32" r="2.5" fill="currentColor" stroke="none"></circle><path d="M10 32H33A7.5 7.5 0 0 0 33 17H13"></path><path d="M17.1 14.3L13 17L17.1 19.7"></path></svg></div>
+          <h3 class="proof-name">Reversibility</h3>
+          <div class="proof-slug mono">reversibility</div>
+          <p class="proof-note">A path that doubles back in a clean U-turn, start dot marked.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--violet);--fs:var(--violet-soft)">
+          <div class="proof-top mono">
+            <span>21</span>
+            <span class="proof-family">Decide</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 9V17.5L13.5 32.5Q12 37 16.5 37H31.5Q36 37 34.5 32.5L27.5 17.5V9"></path><path d="M17.5 9H30.5"></path><path d="M15.4 29.5H32.6"></path><circle cx="24" cy="33.4" r="2.3" fill="currentColor" stroke="none"></circle><circle cx="20" cy="31.2" r="1.4"></circle></svg></div>
+          <h3 class="proof-name">Smallest Test</h3>
+          <div class="proof-slug mono">smallest-test</div>
+          <p class="proof-note">A single small flask, one level line, one sample.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--violet);--fs:var(--violet-soft)">
+          <div class="proof-top mono">
+            <span>22</span>
+            <span class="proof-family">Decide</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 8.8H31L39.2 17V31L31 39.2H17L8.8 31V17Z"></path><path d="M15 33L33 15"></path><circle cx="28.8" cy="29.2" r="2.2" fill="currentColor" stroke="none"></circle></svg></div>
+          <h3 class="proof-name">Say No</h3>
+          <div class="proof-slug mono">say-no</div>
+          <p class="proof-note">A stop-sign octagon struck through, with one refused commitment dot.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--violet);--fs:var(--violet-soft)">
+          <div class="proof-top mono">
+            <span>23</span>
+            <span class="proof-family">Decide</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 39.5V28"></path><path d="M16.5 39.5H31.5"></path><circle cx="24" cy="28" r="2.5" fill="currentColor" stroke="none"></circle><path d="M24 28L10 11"></path><path d="M14.7 12.4L10 11L10.6 15.9"></path><path d="M24 28L38 12" stroke-dasharray="2.4 3.2"></path></svg></div>
+          <h3 class="proof-name">Decide</h3>
+          <div class="proof-slug mono">decide</div>
+          <p class="proof-note">A fork: one arm solid and arrowed, one dashed, with the call noted on a receipt line.</p>
+        </article>
+        <article class="proof-card" style="--fc:var(--violet);--fs:var(--violet-soft)">
+          <div class="proof-top mono">
+            <span>24</span>
+            <span class="proof-family">Decide</span>
+          </div>
+          <div class="proof-glyph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="148" height="148" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="26" r="8.3"></circle><path d="M24 26V19.8M24 26H29.8"></path><circle cx="24" cy="26" r="2.3" fill="currentColor" stroke="none"></circle><path d="M13.3 36.7A15.2 15.2 0 1 1 34.7 36.7"></path><path d="M35.7 31.9L34.7 36.7L39.5 35.7"></path></svg></div>
+          <h3 class="proof-name">Review</h3>
+          <div class="proof-slug mono">review</div>
+          <p class="proof-note">A clock wrapped in a returning arrow.</p>
+        </article>
+      </div>
+  </section>
+
+  <section class="notes" id="notes">
+    <div class="notes-grid">
+      <div class="note">
+        <span class="note-no">A / GRID</span>
+        <h3>One 48-unit field.</h3>
+        <p>All 24 marks share one grid and one optical centre. Nodes are about 8 units across, the accent dot 4.6, the pen 2. Most marks sit inside the 8–40 field; arrowheads and chart axes break it a little.</p>
+      </div>
+      <div class="note">
+        <span class="note-no">B / STROKE</span>
+        <h3>One pen, no fills.</h3>
+        <p>2-unit strokes, round caps and joins throughout. The only filled marks are the solid dots and the shared overlap in Combine — “the third thing”.</p>
+      </div>
+      <div class="note">
+        <span class="note-no">C / HOT DOT</span>
+        <h3>The move turns here.</h3>
+        <p>The choice in Frame, the sample in Smallest Test, the fulcrum in Tradeoff, the outcome in Causal Map, the same point in two hosts for Analogy. Solid dots mark whatever a move turns on.</p>
+      </div>
+      <div class="note">
+        <span class="note-no">D / DASHED</span>
+        <h3>Ghosts and exits.</h3>
+        <p>Dashes mean “not this / not yet”: the unchosen arm in Decide, the reflected goal in Invert, the removed tile in Subtract, the altered world in What If.</p>
+      </div>
+    </div>
+    <div class="colorkey"><span class="key" style="--fc:var(--blue)"><i></i>Orient <em>#1d3fd8</em></span><span class="key" style="--fc:var(--orange)"><i></i>Widen <em>#ef4a1a</em></span><span class="key" style="--fc:var(--green)"><i></i>Test <em>#0d6b46</em></span><span class="key" style="--fc:var(--violet)"><i></i>Decide <em>#6b2db6</em></span></div>
+  </section>
+
+  <footer>
+    <span>The Thinking Library · Part Glyph Specimen · qa/glyphs</span>
+    <span>24 glyphs · src/components/PartGlyph.tsx · generated from the live component</span>
+  </footer>
+</div>
+</body>
+</html>

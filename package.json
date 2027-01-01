@@ -1,0 +1,44 @@
+{
+  "name": "thinking-library",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Thinking Library — a component library for the work of thinking.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsx scripts/export-library.ts && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "export": "tsx scripts/export-library.ts"
+  },
+  "keywords": [
+    "thinking",
+    "decision-making",
+    "mental-models",
+    "component-library"
+  ],
+  "author": "BuildUseful",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@fontsource/instrument-serif": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

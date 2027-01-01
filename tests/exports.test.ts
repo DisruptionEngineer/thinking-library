@@ -1,0 +1,47 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { PARTS } from "../src/data/parts";
+import { RECIPES } from "../src/data/stacks";
+
+const PUBLIC = join(process.cwd(), "public");
+
+describe("the generated public exports", () => {
+  it("ships no hard-coded localhost origin", () => {
+    for (const file of ["llms.txt", "llms-full.txt", "robots.txt", "thinking-library.json"]) {
+      const text = readFileSync(join(PUBLIC, file), "utf8");
+      expect(text, file).not.toContain("localhost");
+      expect(text, file).not.toContain("127.0.0.1");
+    }
+  });
+
+  it("uses site-relative URLs when no SITE_URL was set", () => {
+    const json = JSON.parse(readFileSync(join(PUBLIC, "thinking-library.json"), "utf8")) as {
+      meta: { url: string };
+      parts: { url: string }[];
+      stacks: { url: string }[];
+    };
+    expect(json.meta.url).toBe("/");
+    expect(json.parts).toHaveLength(PARTS.length);
+    expect(json.parts[0].url).toBe("/parts/frame");
+    expect(json.stacks).toHaveLength(RECIPES.length);
+    expect(json.stacks[0].url).toBe("/workbench?recipe=one-way-door");
+    expect(existsSync(join(PUBLIC, "sitemap.xml"))).toBe(false);
+    expect(readFileSync(join(PUBLIC, "robots.txt"), "utf8")).not.toContain("Sitemap:");
+  });
+
+  it("exports every part and its complete prompt", () => {
+    const json = JSON.parse(readFileSync(join(PUBLIC, "thinking-library.json"), "utf8")) as {
+      parts: { slug: string; prompt: string; output: unknown[] }[];
+      stacks: { prompt: string }[];
+      specimen: { parts: unknown[] };
+    };
+    expect(json.parts.map((p) => p.slug)).toEqual(PARTS.map((p) => p.slug));
+    for (const part of json.parts) {
+      expect(part.prompt.length).toBeGreaterThan(400);
+      expect(part.output.length).toBeGreaterThanOrEqual(3);
+    }
+    expect(json.stacks.every((stack) => stack.prompt.length > 1000)).toBe(true);
+    expect(json.specimen.parts).toHaveLength(7);
+  });
+});

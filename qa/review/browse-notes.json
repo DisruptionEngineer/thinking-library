@@ -1,0 +1,452 @@
+{
+  "console": [],
+  "pageErrors": [],
+  "checks": {
+    "home": {
+      "title": "The Thinking Library — Have a second thought.",
+      "description": "Twenty-four small, reusable thinking moves—each with a clear input, a clear output, and a prompt that runs anywhere. Frame a decision, widen your options, test the idea, and make the call.",
+      "scrollHeight": 6681,
+      "h1": "Have a\nsecond thought.",
+      "h2s": [
+        "The One-Way Door",
+        "Before the parts,\ntwo rules.",
+        "Frameworks get read once.\nParts get reached for.",
+        "Twenty-four parts.\nFour jobs.",
+        "Parts are the unit.\nA stack is the sentence.",
+        "Should we hire a full-time designer?"
+      ]
+    },
+    "homeLinks": [
+      "#main",
+      "/",
+      "/library",
+      "/stacks",
+      "/workbench",
+      "/about",
+      "#rules",
+      "/parts/frame",
+      "/parts/reversibility",
+      "/parts/invert",
+      "/parts/crux",
+      "/parts/smallest-test",
+      "/parts/decide",
+      "/parts/review",
+      "/workbench?recipe=one-way-door",
+      "/library?family=orient",
+      "/parts/decompose",
+      "/parts/zoom",
+      "/parts/backcast",
+      "/parts/constrain",
+      "/parts/causal-map",
+      "/library?family=widen",
+      "/parts/diverge",
+      "/parts/analogy",
+      "/parts/subtract",
+      "/parts/what-if",
+      "/parts/combine",
+      "/library?family=test",
+      "/parts/premortem",
+      "/parts/steelman",
+      "/parts/base-rate",
+      "/parts/falsify",
+      "/parts/second-order",
+      "/library?family=decide",
+      "/parts/tradeoff",
+      "/parts/say-no",
+      "/workbench?recipe=stuck-problem",
+      "/workbench?recipe=too-good-plan",
+      "/workbench?recipe=clean-no",
+      "/workbench?recipe=blank-page",
+      "/specimen",
+      "/llms.txt",
+      "/thinking-library.json",
+      "https://builduseful.io",
+      "#top"
+    ],
+    "heroFlow": {
+      "url": "http://127.0.0.1:5173/workbench",
+      "heading": [
+        "Bring the brief.\nBuild the stack."
+      ],
+      "bodyTop": "THE WORKBENCH\nDRAFTS STAY IN THIS BROWSER · NO ACCOUNT\nSTART FRESH\nBring the brief.\nBuild the stack.\n\nThis page doesn’t call an AI. It compiles your thinking stack into a run sheet—a prompt for any model, or a worksheet for your own brain.\n\n01\nBRIEF\n02\nSTACK\n03\nRUN SHEET\n01 / THE BRIEF\n36 / 1200\nWhat are you trying to think through?\n\nPlain words are fine. You don’t need a perfect question—that’s what Frame is for.\n\nTRY ONE:\nShould we hire a full-time designer?\nUsers sign up, then disappear after week one.\nHow do we make onboarding feel less like paperwork?\nHOUSE RULE 01\n\nCould a human answer it within 15 seconds? Then answer it and proceed. Not every question earns a stack.\n\nSUGGESTED ROUTE\n7 PARTS · ~25 MIN\nThe One-Way Door\n\nFor the decision you can’t quietly undo.\n\nIN USE\n\nNO ACCOUNT. YOUR BRIEF, STACK, AND ANSWERS STAY IN THIS BROWSER.\n\n02 / YOUR STACK\nRECIPE 01 / 05\nThe One-Way Door\n\nFor the decision you can’t quietly undo.\n\n7\nPARTS\n25\nMIN\nYOUR BRIEF\nREADS AS A situation\n01\nFrame\nORIENT\n~3 MIN\n\nTurn a fog into a choice.\n\nIN situation\n→\nOUT frame\nFRAME → REVERSIBILITY · FITS\n02\nReversibility\nDECIDE\n~4 MIN\n\nMatch the speed to the exit.\n\nIN frame\n→\nOUT decision\nDECISION → INVERT · FITS\n03\nInvert\nWIDEN\n~4 MIN\n\nAsk how to guarantee failure.\n\nIN frame\n→\nOUT risks\nRISKS → CRUX · FITS\n04\nCrux\nTEST\n~4 MIN\n\nFind the one question that decides it.\n\nIN options\n→\nOUT question\nQUESTION → SMALLEST TEST · FITS\n05\nSmallest Test\nDECIDE\n~4 MIN\n\nBuy the answer cheaply.\n\nIN question\n→\nOUT test\nTEST → DECIDE · FITS\n06\nDecide\nDECIDE\n~3 MIN\n\nMake the call. Leave a receipt.\n\nIN tradeoff\n→\nOUT record\nRECORD → REVIEW · FITS\n07\nReview\nDECIDE\n~3 MIN\n\nBook the return trip.\n\nIN record\n→\nOUT review\nADD ANOTHER PART\nDRAG THE HANDLE, OR USE THE ARROWS, TO REORDER.\nEVERY PORT FITS. READY WHEN YOU ARE.\n\nNext: compile a run sheet for this brief and these parts.\n\nCOPY LINK\nCOMPILE THE RUN SHEET\nREADS LIKE THE ONE-WAY DOOR. STACK SUGGESTED.",
+      "ctaLabels": [
+        "Menu",
+        "START FRESH",
+        "Should we hire a full-time designer?",
+        "Users sign up, then disappear after week one.",
+        "How do we make onboarding feel less like paperwork?",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "ADD ANOTHER PART",
+        "COPY LINK",
+        "COMPILE THE RUN SHEET",
+        "OPEN THE WORKBENCH"
+      ]
+    },
+    "run": {
+      "url": "http://127.0.0.1:5173/workbench?view=run",
+      "h1": [
+        "Your run sheet."
+      ],
+      "tabs": [
+        "01\nWORKSHEET",
+        "02\nPROMPT FOR A MODEL",
+        "03\nRECORD"
+      ],
+      "stepTitle": [
+        "Frame"
+      ]
+    },
+    "promptTab": {
+      "tabs": [
+        "01\nWORKSHEET",
+        "02\nPROMPT FOR A MODEL",
+        "03\nRECORD\n1/7"
+      ],
+      "body": "PROMPT /7-PART-RUN.TXT\nCOPY PROMPT\nYou are a careful thinking partner. Work through the thinking stack below with me, in order. Do not skip a part.\n\nMY BRIEF\nShould we hire a full-time designer?\n\nTHE STACK\n1. FRAME — Turn a fog into a choice.\nDo: Turn the brief into one decision, stated as a question, with a chooser, a deadline, and what a good answer would unlock.\nQuestions:\n   - What choice are we actually making?\n   - Who decides, and by when?\n   - What would a good answer unlock?\n   - What are we deliberately not deciding here?\nReturn:\n   - Decision question: One sentence, phrased as a real choice.\n   - Chooser: The person or group with the authority to decide.\n   - Deadline: A date by which the call gets made.\n   - The payoff: What a good answer lets you do next.\n   - Not this: The adjacent question you’re parking.\nWatch for: A frame with no deadline is a diary entry.\n\n2. REVERSIBILITY — Match the speed to the exit.\nDo: Classify the decision by what it would cost to undo, then set the process: what to decide fast, what needs a test or approval, and what makes it more reversible.\nQuestions:\n   - If this is wrong, what does the exit cost—and how long?\n   - Is this a one-way or a"
+    },
+    "recordTab": "THINKING RECORD\nDEC 31, 2026\nShould we hire a full-time designer?\n01 FRAME\n02 REVERSIBILITY\n03 INVERT\n04 CRUX\n05 SMALLEST TEST\n06 DECIDE\n07 REVIEW\n01\nFrame\nORIENT\n\nDecision question: Should we commit to a full-time product designer by 1 March?\nChooser: the two partners.\nDeadline: 24 January.\n\n02\nReversibility\nDECIDE\n\nNot answered.\n\n03\nInvert\nWIDEN\n\nNot answered.\n\n04\nCrux\nTEST\n\nNot answered.\n\n05\nSmallest Test\nDECIDE\n\nNot answered.\n\n06\nDecide\nDECIDE\n\nNot answered.\n\n07\nReview\nDECIDE\n\nNot answered.\n\nTHE NEXT MOVE — ONE CONCRETE ACTION THIS WEEK\n\nMADE WITH THE THINKING LIBRARY · DEC 31, 2026\n\nRULE 02 — IF IT DOESN’T CHANGE WHAT YOU DO NEXT, IT ISN’T THINKING YET.",
+    "afterReload": {
+      "url": "http://127.0.0.1:5173/workbench?view=run",
+      "h1": [
+        "Your run sheet."
+      ],
+      "recordTabVisible": 1,
+      "body": "THE WORKBENCH\nDRAFTS STAY IN THIS BROWSER · NO ACCOUNT\nEDIT THE STACK\nYour run sheet.\n\nWork it through on the page, or copy the compiled prompt into any model. The choice is yours—nothing here calls an AI for you.\n\n7\nPARTS\n~25\nMIN\n1\nANSWERED\nCOPY LINK\nSTART OVER\nRUN SHEET · DEC 31, 2026\nShould we hire a full-time designer?\nFRAME\nREVERSIBILITY\nINVERT\nCRUX\nSMALLEST TEST\nDECIDE\nREVIEW\n01\nWORKSHEET\n02\nPROMPT FOR A MODEL\n03\nRECORD\n1/7\n\nTHE ROUTE\n\nFrame\n02\nReversibility\n03\nInvert\n04\nCrux\n05\nSmallest T"
+    },
+    "library": {
+      "cards": 24,
+      "filters": [
+        "ALL\n24",
+        "ORIENT\n6",
+        "WIDEN\n6",
+        "TEST\n6",
+        "DECIDE\n6"
+      ],
+      "sort": 0
+    },
+    "libraryEmpty": "∅\nNo part by that name.\n\nTry a plainer word: decision, option, risk, question, test. Or clear the filters and browse the tray.\n\nCLEAR FILTERS\nTRY “TEST”",
+    "part": {
+      "title": "Frame — Turn a fog into a choice. — The Thinking Library",
+      "h1": [
+        "Frame"
+      ],
+      "h2s": [
+        "When to reach for it",
+        "A small specimen",
+        "How to run it",
+        "The prompt",
+        "Where it goes wrong",
+        "Pairs well with"
+      ],
+      "body": "THE LIBRARY\n/\nORIENT\n/\nFRAME\n\nPART 01 / 24\n·\nORIENT\n·\n~3 MIN\n\nFrame\n\nTurn a fog into a choice.\n\nMost hard thinking starts one level too low: symptoms, details, options. Frame steps up to the choice that actually has to be made. It turns a fog into a decision that someone owns by a date.\n\nADD TO A STACK\nCOPY THE PROMPT\nSEE THE PROMPT\n\nSPECIMEN NO. 01\nORIENT\nTAKES\na situation\n→\nRETURNS\na decision frame\n“\n\nIf it doesn’t name a chooser and a deadline, it’s a worry—not a frame.\n\n01\nWhen to reach for it\nREACH FOR IT\nThe conversation keeps circling symptoms, options, or anecdotes.\nYou have a deadline, but no agreed question.\nYou suspect you’re solving the wrong problem.\nDON’T REACH FOR IT\nThe decision is already made and you’re only drafting the announcement.\nIt’s a reversible, 15-second call. Answer it and move on.\n02\nA small specimen\n\nOne brief in. One contract out.\n\nTHE BRIEF\n\n“Our onboarding emails aren’t working. We rewrote them twice and signups still go quiet.”\n\nWHAT COMES BACK\nDECISION QUESTION\n\nShould we replace the three-email onboarding sequence before the March cohort?\n\nCHOOSER\n\nMaya, Head of Growth. She has one week to decide.\n\nDEADLINE\n\nFriday 23 January.\n\nTHE PAYOFF\n\nEither a clear go-ahead to rebuild the sequence, or permission to stop polishing it and test the product instead.\n\nNOT THIS\n\nWhy the copy is weak. That’s a symptom; this is a spend decision.\n\n03\nHow to run it\n01\n\nWrite the choice as a question beginning with “Should we…” or “Which…”.\n\n02\n\nName the person—or group—who actually decides.\n\n03\n\nPut a date on it. No date means no decision.\n\n04\n\nWrite what a good answer would let you do next.\n\n05\n\nWrite what this is not about. Park it.\n\nASK YOURSELF\nWhat choice are we actually making?\nWho decides, and by when?\nWhat would a good answer unlock?\nWhat are we deliberately not deciding here?\nTHE OUTPUT CONTRACT\nDecision question\nOne sentence, phrased as a real choice.\nChooser\nThe person or group with the authority to decide.\nDeadline\nA date by which the call gets made.\nThe payoff\nWhat a good answer lets you do next.\nNot this\nThe adjacent question you’re parking.\n04\nThe prompt\n\nReady for any model. Copy, paste, replace the brief.\n\nPROMPT /FRAME.TXT\nCOPY PROMPT\nYou are a careful thinking partner. Use one move from The Thinking Library: FRAME.\n\nMost hard thinking starts one level too low: symptoms, details, options. Frame steps up to the choice that actually has to be made. It turns a fog into a decision that someone owns by a date.\n\nTHE BRIEF\n[Paste "
+    },
+    "stacks": {
+      "h1": [
+        "Five ways\nthrough."
+      ],
+      "body": "§ STACKS — FIVE ROUTES\n\n5 STACKS · 6–7 PARTS EACH · EVERY LINK TYPED\nFive ways\nthrough.\n\nA stack is a sequence of parts, ordered so each output feeds the next. Start with one whole, drop a part, or rebuild it around your own brief in the workbench.\n\nBUILD YOUR OWN\nBROWSE THE 24 PARTS\nSTACK 01 / 05\n7 PARTS · ~25 MIN\nThe One-Way Door\n\nFor the decision you can’t quietly undo.\n\nA hire, a big contract, a move, a public bet—something that would be expensive to take back. You want a decision you can defend, and a way to make it less permanent.\n\nA BRIEF THIS IS BUILT FOR\n\n“Should we hire a full-time designer?”\n\nTHE SEQUENCE\n\nMake the choice explicit, check how permanent it really is, then try to break it before you commit.\n\nYOU LEAVE WITH\n\nA decision you can defend, the cheapest test that could change it, and a date to look again.\n\nRUN THIS STACK\nSEE IT WORKED END TO END\nTHE STACK, IN ORDER\nALL PORTS FIT\n01\nFrame\nsituation → frame\nFRAME → REVERSIBILITY · FITS\n02\nReversibility\nframe → decision\nDECISION → INVERT · FITS\n03\nInvert\ndecision → risks\nRISKS → CRUX · FITS\n04\nCrux\nrisks → question\nQUESTION → SMALLEST TEST · FITS\n05\nSmallest Test\nquestion → test\nTEST → DECIDE · FITS\n06\nDecide\ntest → record\nRECORD → REVIEW · FITS\n07\nReview\nrecord → review\n\nBRIEF IN → REVIEW OUT\n\nSTACK 02 / 05\n6 PARTS · ~30 MIN\nThe Stuck Problem\n\nFor when the same answer keeps coming back.\n\nYou’ve tried the obvious fixes and the problem keeps returning. You need to understand the machine before you touch it again.\n\nA BRIEF THIS IS BUILT FOR\n\n“Users sign up, then disappear after week one.”\n\nTHE SEQUENCE\n\nCut the problem down, trace the loops, then widen and test—in that order.\n\nYOU LEAVE WITH\n\nA map of what’s really happening, a wider set of options, and one small test to run next.\n\nRUN THIS STACK\nTHE STACK, IN ORDER\nALL PORTS FIT\n01\nDecompose\nsituation → map\nMAP → CAUSAL MAP · FITS\n02\nCausal Map\nmap → map\nMAP → CONSTRAIN · FITS\n03\nConstrain\nmap → options\nOPTIONS → DIVERGE · FITS\n04\nDiverge\noptions → opt"
+    },
+    "stacksToWorkbench": {
+      "url": "http://127.0.0.1:5173/workbench",
+      "stack": "The One-Way Door"
+    },
+    "specimen": {
+      "title": "Specimen 001 — Should we hire a full-time designer? — The Thinking Library",
+      "h1": [
+        "Should we hire a full-time designer?"
+      ],
+      "h2s": [
+        "Frame",
+        "Reversibility",
+        "Invert",
+        "Crux",
+        "Smallest Test",
+        "Decide",
+        "Review",
+        "Yours will sound\nlike you."
+      ],
+      "meta": "A complete Thinking Record, worked end to end with the One-Way Door stack: seven parts, one brief, one call."
+    },
+    "routes": [
+      {
+        "route": "/",
+        "title": "The Thinking Library — Have a second thought.",
+        "desc": "Twenty-four small, reusable thinking moves—each with a clear input, a clear output, and a prompt that runs anywhere. Frame a decision, widen your options, test the idea, and make the call.",
+        "h1": [
+          "Have a\nsecond thought."
+        ],
+        "overflowDesktop": 0
+      },
+      {
+        "route": "/library",
+        "title": "The Library — The Thinking Library",
+        "desc": "Browse all 24 parts of The Thinking Library: small, typed thinking moves for framing, widening, testing, and deciding.",
+        "h1": [
+          "All the parts.\nPick your job."
+        ],
+        "overflowDesktop": 0
+      },
+      {
+        "route": "/parts/frame",
+        "title": "Frame — Turn a fog into a choice. — The Thinking Library",
+        "desc": "Turn a vague worry into one decision with a chooser, a deadline, and a point.",
+        "h1": [
+          "Frame"
+        ],
+        "overflowDesktop": 0
+      },
+      {
+        "route": "/parts/premortem",
+        "title": "Premortem — Assume it failed. Write the story. — The Thinking Library",
+        "desc": "Imagine the plan is already dead—then write the most believable story of how it died.",
+        "h1": [
+          "Premortem"
+        ],
+        "overflowDesktop": 0
+      },
+      {
+        "route": "/stacks",
+        "title": "Five stacks — The Thinking Library",
+        "desc": "Five prebuilt sequences of thinking parts: for a one-way door, a stuck problem, a plan that feels too good, a clean no, and a blank page.",
+        "h1": [
+          "Five ways\nthrough."
+        ],
+        "overflowDesktop": 0
+      },
+      {
+        "route": "/specimen",
+        "title": "Specimen 001 — Should we hire a full-time designer? — The Thinking Library",
+        "desc": "A complete Thinking Record, worked end to end with the One-Way Door stack: seven parts, one brief, one call.",
+        "h1": [
+          "Should we hire a full-time designer?"
+        ],
+        "overflowDesktop": 0
+      },
+      {
+        "route": "/about",
+        "title": "About & method — The Thinking Library",
+        "desc": "Why The Thinking Library exists, how the parts work, the two rules, and where these moves come from.",
+        "h1": [
+          "A library,\nnot a lecture."
+        ],
+        "overflowDesktop": 0
+      },
+      {
+        "route": "/workbench",
+        "title": "The workbench — The Thinking Library",
+        "desc": "Bring a brief, build a stack from the 24 thinking parts, and compile a run sheet you can use with any model or fill in by hand.",
+        "h1": [
+          "Bring the brief.\nBuild the stack."
+        ],
+        "overflowDesktop": 0
+      },
+      {
+        "route": "/workbench?recipe=one-way-door",
+        "title": "The workbench — The Thinking Library",
+        "desc": "Bring a brief, build a stack from the 24 thinking parts, and compile a run sheet you can use with any model or fill in by hand.",
+        "h1": [
+          "Bring the brief.\nBuild the stack."
+        ],
+        "overflowDesktop": 0
+      }
+    ],
+    "mobileMenu": {
+      "links": [
+        "01\nLibrary",
+        "02\nStacks",
+        "03\nWorkbench",
+        "04\nAbout"
+      ],
+      "bodyLocked": "is-locked",
+      "menuOverflow": {
+        "top": 66,
+        "bottom": 844,
+        "height": 778,
+        "innerHeight": 844,
+        "scrollH": 777
+      },
+      "headerZ": {
+        "header": "1000",
+        "menu": "999"
+      }
+    },
+    "mobileMenuNav": {
+      "url": "http://127.0.0.1:5173/library",
+      "menuStill": 0
+    },
+    "mobileRoutes": [
+      {
+        "route": "/",
+        "overflow": 0,
+        "h1": "Have a\nsecond thought.",
+        "overflowEls": [
+          "DIV.marquee__track right=3932",
+          "DIV.marquee__group right=1949",
+          "SPAN.marquee__item right=430",
+          "SPAN.marquee__item right=508",
+          "svg.[object SVGAnimatedString] right=459"
+        ]
+      },
+      {
+        "route": "/library",
+        "overflow": 0,
+        "h1": "All the parts.\nPick your job.",
+        "overflowEls": []
+      },
+      {
+        "route": "/parts/frame",
+        "overflow": 0,
+        "h1": "Frame",
+        "overflowEls": []
+      },
+      {
+        "route": "/stacks",
+        "overflow": 0,
+        "h1": "Five ways\nthrough.",
+        "overflowEls": []
+      },
+      {
+        "route": "/specimen",
+        "overflow": 0,
+        "h1": "Should we hire a full-time designer?",
+        "overflowEls": []
+      },
+      {
+        "route": "/about",
+        "overflow": 0,
+        "h1": "A library,\nnot a lecture.",
+        "overflowEls": []
+      },
+      {
+        "route": "/workbench",
+        "overflow": 0,
+        "h1": "Bring the brief.\nBuild the stack.",
+        "overflowEls": []
+      },
+      {
+        "route": "/workbench?recipe=one-way-door",
+        "overflow": 0,
+        "h1": "Bring the brief.\nBuild the stack.",
+        "overflowEls": []
+      },
+      {
+        "route": "/not-a-real-page",
+        "overflow": 0,
+        "h1": "That page isn’t\nin the library.",
+        "overflowEls": []
+      }
+    ],
+    "mobileSmallTargets": [
+      {
+        "text": "EDIT THE STACK",
+        "w": 96,
+        "h": 17,
+        "cls": "wb-backlink"
+      },
+      {
+        "text": "START OVER",
+        "w": 72,
+        "h": 18,
+        "cls": "tlink wb-tlink"
+      },
+      {
+        "text": "Orient — find the question",
+        "w": 147,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "Widen — make more options",
+        "w": 163,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "Test — try to break it",
+        "w": 114,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "Decide — make the call",
+        "w": 133,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "All 24 parts",
+        "w": 63,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "Five stacks",
+        "w": 64,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "The workbench",
+        "w": 88,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "A worked specimen",
+        "w": 111,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "About & method",
+        "w": 92,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "llms.txt",
+        "w": 41,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "Library JSON",
+        "w": 77,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "BuildUseful ↗",
+        "w": 81,
+        "h": 19,
+        "cls": ""
+      },
+      {
+        "text": "BACK TO TOP ↑",
+        "w": 98,
+        "h": 16,
+        "cls": "site-footer__top"
+      }
+    ]
+  }
+}

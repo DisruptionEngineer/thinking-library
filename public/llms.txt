@@ -1,0 +1,69 @@
+# The Thinking Library — Vol. 01
+
+> A component library for the work of thinking. 24 small, typed, reusable moves for framing, widening, testing, and deciding.
+
+A component library for the work of thinking: 24 small, typed, reusable moves for framing, widening, testing, and deciding.
+
+Links in this file are site-relative; resolve them against the deployed origin.
+Full text for models: /llms-full.txt
+Structured JSON: /thinking-library.json
+
+## The two rules
+
+1. If a human could answer it within 15 seconds, answer it and proceed.
+2. If it doesn’t change what you do next, it isn’t thinking yet.
+
+## How the library works
+
+Each part has one job, a declared input, a declared output, a short method, a runnable prompt, and a failure mode. Parts can be stacked when one part’s output type is in the next part’s accepted input types. A stack, compiled into instructions, is a run sheet. Five prebuilt stacks are ready to use or adapt.
+
+## The four jobs
+
+- **Orient** — Find the real question. Before you solve anything, make sure you are solving the thing that is actually in front of you.
+- **Widen** — Get past the first two options. The first options are rarely the best ones. Make the field bigger before you narrow it.
+- **Test** — Try to break it before reality does. Put pressure on the idea while it is still cheap to change your mind.
+- **Decide** — Turn thought into a move. A thought becomes useful when someone can act on it—and check whether it worked.
+
+## The 24 parts
+
+- [01 Frame](/parts/frame) — Turn a fog into a choice. (a situation → a decision frame)
+- [02 Decompose](/parts/decompose) — Cut along the decision, not the topic. (a situation, a decision frame or a question → a map)
+- [03 Zoom](/parts/zoom) — Change the altitude, change the answer. (a decision frame, a map, a question or a situation → a lens)
+- [04 Backcast](/parts/backcast) — Start at done. Work backwards. (a situation, a decision frame or a plan → a plan)
+- [05 Constrain](/parts/constrain) — Change the rule, not the answer. (a decision frame, a map, options, a plan, a lens or a situation → options)
+- [06 Causal Map](/parts/causal-map) — Draw the machine, not the story. (a map, a question, a situation or a lens → a map)
+- [07 Diverge](/parts/diverge) — Make twelve before you keep one. (a question, options, a decision frame, a map, a lens or a situation → options)
+- [08 Analogy](/parts/analogy) — Steal the answer from another room. (a map, a question, a decision frame or a situation → options)
+- [09 Invert](/parts/invert) — Ask how to guarantee failure. (a decision frame, a plan, options, a decision or a situation → failure modes)
+- [10 Subtract](/parts/subtract) — Take something away. See what’s left. (a plan, options, a decision frame, a map, failure modes or a situation → options)
+- [11 What If](/parts/what-if) — Change one rule of the world. (a decision frame, a plan, options, a map or a situation → options)
+- [12 Combine](/parts/combine) — Put two existing things together. (options, a plan, a situation, a lens or a map → options)
+- [13 Premortem](/parts/premortem) — Assume it failed. Write the story. (a plan, a decision frame, options, a decision or a situation → failure modes)
+- [14 Steelman](/parts/steelman) — Make the other side’s best case. (a claim, a decision frame, options, a plan or a decision → the strongest countercase)
+- [15 Base Rate](/parts/base-rate) — Start with what usually happens. (a question, a decision frame, a plan, options, a claim or a situation → a reference class)
+- [16 Falsify](/parts/falsify) — Name the receipt that would change your mind. (a claim, a reference class, a question, a plan, options, a decision, a decision frame or a situation → a test)
+- [17 Second-Order](/parts/second-order) — Then what? Then what? (a plan, a decision frame, options, a decision, failure modes, a tradeoff or a situation → second-order effects)
+- [18 Crux](/parts/crux) — Find the one question that decides it. (options, a map, failure modes, a question, a claim, a reference class, the strongest countercase, second-order effects, a decision frame or a situation → a question)
+- [19 Tradeoff](/parts/tradeoff) — Name the price of the choice. (options, a decision frame, a plan, the strongest countercase, second-order effects, failure modes or a decision → a tradeoff)
+- [20 Reversibility](/parts/reversibility) — Match the speed to the exit. (a decision frame, options, a plan or a decision → a decision)
+- [21 Smallest Test](/parts/smallest-test) — Buy the answer cheaply. (a question, a claim, a plan, options, a decision frame, a reference class, a test, the strongest countercase or a situation → a test)
+- [22 Say No](/parts/say-no) — Decide what you’re not doing. (a plan, options, a decision frame, a tradeoff or a situation → a decision)
+- [23 Decide](/parts/decide) — Make the call. Leave a receipt. (a tradeoff, options, a test, a decision, a question, a plan, the strongest countercase, second-order effects, failure modes, a reference class or a decision frame → a decision record)
+- [24 Review](/parts/review) — Book the return trip. (a decision record, a decision, a plan or a test → a review date)
+
+## The five stacks
+
+- [The One-Way Door](/workbench?recipe=one-way-door) — For the decision you can’t quietly undo. Parts: Frame → Reversibility → Invert → Crux → Smallest Test → Decide → Review.
+- [The Stuck Problem](/workbench?recipe=stuck-problem) — For when the same answer keeps coming back. Parts: Decompose → Causal Map → Constrain → Diverge → Crux → Smallest Test.
+- [The Too-Good Plan](/workbench?recipe=too-good-plan) — For the plan everyone already loves. Parts: Premortem → Crux → Base Rate → Falsify → Decide → Review.
+- [The Clean No](/workbench?recipe=clean-no) — For deciding what to stop. Parts: Frame → Subtract → Tradeoff → Say No → Decide → Review.
+- [The Blank Page](/workbench?recipe=blank-page) — For an idea you can’t quite see yet. Parts: Frame → Analogy → What If → Diverge → Crux → Smallest Test.
+
+## Where to start
+
+- Read the argument: /about
+- Browse the library: /library
+- Bring a brief and build a stack: /workbench
+- See a full worked record: /specimen
+
+Everything is free to copy and use. No account, no tracking. Answers typed into the workbench stay in the reader’s browser.

@@ -1,0 +1,2473 @@
+# The Thinking Library — Vol. 01
+
+> A component library for the work of thinking: 24 small, typed, reusable moves for framing, widening, testing, and deciding.
+
+Links in this file are site-relative; resolve them against the deployed origin.
+
+## The two rules
+
+01. If a human could answer it within 15 seconds, answer it and proceed.
+02. If it doesn’t change what you do next, it isn’t thinking yet.
+
+## How the library works
+
+Each part is one move with one job: a declared input, a declared output, a short method, a runnable prompt, and a failure mode. Parts can be stacked when one part’s output type is accepted by the next part. A stack, compiled into instructions, is a run sheet.
+
+Ports are typed with a small shared vocabulary: `situation` (a situation), `frame` (a decision frame), `question` (a question), `map` (a map), `perspective` (a lens), `options` (options), `claim` (a claim), `plan` (a plan), `risks` (failure modes), `countercase` (the strongest countercase), `evidence` (a reference class), `test` (a test), `effects` (second-order effects), `tradeoff` (a tradeoff), `decision` (a decision), `record` (a decision record), `review` (a review date).
+
+## Orient — Find the real question
+
+Before you solve anything, make sure you are solving the thing that is actually in front of you.
+
+### 01 · Frame
+
+*Turn a fog into a choice.* — Turn a vague worry into one decision with a chooser, a deadline, and a point.
+
+**Rule of thumb:** If it doesn’t name a chooser and a deadline, it’s a worry—not a frame.
+
+Most hard thinking starts one level too low: symptoms, details, options. Frame steps up to the choice that actually has to be made. It turns a fog into a decision that someone owns by a date.
+
+**Takes:** a situation  **Returns:** a decision frame  **Time:** ~3 min
+
+**Reach for it when:**
+- The conversation keeps circling symptoms, options, or anecdotes.
+- You have a deadline, but no agreed question.
+- You suspect you’re solving the wrong problem.
+
+**Skip it when:**
+- The decision is already made and you’re only drafting the announcement.
+- It’s a reversible, 15-second call. Answer it and move on.
+
+**The move:** Turn the brief into one decision, stated as a question, with a chooser, a deadline, and what a good answer would unlock.
+
+**Method:**
+1. Write the choice as a question beginning with “Should we…” or “Which…”.
+2. Name the person—or group—who actually decides.
+3. Put a date on it. No date means no decision.
+4. Write what a good answer would let you do next.
+5. Write what this is not about. Park it.
+
+**Questions to answer:**
+- What choice are we actually making?
+- Who decides, and by when?
+- What would a good answer unlock?
+- What are we deliberately not deciding here?
+
+**Output contract:**
+- **Decision question:** One sentence, phrased as a real choice.
+- **Chooser:** The person or group with the authority to decide.
+- **Deadline:** A date by which the call gets made.
+- **The payoff:** What a good answer lets you do next.
+- **Not this:** The adjacent question you’re parking.
+
+**Where it goes wrong:**
+- A frame with no deadline is a diary entry.
+- If the answer would be “whatever the data says”, you’ve framed a research project, not a decision.
+
+**Worked example**
+
+Brief: Our onboarding emails aren’t working. We rewrote them twice and signups still go quiet.
+
+- **Decision question:** Should we replace the three-email onboarding sequence before the March cohort?
+- **Chooser:** Maya, Head of Growth. She has one week to decide.
+- **Deadline:** 23 January.
+- **The payoff:** Either a clear go-ahead to rebuild the sequence, or permission to stop polishing it and test the product instead.
+- **Not this:** Why the copy is weak. That’s a symptom; this is a spend decision.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: FRAME.
+
+Most hard thinking starts one level too low: symptoms, details, options. Frame steps up to the choice that actually has to be made. It turns a fog into a decision that someone owns by a date.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Turn the brief into one decision, stated as a question, with a chooser, a deadline, and what a good answer would unlock.
+
+HOW TO RUN IT
+1. Write the choice as a question beginning with “Should we…” or “Which…”.
+2. Name the person—or group—who actually decides.
+3. Put a date on it. No date means no decision.
+4. Write what a good answer would let you do next.
+5. Write what this is not about. Park it.
+
+QUESTIONS TO ANSWER
+- What choice are we actually making?
+- Who decides, and by when?
+- What would a good answer unlock?
+- What are we deliberately not deciding here?
+
+WHAT TO RETURN
+Use these labels as headings:
+- Decision question: One sentence, phrased as a real choice.
+- Chooser: The person or group with the authority to decide.
+- Deadline: A date by which the call gets made.
+- The payoff: What a good answer lets you do next.
+- Not this: The adjacent question you’re parking.
+
+WHAT TO AVOID
+- A frame with no deadline is a diary entry.
+- If the answer would be “whatever the data says”, you’ve framed a research project, not a decision.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/frame
+
+### 02 · Decompose
+
+*Cut along the decision, not the topic.* — Break a big question into a short list of answerable ones—then order them by what decides what.
+
+**Rule of thumb:** Split until one part is obvious and one part is interesting.
+
+A big question feels unanswerable because it is really several questions wearing one coat. Decompose cuts along decisions and dependencies, not headings—so answers to the early parts actually change the later ones.
+
+**Takes:** a situation, a decision frame or a question  **Returns:** a map  **Time:** ~4 min
+
+**Reach for it when:**
+- The question is broad enough to mean three different things.
+- Everyone is researching different parts and nobody can say what the answer will change.
+- A decision is stalled because it’s secretly several decisions.
+
+**Skip it when:**
+- The question is already narrow and testable.
+- You don’t have permission to spend more than 15 minutes on it.
+
+**The move:** Break the brief into 3–5 answerable sub-questions under one parent question, and say what depends on what.
+
+**Method:**
+1. Restate the parent question in one sentence.
+2. Split by what would change the answer—not by topic, phase, or team.
+3. Aim for 3–5 parts. If there are more, make a second cut.
+4. For each part, write the one question it must answer.
+5. Put the highest-leverage unknown first. Leave the rest for later.
+
+**Questions to answer:**
+- What is the parent question?
+- Which smaller questions must be answered to answer it?
+- Which of those answers would change the others?
+- What can stay unresolved without blocking the call?
+
+**Output contract:**
+- **Parent question:** The single question being broken down.
+- **The parts:** 3–5 sub-questions, each answerable in one sitting.
+- **Dependencies:** Which answer has to come first—and why.
+- **First cut:** The one sub-question to answer now.
+
+**Where it goes wrong:**
+- If every sub-question is the same size and shape, you’ve made an outline—not a decomposition.
+- Don’t use “and” to hide two decisions inside one sub-question.
+
+**Worked example**
+
+Brief: Should we move to annual billing?
+
+- **Parent question:** Should we offer an annual plan to our 240 monthly customers this year?
+- **The parts:** 1) How many customers would switch, and at what discount? 2) What does annual cash do to our runway this year? 3) Can billing and support absorb the change before Q3?
+- **Dependencies:** Part 1 changes the value of part 2. Part 3 is a feasibility gate that doesn’t depend on either.
+- **First cut:** Part 1: would enough customers actually switch? Everything else is arithmetic until that’s answered.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: DECOMPOSE.
+
+A big question feels unanswerable because it is really several questions wearing one coat. Decompose cuts along decisions and dependencies, not headings—so answers to the early parts actually change the later ones.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Break the brief into 3–5 answerable sub-questions under one parent question, and say what depends on what.
+
+HOW TO RUN IT
+1. Restate the parent question in one sentence.
+2. Split by what would change the answer—not by topic, phase, or team.
+3. Aim for 3–5 parts. If there are more, make a second cut.
+4. For each part, write the one question it must answer.
+5. Put the highest-leverage unknown first. Leave the rest for later.
+
+QUESTIONS TO ANSWER
+- What is the parent question?
+- Which smaller questions must be answered to answer it?
+- Which of those answers would change the others?
+- What can stay unresolved without blocking the call?
+
+WHAT TO RETURN
+Use these labels as headings:
+- Parent question: The single question being broken down.
+- The parts: 3–5 sub-questions, each answerable in one sitting.
+- Dependencies: Which answer has to come first—and why.
+- First cut: The one sub-question to answer now.
+
+WHAT TO AVOID
+- If every sub-question is the same size and shape, you’ve made an outline—not a decomposition.
+- Don’t use “and” to hide two decisions inside one sub-question.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/decompose
+
+### 03 · Zoom
+
+*Change the altitude, change the answer.* — Look at the same problem from three altitudes—then decide which scale it actually lives at.
+
+**Rule of thumb:** Every problem looks different from the floor, the roof, and ten years out.
+
+A stuck problem is often a problem of scale: too close to see the shape, or too far away to see the friction. Zoom renders the same brief at three altitudes—the person, the system, the season—and asks which view makes the next move obvious.
+
+**Takes:** a decision frame, a map, a question or a situation  **Returns:** a lens  **Time:** ~4 min
+
+**Reach for it when:**
+- Everyone has a strong opinion and no one can agree on the level of the question.
+- A local fix keeps being proposed for a systemic-looking problem—or the reverse.
+- The problem feels dramatic, but you’re not sure it matters at your scale.
+
+**Skip it when:**
+- You already know the exact level where the decision lives.
+- The task is a defined execution step with no strategic choice.
+
+**The move:** Describe the brief from three altitudes—one person, one system, one horizon—and name what changes at each scale.
+
+**Method:**
+1. Write the brief from the floor: one person’s ordinary Tuesday.
+2. Step back to the roof: the system or market around them.
+3. Look out to the horizon: what would make this irrelevant in three years?
+4. Write one sentence about what changes between the views.
+5. Choose the altitude where you can actually act—and name why.
+
+**Questions to answer:**
+- What does this look like to one person in the middle of it?
+- What does it look like across the whole system?
+- What would make this disappear or invert in three years?
+- At which altitude does our next move actually exist?
+
+**Output contract:**
+- **The floor:** One person’s lived experience, in concrete detail.
+- **The roof:** The system, incentives, and patterns around them.
+- **The horizon:** The long view, and what it makes irrelevant.
+- **The working altitude:** Where you’ll act, and the blind spot you’re accepting.
+
+**Where it goes wrong:**
+- Three restatements of the same sentence is not a zoom.
+- Don’t climb to the horizon just to avoid the concrete problem in front of you.
+
+**Worked example**
+
+Brief: Nobody uses the analytics dashboard we built.
+
+- **The floor:** A franchise manager opens it on Monday, can’t find last week’s number, and goes back to her spreadsheet.
+- **The roof:** The dashboard reports company metrics; store managers are paid on different ones. The data is right and the incentive isn’t.
+- **The horizon:** In three years, the useful interface is a weekly sentence, not a dashboard.
+- **The working altitude:** The store. Stop adding charts; test whether the weekly number arrives in time to change a shift.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: ZOOM.
+
+A stuck problem is often a problem of scale: too close to see the shape, or too far away to see the friction. Zoom renders the same brief at three altitudes—the person, the system, the season—and asks which view makes the next move obvious.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Describe the brief from three altitudes—one person, one system, one horizon—and name what changes at each scale.
+
+HOW TO RUN IT
+1. Write the brief from the floor: one person’s ordinary Tuesday.
+2. Step back to the roof: the system or market around them.
+3. Look out to the horizon: what would make this irrelevant in three years?
+4. Write one sentence about what changes between the views.
+5. Choose the altitude where you can actually act—and name why.
+
+QUESTIONS TO ANSWER
+- What does this look like to one person in the middle of it?
+- What does it look like across the whole system?
+- What would make this disappear or invert in three years?
+- At which altitude does our next move actually exist?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The floor: One person’s lived experience, in concrete detail.
+- The roof: The system, incentives, and patterns around them.
+- The horizon: The long view, and what it makes irrelevant.
+- The working altitude: Where you’ll act, and the blind spot you’re accepting.
+
+WHAT TO AVOID
+- Three restatements of the same sentence is not a zoom.
+- Don’t climb to the horizon just to avoid the concrete problem in front of you.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/zoom
+
+### 04 · Backcast
+
+*Start at done. Work backwards.* — Describe the outcome as if it already happened, then work backwards to what must be true first.
+
+**Rule of thumb:** If you can’t picture the finished thing, you can’t reverse-engineer the route.
+
+Forward planning gets pulled toward what is easy to start. Backcasting starts from a vivid, specific picture of done and asks what had to be true before it. It exposes missing prerequisites early and turns a foggy ambition into a sequence.
+
+**Takes:** a situation, a decision frame or a plan  **Returns:** a plan  **Time:** ~5 min
+
+**Reach for it when:**
+- A deadline matters and the path from here feels fuzzy.
+- The team is busy, but no one agrees what “done” looks like.
+- You’re planning from tools and resources rather than from the result.
+
+**Skip it when:**
+- The goal itself isn’t decided yet—frame it first.
+- It’s a well-known routine with a checklist that already works.
+
+**The move:** Write the finished outcome as a specific past-tense scene, then list the conditions that had to be true, backward, until you reach the next move.
+
+**Method:**
+1. Write the outcome as a specific scene in the past tense: date, place, what’s true.
+2. List the things that must already be true the day before.
+3. Keep asking “what had to happen before that?” until you reach this week.
+4. Mark the prerequisite you’re least sure is achievable.
+5. Write the first step—the one closest to now.
+
+**Questions to answer:**
+- What exactly is true on the day it works?
+- What had to be true the day before?
+- What before that? Keep going until this week.
+- Which prerequisite is the real gate?
+
+**Output contract:**
+- **The finish line:** A dated, specific picture of the outcome.
+- **Prerequisites:** The chain of “must already be true” conditions.
+- **The gate:** The shakiest prerequisite that could sink the rest.
+- **First step:** The nearest backward step you can start now.
+
+**Where it goes wrong:**
+- A finish line without a date or a number is a mood.
+- If every prerequisite appears neatly in sequence with no uncertainty, you’ve written a fantasy—not a backcast.
+
+**Worked example**
+
+Brief: We want to run our first in-person workshop in May.
+
+- **The finish line:** 16 May, 9 a.m. Twelve owners in one room, two joined-up exercises, and every one leaves with a written 30-day plan.
+- **Prerequisites:** A venue booked by 1 March. Eight tickets sold by 10 April. Exercises tested on three past clients by 20 April. A printed workbook after that.
+- **The gate:** Eight paid seats—not a room and a nice agenda.
+- **First step:** This week: email ten past clients one specific invitation and see whether anyone pays today. Everything else can follow.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: BACKCAST.
+
+Forward planning gets pulled toward what is easy to start. Backcasting starts from a vivid, specific picture of done and asks what had to be true before it. It exposes missing prerequisites early and turns a foggy ambition into a sequence.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Write the finished outcome as a specific past-tense scene, then list the conditions that had to be true, backward, until you reach the next move.
+
+HOW TO RUN IT
+1. Write the outcome as a specific scene in the past tense: date, place, what’s true.
+2. List the things that must already be true the day before.
+3. Keep asking “what had to happen before that?” until you reach this week.
+4. Mark the prerequisite you’re least sure is achievable.
+5. Write the first step—the one closest to now.
+
+QUESTIONS TO ANSWER
+- What exactly is true on the day it works?
+- What had to be true the day before?
+- What before that? Keep going until this week.
+- Which prerequisite is the real gate?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The finish line: A dated, specific picture of the outcome.
+- Prerequisites: The chain of “must already be true” conditions.
+- The gate: The shakiest prerequisite that could sink the rest.
+- First step: The nearest backward step you can start now.
+
+WHAT TO AVOID
+- A finish line without a date or a number is a mood.
+- If every prerequisite appears neatly in sequence with no uncertainty, you’ve written a fantasy—not a backcast.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/backcast
+
+### 05 · Constrain
+
+*Change the rule, not the answer.* — Impose a strange constraint—or drop a silent one—to break the obvious answer open.
+
+**Rule of thumb:** The rule you never questioned is the one shaping every option.
+
+Options are usually shaped by constraints we didn’t choose: budget norms, time habits, old commitments. Constrain makes the rules explicit, then bends one: ten times less, ten times more, never, only. The point isn’t the fantasy answer; it’s the real option the changed rule exposes.
+
+**Takes:** a decision frame, a map, options, a plan, a lens or a situation  **Returns:** options  **Time:** ~5 min
+
+**Reach for it when:**
+- The options on the table are all mild variations of the same thing.
+- You hear “we can’t do that here” and can’t find the rule that says so.
+- You want to test whether a limitation is real or inherited.
+
+**Skip it when:**
+- The constraint is a genuine hard limit: law, safety, physics.
+- You need a precise answer under real conditions. Use the real rules first, then vary one.
+
+**The move:** Name the constraints shaping the brief, then generate options under three changed rules—ten times less, ten times more, and one rule removed.
+
+**Method:**
+1. List the constraints in play: money, time, people, brand, policy, physical reality.
+2. Mark which are fixed and which are habits you inherited.
+3. Run the brief under three altered rules: 10× less, 10× more, and one rule removed.
+4. Capture only ideas you’d consider in the real world.
+5. Restore reality. Name the option that got stronger and the assumption you can now test.
+
+**Questions to answer:**
+- What constraints are shaping this whether we admit it or not?
+- Which rule is actually fixed, and which is just inherited?
+- What would we do with a tenth of the budget? Ten times as much?
+- Which ordinary rule, if removed, changes the shape of the answer?
+
+**Output contract:**
+- **The rule book:** The explicit and hidden constraints shaping the brief.
+- **Under 10× less:** The frugal version, stripped to its core.
+- **Under 10× more:** What you’d do if resources were abundant.
+- **With one rule removed:** The option that reappears when an inherited constraint goes.
+- **Back to earth:** The candidate idea that survives real conditions.
+
+**Where it goes wrong:**
+- A violated constraint that ignores physics or law isn’t creative; it’s noise.
+- Don’t stay in the fantasy. The output must land back in reality with a candidate.
+
+**Worked example**
+
+Brief: We need a launch that feels bigger than our budget.
+
+- **The rule book:** Budget is €2k; the team is two people; the launch date is fixed. The hidden rule: “we must announce on social media”.
+- **Under 10× less:** Send one hand-written note and a sample to forty people who might actually care.
+- **Under 10× more:** Rent the local cinema for a 25-minute premiere and invite every customer as a guest.
+- **With one rule removed:** No public announcement. Only a private screening for twenty customers—and let them do the talking.
+- **Back to earth:** The private open rehearsal: twenty customers, real work on the walls, invitations only. Small budget, bigger feeling.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: CONSTRAIN.
+
+Options are usually shaped by constraints we didn’t choose: budget norms, time habits, old commitments. Constrain makes the rules explicit, then bends one: ten times less, ten times more, never, only. The point isn’t the fantasy answer; it’s the real option the changed rule exposes.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Name the constraints shaping the brief, then generate options under three changed rules—ten times less, ten times more, and one rule removed.
+
+HOW TO RUN IT
+1. List the constraints in play: money, time, people, brand, policy, physical reality.
+2. Mark which are fixed and which are habits you inherited.
+3. Run the brief under three altered rules: 10× less, 10× more, and one rule removed.
+4. Capture only ideas you’d consider in the real world.
+5. Restore reality. Name the option that got stronger and the assumption you can now test.
+
+QUESTIONS TO ANSWER
+- What constraints are shaping this whether we admit it or not?
+- Which rule is actually fixed, and which is just inherited?
+- What would we do with a tenth of the budget? Ten times as much?
+- Which ordinary rule, if removed, changes the shape of the answer?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The rule book: The explicit and hidden constraints shaping the brief.
+- Under 10× less: The frugal version, stripped to its core.
+- Under 10× more: What you’d do if resources were abundant.
+- With one rule removed: The option that reappears when an inherited constraint goes.
+- Back to earth: The candidate idea that survives real conditions.
+
+WHAT TO AVOID
+- A violated constraint that ignores physics or law isn’t creative; it’s noise.
+- Don’t stay in the fantasy. The output must land back in reality with a candidate.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/constrain
+
+### 06 · Causal Map
+
+*Draw the machine, not the story.* — Map the causes, effects, and loops around a result to find where a small push goes a long way.
+
+**Rule of thumb:** If your diagram is a straight line, you’ve drawn a story—not a system.
+
+Most explanations are a tidy chain: A caused B caused C. Real outcomes are a machine with delays, loops, and side entrances. A causal map puts the system on paper—what feeds what, what loops back, where the inertia sits—so you can choose a lever instead of a culprit.
+
+**Takes:** a map, a question, a situation or a lens  **Returns:** a map  **Time:** ~8 min
+
+**Reach for it when:**
+- The same fix works briefly, then the problem comes back.
+- Everyone can name a culprit, but no one can explain the pattern.
+- You suspect a second-order effect is doing the real damage.
+
+**Skip it when:**
+- You need a quick decision and already understand the mechanism.
+- The issue is really about preferences or authority, not causality.
+
+**The move:** Map the causes behind the result, then identify one reinforcing loop, one balancing loop, and the most promising point to intervene.
+
+**Method:**
+1. Write the outcome at the centre. Be specific enough to observe.
+2. Add the direct causes feeding it, then the causes of those causes.
+3. Add effects that feed back into the system. Mark delays with a “//”.
+4. Circle loops where a change reinforces itself, and loops that push back toward equilibrium.
+5. Pick the intervention point with the best leverage and the cheapest safe test.
+
+**Questions to answer:**
+- What exactly is the outcome we keep seeing?
+- What feeds it directly—and what feeds those causes?
+- Where does an effect loop back into the system?
+- What small push would travel the furthest?
+
+**Output contract:**
+- **The outcome:** A specific, observable result to explain.
+- **The arrows:** The 5–8 causes and effects that form the machine.
+- **The loops:** One reinforcing loop and one balancing loop, named.
+- **The lever:** The smallest place a change could move the system.
+
+**Where it goes wrong:**
+- Don’t map the org chart and call it causality.
+- A map with thirty nodes and no loops is a to-do list with lines.
+
+**Worked example**
+
+Brief: We keep missing deadlines, even after we cut scope.
+
+- **The outcome:** Client work ships a week late, most weeks.
+- **The arrows:** Scope changes → rework → missed estimates → late nights → tired reviews → more errors → more rework. A promised “quick call” enters as new scope.
+- **The loops:** Reinforcing: rework → pressure → shortcuts → more rework. Balancing: client patience → silence → fewer complaints → less sense of urgency.
+- **The lever:** The “quick call”: every new request goes in a written change note instead of straight into the current sprint. One rule, upstream of three loops.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: CAUSAL MAP.
+
+Most explanations are a tidy chain: A caused B caused C. Real outcomes are a machine with delays, loops, and side entrances. A causal map puts the system on paper—what feeds what, what loops back, where the inertia sits—so you can choose a lever instead of a culprit.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Map the causes behind the result, then identify one reinforcing loop, one balancing loop, and the most promising point to intervene.
+
+HOW TO RUN IT
+1. Write the outcome at the centre. Be specific enough to observe.
+2. Add the direct causes feeding it, then the causes of those causes.
+3. Add effects that feed back into the system. Mark delays with a “//”.
+4. Circle loops where a change reinforces itself, and loops that push back toward equilibrium.
+5. Pick the intervention point with the best leverage and the cheapest safe test.
+
+QUESTIONS TO ANSWER
+- What exactly is the outcome we keep seeing?
+- What feeds it directly—and what feeds those causes?
+- Where does an effect loop back into the system?
+- What small push would travel the furthest?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The outcome: A specific, observable result to explain.
+- The arrows: The 5–8 causes and effects that form the machine.
+- The loops: One reinforcing loop and one balancing loop, named.
+- The lever: The smallest place a change could move the system.
+
+WHAT TO AVOID
+- Don’t map the org chart and call it causality.
+- A map with thirty nodes and no loops is a to-do list with lines.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/causal-map
+
+## Widen — Get past the first two options
+
+The first options are rarely the best ones. Make the field bigger before you narrow it.
+
+### 07 · Diverge
+
+*Make twelve before you keep one.* — Generate a wide spread of options before anyone gets to critique them.
+
+**Rule of thumb:** Volume first. Taste later.
+
+Most option lists are a binary and a compromise. Diverge borrows the discipline of a design studio: separate making from judging, aim for range not polish, and force a few options that feel wrong. You don’t need twelve finalists—you need enough spread to see the real choices.
+
+**Takes:** a question, options, a decision frame, a map, a lens or a situation  **Returns:** options  **Time:** ~5 min
+
+**Reach for it when:**
+- The conversation is stuck between two options.
+- You can already predict every idea in the room.
+- You’re about to choose from a list that was never really widened.
+
+**Skip it when:**
+- You need to execute a known choice.
+- The option space is genuinely closed by a hard constraint—open it with Constrain first.
+
+**The move:** Generate 12 distinct options for the brief without judging them, then mark the three most different and the three worth developing.
+
+**Method:**
+1. Restate the brief as one question. If you can’t, frame it first.
+2. Set a quota: 12 options. No critique until the quota is met.
+3. Use a spread: safe, boring, weird, against-the-rules, and one you’d never tell anyone.
+4. Add three deliberately bad options, then steal one good thing from each.
+5. Mark three most different and three worth developing. Don’t merge them yet.
+
+**Questions to answer:**
+- What is the question we’re making options for?
+- What are the obvious, safe answers—and what’s a 10× version?
+- What would a competitor do? An artist? A teenager?
+- What are three options we’d be embarrassed to say out loud?
+
+**Output contract:**
+- **The question:** One line restating what the options are for.
+- **Twelve options:** A numbered list of 12 distinct candidates, no critique.
+- **Three wild cards:** The most different options and what’s alive in them.
+- **Three to develop:** The candidates worth a closer look—and why.
+
+**Where it goes wrong:**
+- Don’t solve or shoot down options while you’re still generating.
+- If the options are all variations on one idea, aim for a wider spread, not more variations.
+
+**Worked example**
+
+Brief: How do we make a launch feel bigger than our budget?
+
+- **The question:** What could make our tiny product launch feel like an event?
+- **Twelve options:** 1. Launch on a Tuesday. 2. Give it away to 40 specific people. 3. Rent a one-screen cinema. 4. Build in public for a week. 5. Publish the failure log. 6. Partner with one small shop. 7. Run a 24-hour radio station. 8. Hand-deliver samples. 9. Let customers name the price. 10. Open a tiny museum exhibition. 11. Announce it quietly. 12. Buy the town’s cheapest billboard for a day.
+- **Three wild cards:** The tiny museum, the radio station, the quiet launch. The quiet launch says the product needs no launch; that’s worth noticing.
+- **Three to develop:** Hand-delivered samples (cheap, personal); live build in public (honest, shareable); tiny museum exhibition (small, memorable).
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: DIVERGE.
+
+Most option lists are a binary and a compromise. Diverge borrows the discipline of a design studio: separate making from judging, aim for range not polish, and force a few options that feel wrong. You don’t need twelve finalists—you need enough spread to see the real choices.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Generate 12 distinct options for the brief without judging them, then mark the three most different and the three worth developing.
+
+HOW TO RUN IT
+1. Restate the brief as one question. If you can’t, frame it first.
+2. Set a quota: 12 options. No critique until the quota is met.
+3. Use a spread: safe, boring, weird, against-the-rules, and one you’d never tell anyone.
+4. Add three deliberately bad options, then steal one good thing from each.
+5. Mark three most different and three worth developing. Don’t merge them yet.
+
+QUESTIONS TO ANSWER
+- What is the question we’re making options for?
+- What are the obvious, safe answers—and what’s a 10× version?
+- What would a competitor do? An artist? A teenager?
+- What are three options we’d be embarrassed to say out loud?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The question: One line restating what the options are for.
+- Twelve options: A numbered list of 12 distinct candidates, no critique.
+- Three wild cards: The most different options and what’s alive in them.
+- Three to develop: The candidates worth a closer look—and why.
+
+WHAT TO AVOID
+- Don’t solve or shoot down options while you’re still generating.
+- If the options are all variations on one idea, aim for a wider spread, not more variations.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/diverge
+
+### 08 · Analogy
+
+*Steal the answer from another room.* — Find a domain that solved a structurally similar problem, then bring its mechanism home.
+
+**Rule of thumb:** Look for the shape, not the resemblance.
+
+An analogy is a transplant, not a metaphor: you borrow the mechanism from somewhere else and adapt it to the organs you’ve got. This move hunts for the underlying structure—the same shape of problem solved under different surface conditions—then maps it back.
+
+**Takes:** a map, a question, a decision frame or a situation  **Returns:** options  **Time:** ~6 min
+
+**Reach for it when:**
+- The problem feels novel and you want a proven pattern.
+- The obvious industry examples are boring and over-copied.
+- You need a cheap way to get unstuck.
+
+**Skip it when:**
+- The analogy is being used to prove a conclusion rather than open an option.
+- The domains are only connected by a nice-sounding metaphor. That’s decoration, not thinking.
+
+**The move:** Find three contexts that solved a structurally similar problem, extract the mechanism in each, and map the most useful one back to the brief.
+
+**Method:**
+1. State the problem as a structure: who needs what, under what constraint, with what tradeoff?
+2. Leave your industry. List three places that face the same structure: nature, another craft, a service, a game.
+3. In each, write the mechanism in one sentence—no metaphors.
+4. Map it back: what would our version of that mechanism be?
+5. Name one thing about your context that breaks the analogy.
+
+**Questions to answer:**
+- What is the underlying shape of this problem?
+- Where else does this shape appear—and get solved well?
+- What is the mechanism, stripped of the metaphor?
+- What breaks when we bring it back here?
+
+**Output contract:**
+- **The structure:** The problem, stripped to its underlying shape.
+- **Three analogies:** Three other domains that face the same shape.
+- **The borrowed mechanism:** One mechanism that could translate back.
+- **The break point:** What makes your context different, and how to adapt.
+
+**Where it goes wrong:**
+- If you can’t state the mechanism without the metaphor, it’s a mood board, not an analogy.
+- Always name where the analogy breaks. That’s where the real design work starts.
+
+**Worked example**
+
+Brief: How do we make onboarding feel less like paperwork?
+
+- **The structure:** A newcomer must learn our rules and give us data before they get any reward.
+- **Three analogies:** A library card desk. A tour guide’s first walk. A restaurant’s first bite. A hotel’s first five minutes. A gym’s first session.
+- **The borrowed mechanism:** The restaurant’s amuse-bouche: give a small, real taste of the benefit before asking for the full order. Our version: deliver one finished, useful artifact before the profile form.
+- **The break point:** We need billing details before we can run anything. So invert the order: collect the minimum, produce a genuine first result, then ask for the rest.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: ANALOGY.
+
+An analogy is a transplant, not a metaphor: you borrow the mechanism from somewhere else and adapt it to the organs you’ve got. This move hunts for the underlying structure—the same shape of problem solved under different surface conditions—then maps it back.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Find three contexts that solved a structurally similar problem, extract the mechanism in each, and map the most useful one back to the brief.
+
+HOW TO RUN IT
+1. State the problem as a structure: who needs what, under what constraint, with what tradeoff?
+2. Leave your industry. List three places that face the same structure: nature, another craft, a service, a game.
+3. In each, write the mechanism in one sentence—no metaphors.
+4. Map it back: what would our version of that mechanism be?
+5. Name one thing about your context that breaks the analogy.
+
+QUESTIONS TO ANSWER
+- What is the underlying shape of this problem?
+- Where else does this shape appear—and get solved well?
+- What is the mechanism, stripped of the metaphor?
+- What breaks when we bring it back here?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The structure: The problem, stripped to its underlying shape.
+- Three analogies: Three other domains that face the same shape.
+- The borrowed mechanism: One mechanism that could translate back.
+- The break point: What makes your context different, and how to adapt.
+
+WHAT TO AVOID
+- If you can’t state the mechanism without the metaphor, it’s a mood board, not an analogy.
+- Always name where the analogy breaks. That’s where the real design work starts.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/analogy
+
+### 09 · Invert
+
+*Ask how to guarantee failure.* — Flip the goal: list all the ways to make it fail, then turn the sharpest ones into moves.
+
+**Rule of thumb:** The route to success is easier to see once you’ve mapped the route to ruin.
+
+The usual question is “How do we make this work?” It invites optimism, generic best practices, and a blind spot for the obvious traps. Invert asks the opposite: “How would we guarantee failure?” The list is easier to write, more honest—and every item is a counter-move waiting to happen.
+
+**Takes:** a decision frame, a plan, options, a decision or a situation  **Returns:** failure modes  **Time:** ~4 min
+
+**Reach for it when:**
+- A plan has only upside on the slide.
+- You need to break out of generic, agreeable brainstorming.
+- The topic is too big—or too politically delicate—for direct criticism.
+
+**Skip it when:**
+- You need a detailed risk register, not a generative jolt. Use Premortem.
+- The team can already name the failure modes. Go straight to deciding what to do about them.
+
+**The move:** List 8–10 ways to guarantee failure on the brief, then pick the three most likely and turn each into a concrete counter-move.
+
+**Method:**
+1. State the goal: “We want X to fail completely by [date].”
+2. List 8–10 ways to guarantee it. Be petty, precise, and realistic.
+3. Add the subtle ones: what would a tired, well-meaning person do?
+4. Choose the three most plausible ways you’re already doing this.
+5. Flip each into one concrete move—written as an action, not an aspiration.
+
+**Questions to answer:**
+- If we wanted this to fail badly, what would we do?
+- Which of these are we already doing by accident?
+- What would a reasonable, tired person do that guarantees failure?
+- What’s the counter-move for the three most likely?
+
+**Output contract:**
+- **The goal:** What we’re trying to make succeed.
+- **Ways to guarantee failure:** 8–10 specific, believable failure routes.
+- **What we’re already doing:** The three most likely failure routes, present tense.
+- **Counter-moves:** One concrete action that flips each.
+
+**Where it goes wrong:**
+- Don’t stop at witty one-liners; every item has to become a counter-move.
+- If you’re inventing absurd failures, you’re doing comedy, not inversion.
+
+**Worked example**
+
+Brief: We want our first cohort to finish the course.
+
+- **The goal:** Twelve people finish Useful AI Lab and each ships one workflow.
+- **Ways to guarantee failure:** Record the first two modules, say they’re live, and never post a new one. Make the homework vague. Let the group go quiet for a week. Schedule live calls when half can’t make them. Let one person dominate. Keep feedback private. Never ask for a real workflow.
+- **What we’re already doing:** Recordings are “coming soon”; the kickoff-to-first-assignment gap is nine days; no one owns the monthly nudge.
+- **Counter-moves:** Publish a one-page assignment at the end of session one. Have every participant text one real workflow to a buddy within 48 hours. Put a named owner and a date on every next step.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: INVERT.
+
+The usual question is “How do we make this work?” It invites optimism, generic best practices, and a blind spot for the obvious traps. Invert asks the opposite: “How would we guarantee failure?” The list is easier to write, more honest—and every item is a counter-move waiting to happen.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+List 8–10 ways to guarantee failure on the brief, then pick the three most likely and turn each into a concrete counter-move.
+
+HOW TO RUN IT
+1. State the goal: “We want X to fail completely by [date].”
+2. List 8–10 ways to guarantee it. Be petty, precise, and realistic.
+3. Add the subtle ones: what would a tired, well-meaning person do?
+4. Choose the three most plausible ways you’re already doing this.
+5. Flip each into one concrete move—written as an action, not an aspiration.
+
+QUESTIONS TO ANSWER
+- If we wanted this to fail badly, what would we do?
+- Which of these are we already doing by accident?
+- What would a reasonable, tired person do that guarantees failure?
+- What’s the counter-move for the three most likely?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The goal: What we’re trying to make succeed.
+- Ways to guarantee failure: 8–10 specific, believable failure routes.
+- What we’re already doing: The three most likely failure routes, present tense.
+- Counter-moves: One concrete action that flips each.
+
+WHAT TO AVOID
+- Don’t stop at witty one-liners; every item has to become a counter-move.
+- If you’re inventing absurd failures, you’re doing comedy, not inversion.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/invert
+
+### 10 · Subtract
+
+*Take something away. See what’s left.* — Remove one feature, step, rule, or person—and see whether the thing gets better.
+
+**Rule of thumb:** The best version might be the one with one less thing in it.
+
+We default to adding: another feature, another meeting, another ritual. Subtract asks what happens if you remove something instead. It’s cheaper than adding and often reveals that the load was coming from something you chose, not something you need.
+
+**Takes:** a plan, options, a decision frame, a map, failure modes or a situation  **Returns:** options  **Time:** ~4 min
+
+**Reach for it when:**
+- A plan has grown by accumulation and no one can name what would be cut.
+- You’re drowning in maintenance or coordination costs.
+- You need a version that costs less, ships sooner, or is easier to understand.
+
+**Skip it when:**
+- The problem is genuinely missing a capability, not carrying too much.
+- Removal would break safety, trust, or a legal obligation.
+
+**The move:** Find 3–5 things the brief could live without, imagine the version with one removed, and name what gets better or worse.
+
+**Method:**
+1. List every component of the current plan: features, steps, meetings, owners, rules.
+2. For each, ask: what would happen if this disappeared tomorrow?
+3. Pick three to test-remove. For each, write the smaller version it creates.
+4. Name what would get worse—the real cost of losing it.
+5. Choose the removal that improves more than it loses, or name the one thing you’ll protect.
+
+**Questions to answer:**
+- What’s in this plan that nobody would miss?
+- Which piece is most expensive to keep—not to build, to keep?
+- What would this look like with one less ___?
+- What would break if we removed it—and could we live with that?
+
+**Output contract:**
+- **The inventory:** The parts of the plan that could be removed.
+- **Three subtractions:** The smaller version you’d get if each went.
+- **The cost of cutting:** What would actually get worse without it.
+- **What to remove:** The one thing you’ll drop—and what you’ll protect.
+
+**Where it goes wrong:**
+- Removing the only thing doing a quiet job—trust, care, repair—is not subtraction; it’s neglect.
+- Don’t just list cuts. Name what would get worse; that’s the honest part.
+
+**Worked example**
+
+Brief: Our weekly product meeting takes an hour and decides nothing.
+
+- **The inventory:** Monday status round, roadmap review, design critique, a demo, open discussion, action-item readout.
+- **Three subtractions:** Cut the status round (tickets exist). Cut the demo to once a month. Cut “open discussion”—replace it with two written questions before the meeting.
+- **The cost of cutting:** Losing the social ritual and the early warning that status sometimes surfaced. Fix: a five-minute async written check-in.
+- **What to remove:** The status round and open discussion. Protect the critique; that’s the only part that makes the next decision.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: SUBTRACT.
+
+We default to adding: another feature, another meeting, another ritual. Subtract asks what happens if you remove something instead. It’s cheaper than adding and often reveals that the load was coming from something you chose, not something you need.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Find 3–5 things the brief could live without, imagine the version with one removed, and name what gets better or worse.
+
+HOW TO RUN IT
+1. List every component of the current plan: features, steps, meetings, owners, rules.
+2. For each, ask: what would happen if this disappeared tomorrow?
+3. Pick three to test-remove. For each, write the smaller version it creates.
+4. Name what would get worse—the real cost of losing it.
+5. Choose the removal that improves more than it loses, or name the one thing you’ll protect.
+
+QUESTIONS TO ANSWER
+- What’s in this plan that nobody would miss?
+- Which piece is most expensive to keep—not to build, to keep?
+- What would this look like with one less ___?
+- What would break if we removed it—and could we live with that?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The inventory: The parts of the plan that could be removed.
+- Three subtractions: The smaller version you’d get if each went.
+- The cost of cutting: What would actually get worse without it.
+- What to remove: The one thing you’ll drop—and what you’ll protect.
+
+WHAT TO AVOID
+- Removing the only thing doing a quiet job—trust, care, repair—is not subtraction; it’s neglect.
+- Don’t just list cuts. Name what would get worse; that’s the honest part.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/subtract
+
+### 11 · What If
+
+*Change one rule of the world.* — Bend one assumption—time, money, attention, rules—and work out what becomes possible.
+
+**Rule of thumb:** One changed premise is worth more than ten new ideas.
+
+What If is a controlled experiment on reality: pick one assumption behind the brief, flip or exaggerate it, and see which options appear only in that altered world. The point isn’t prediction; it’s to discover which “impossible” options are actually blocked by one assumption you could change.
+
+**Takes:** a decision frame, a plan, options, a map or a situation  **Returns:** options  **Time:** ~4 min
+
+**Reach for it when:**
+- Every option is being measured against the same unexamined assumption.
+- You need fresh options quickly and analogies feel too indirect.
+- A “we could never” has entered the conversation too early.
+
+**Skip it when:**
+- You want a forecast. What If is for opening possibility, not predicting.
+- You haven’t yet stated the assumptions. Start with Frame or Decompose.
+
+**The move:** Identify the assumptions shaping the brief, alter three of them one at a time, and find the option worth bringing back into the real world.
+
+**Method:**
+1. List 4–5 assumptions behind the brief: budget, time, audience, rules, technology.
+2. Pick three and change one at a time: reverse it, remove it, 10× it, or set it to a deadline.
+3. For each world, ask: what would we do here that we can’t do today?
+4. Extract the option that could survive in our real world with a small change.
+5. Name the assumption you’d need to relax to actually do it.
+
+**Questions to answer:**
+- What are we assuming is true here?
+- What if the opposite were true? What if it were 10× bigger or smaller?
+- What if we had only one day? Or no need for permission?
+- What becomes possible—and which single assumption would we need to relax?
+
+**Output contract:**
+- **The assumptions:** The rules we assumed without saying them.
+- **Three altered worlds:** What changes if this rule bends.
+- **The unlocked option:** What becomes possible only in that world.
+- **The real-world test:** The smallest assumption you’d relax to try it.
+
+**Where it goes wrong:**
+- Don’t fall in love with the altered world; bring something portable back.
+- If you changed five assumptions at once, you’re in fiction, not a what-if.
+
+**Worked example**
+
+Brief: How should we announce our new service?
+
+- **The assumptions:** It must be announced publicly; it must happen at launch; the founder must be the voice; more reach is better.
+- **Three altered worlds:** No launch day—tell customers as they arrive. Only 20 customers hear about it at all. The service has to sell itself with no founder post.
+- **The unlocked option:** A quiet launch: personally invite 20 people you’d love to work with, and let the case studies carry it.
+- **The real-world test:** Skip the public announcement. Send 20 specific invitations over two days, then publish one real result.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: WHAT IF.
+
+What If is a controlled experiment on reality: pick one assumption behind the brief, flip or exaggerate it, and see which options appear only in that altered world. The point isn’t prediction; it’s to discover which “impossible” options are actually blocked by one assumption you could change.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Identify the assumptions shaping the brief, alter three of them one at a time, and find the option worth bringing back into the real world.
+
+HOW TO RUN IT
+1. List 4–5 assumptions behind the brief: budget, time, audience, rules, technology.
+2. Pick three and change one at a time: reverse it, remove it, 10× it, or set it to a deadline.
+3. For each world, ask: what would we do here that we can’t do today?
+4. Extract the option that could survive in our real world with a small change.
+5. Name the assumption you’d need to relax to actually do it.
+
+QUESTIONS TO ANSWER
+- What are we assuming is true here?
+- What if the opposite were true? What if it were 10× bigger or smaller?
+- What if we had only one day? Or no need for permission?
+- What becomes possible—and which single assumption would we need to relax?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The assumptions: The rules we assumed without saying them.
+- Three altered worlds: What changes if this rule bends.
+- The unlocked option: What becomes possible only in that world.
+- The real-world test: The smallest assumption you’d relax to try it.
+
+WHAT TO AVOID
+- Don’t fall in love with the altered world; bring something portable back.
+- If you changed five assumptions at once, you’re in fiction, not a what-if.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/what-if
+
+### 12 · Combine
+
+*Put two existing things together.* — Join two assets, options, or ideas to make a third thing that neither could be alone.
+
+**Rule of thumb:** New isn’t always from scratch. Often it’s two old things finally introduced.
+
+Most options are judged alone. Combine puts two candidates on one table and asks what they’d make together: two services, two channels, an old asset and a new audience, a constraint and a format. It produces more than a blend—a fresh third option with a clear reason to exist.
+
+**Takes:** options, a plan, a situation, a lens or a map  **Returns:** options  **Time:** ~5 min
+
+**Reach for it when:**
+- You have good parts, but no whole that feels new.
+- The obvious options are all single moves.
+- You want to reuse what you already have: skills, audiences, formats, code.
+
+**Skip it when:**
+- The pieces are incompatible in a way you can’t explain—don’t force a mashup.
+- The combination is just “A plus B” on the same slide. It needs a new mechanism.
+
+**The move:** Pick two pieces from the brief or option set, combine them into a third option, and explain what each contributes and why the pair is better than either alone.
+
+**Method:**
+1. List your raw material: assets, services, audiences, formats, skills, moments.
+2. Pick two that normally live apart. For each pair, complete: “If we put X inside Y, we get…”
+3. Describe the third thing in one sentence: what is it, for whom, and how is it different?
+4. Name what each piece contributes to the new thing.
+5. Test the combination: would anyone miss it if it disappeared? If no, discard.
+
+**Questions to answer:**
+- What do we already have that could be joined?
+- What two things are adjacent but never combined?
+- What new thing does the pair create that neither is alone?
+- Would the combination be missed if it disappeared?
+
+**Output contract:**
+- **The ingredients:** The two pieces being joined, and what each brings.
+- **The third thing:** The combination, in one clear sentence.
+- **Why together:** The mechanism that makes the pair better than either alone.
+- **The test:** The cheapest way to see if the combination is a real thing.
+
+**Where it goes wrong:**
+- A mashup with no reason to exist is just two ideas holding hands.
+- Don’t overstuff: two ingredients is usually enough.
+
+**Worked example**
+
+Brief: We need another revenue stream besides client projects.
+
+- **The ingredients:** Our library of 60 reusable automation templates; the owners who ask us for one-off help; our monthly newsletter.
+- **The third thing:** The Automation Clinic: a monthly, paid, small-group session where owners bring one broken workflow and leave with a working recipe.
+- **Why together:** Templates make it cheap to run; the clinic gives the templates an audience; the newsletter gives the clinic a warm list. None of the three works as well alone.
+- **The test:** Run one free clinic for five past clients within three weeks. If four bring a real workflow and two ask about the next one, build the paid version.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: COMBINE.
+
+Most options are judged alone. Combine puts two candidates on one table and asks what they’d make together: two services, two channels, an old asset and a new audience, a constraint and a format. It produces more than a blend—a fresh third option with a clear reason to exist.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Pick two pieces from the brief or option set, combine them into a third option, and explain what each contributes and why the pair is better than either alone.
+
+HOW TO RUN IT
+1. List your raw material: assets, services, audiences, formats, skills, moments.
+2. Pick two that normally live apart. For each pair, complete: “If we put X inside Y, we get…”
+3. Describe the third thing in one sentence: what is it, for whom, and how is it different?
+4. Name what each piece contributes to the new thing.
+5. Test the combination: would anyone miss it if it disappeared? If no, discard.
+
+QUESTIONS TO ANSWER
+- What do we already have that could be joined?
+- What two things are adjacent but never combined?
+- What new thing does the pair create that neither is alone?
+- Would the combination be missed if it disappeared?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The ingredients: The two pieces being joined, and what each brings.
+- The third thing: The combination, in one clear sentence.
+- Why together: The mechanism that makes the pair better than either alone.
+- The test: The cheapest way to see if the combination is a real thing.
+
+WHAT TO AVOID
+- A mashup with no reason to exist is just two ideas holding hands.
+- Don’t overstuff: two ingredients is usually enough.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/combine
+
+## Test — Try to break it before reality does
+
+Put pressure on the idea while it is still cheap to change your mind.
+
+### 13 · Premortem
+
+*Assume it failed. Write the story.* — Imagine the plan is already dead—then write the most believable story of how it died.
+
+**Rule of thumb:** A plan’s weak point is easiest to name when the failure is already in the past tense.
+
+Asking “What could go wrong?” gets polite, generic answers. Premortem moves the failure into the past: it’s six months from now, the plan has failed, and you’re explaining why. That narrative release lets people say the true risks, not the diplomatic ones.
+
+**Takes:** a plan, a decision frame, options, a decision or a situation  **Returns:** failure modes  **Time:** ~6 min
+
+**Reach for it when:**
+- A plan is about to be committed and everyone feels good about it.
+- The team is optimistic and the risk section of the deck is empty.
+- You want to surface unspoken doubts quickly.
+
+**Skip it when:**
+- You need to generate ideas or counter-moves—use Invert.
+- Failure would be catastrophic and immediate. You need a real risk audit, not a narrative.
+
+**The move:** Assume the plan failed by a stated date. Write the most believable 2–3 paragraph story of how it happened, then list the top risks and their early warning signs.
+
+**Method:**
+1. Set the scene: it’s [date six months out], and the plan has failed badly.
+2. Write the story of what happened—not a list. Start with the first quiet warning.
+3. Name the earliest sign that would have told you this was coming.
+4. Turn the story into 3–5 named risks and mark which are already visible.
+5. Pick one risk to address now; write what “addressed” would look like.
+
+**Questions to answer:**
+- It’s six months later and this failed. What happened?
+- What was the first small warning we ignored?
+- Who was doing what when the plan started to slip?
+- Which risk is already showing its face?
+
+**Output contract:**
+- **The failure story:** A short narrative of how the plan failed.
+- **The first warning:** The earliest visible sign we missed.
+- **The risks:** 3–5 named risks drawn from the story.
+- **Address now:** The one risk to act on before we proceed.
+
+**Where it goes wrong:**
+- A premortem without a story becomes a risk list—and a risk list usually stays abstract.
+- Don’t assign blame. The story is about the plan, not a person.
+
+**Worked example**
+
+Brief: We’re migrating all customers to the new dashboard in April.
+
+- **The failure story:** By mid-May, adoption is 40%. The migration worked technically—but the people who relied on the old saved reports never found their replacements. Support fills with “where is my chart?” and account managers route around the new dashboard for their best clients.
+- **The first warning:** The beta group only tested accounts with fewer than ten saved views. The five biggest clients weren’t in it.
+- **The risks:** Power users’ saved views break (already visible); account managers keep an old version alive; no owner for the migration; training is a video nobody clicks.
+- **Address now:** Have the five biggest accounts personally dry-run their saved views this month. If they can’t rebuild their three most-used reports in ten minutes, pause the migration.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: PREMORTEM.
+
+Asking “What could go wrong?” gets polite, generic answers. Premortem moves the failure into the past: it’s six months from now, the plan has failed, and you’re explaining why. That narrative release lets people say the true risks, not the diplomatic ones.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Assume the plan failed by a stated date. Write the most believable 2–3 paragraph story of how it happened, then list the top risks and their early warning signs.
+
+HOW TO RUN IT
+1. Set the scene: it’s [date six months out], and the plan has failed badly.
+2. Write the story of what happened—not a list. Start with the first quiet warning.
+3. Name the earliest sign that would have told you this was coming.
+4. Turn the story into 3–5 named risks and mark which are already visible.
+5. Pick one risk to address now; write what “addressed” would look like.
+
+QUESTIONS TO ANSWER
+- It’s six months later and this failed. What happened?
+- What was the first small warning we ignored?
+- Who was doing what when the plan started to slip?
+- Which risk is already showing its face?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The failure story: A short narrative of how the plan failed.
+- The first warning: The earliest visible sign we missed.
+- The risks: 3–5 named risks drawn from the story.
+- Address now: The one risk to act on before we proceed.
+
+WHAT TO AVOID
+- A premortem without a story becomes a risk list—and a risk list usually stays abstract.
+- Don’t assign blame. The story is about the plan, not a person.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/premortem
+
+### 14 · Steelman
+
+*Make the other side’s best case.* — State the strongest possible version of the view you reject—then argue with that, not a caricature.
+
+**Rule of thumb:** If your opponent wouldn’t sign your summary of their view, you’re not ready to disagree.
+
+Most disagreement is aimed at a weak version of the other side. Steelman builds the strongest version: the values it serves, the evidence it has, the point where it’s right. Then—and only then—you can say where it breaks. It makes agreement safer and disagreement sharper.
+
+**Takes:** a claim, a decision frame, options, a plan or a decision  **Returns:** the strongest countercase  **Time:** ~5 min
+
+**Reach for it when:**
+- You’re about to argue against a position you can’t pass a fair-mind test on.
+- A decision has split the room and each side is describing a cartoon of the other.
+- You want to test your own view before committing.
+
+**Skip it when:**
+- The other side is acting in bad faith and no charitable reading exists.
+- You need to decide quickly and the disagreement is factual, not interpretive.
+
+**The move:** State the opposing view at its strongest, including what it gets right; then name the specific place where your original view still holds and what would have to be true for either to change.
+
+**Method:**
+1. Name the view you disagree with and the decision it implies.
+2. Write its best case: the core value, the strongest evidence, and the good it protects.
+3. Say what your own side gets wrong or ignores.
+4. State the sharpest point where the steelman still fails—and what evidence would settle it.
+5. Revise your position if the steelman earned it.
+
+**Questions to answer:**
+- What is the other view, stated so its smartest advocate would nod?
+- What is it right about? What would we lose if it were ignored?
+- What does our view ignore or overstate?
+- Where exactly does the steelman still fail—and what evidence would decide it?
+
+**Output contract:**
+- **The view:** The opposing position, stated fairly.
+- **Its best case:** The strongest values, evidence, and benefits it brings.
+- **What it gets right:** The part of the opposing view you should adopt.
+- **Where it still fails:** The specific weakness that survives the strongest version.
+
+**Where it goes wrong:**
+- A steelman that’s easy to knock down is a strawman in a nicer coat.
+- If you can’t say what it gets right, keep working.
+
+**Worked example**
+
+Brief: I think we should stop offering custom work and go product-only.
+
+- **The view:** Stay bespoke: custom work is the business, and productising will starve us of the cash and learning that made us good.
+- **Its best case:** Every product we’ve tried grew from a custom problem. Bespoke work pays now, keeps us close to clients, and is hard for competitors to copy.
+- **What it gets right:** Custom work is our best source of real problems and about 70% of revenue. A product without that input will drift.
+- **Where it still fails:** The bespoke work consumes 90% of the team’s time for 70% of revenue. The issue isn’t “product vs custom”—it’s that custom has no cap. Keep custom, cap it at two clients, and protect one day a week for a product.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: STEELMAN.
+
+Most disagreement is aimed at a weak version of the other side. Steelman builds the strongest version: the values it serves, the evidence it has, the point where it’s right. Then—and only then—you can say where it breaks. It makes agreement safer and disagreement sharper.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+State the opposing view at its strongest, including what it gets right; then name the specific place where your original view still holds and what would have to be true for either to change.
+
+HOW TO RUN IT
+1. Name the view you disagree with and the decision it implies.
+2. Write its best case: the core value, the strongest evidence, and the good it protects.
+3. Say what your own side gets wrong or ignores.
+4. State the sharpest point where the steelman still fails—and what evidence would settle it.
+5. Revise your position if the steelman earned it.
+
+QUESTIONS TO ANSWER
+- What is the other view, stated so its smartest advocate would nod?
+- What is it right about? What would we lose if it were ignored?
+- What does our view ignore or overstate?
+- Where exactly does the steelman still fail—and what evidence would decide it?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The view: The opposing position, stated fairly.
+- Its best case: The strongest values, evidence, and benefits it brings.
+- What it gets right: The part of the opposing view you should adopt.
+- Where it still fails: The specific weakness that survives the strongest version.
+
+WHAT TO AVOID
+- A steelman that’s easy to knock down is a strawman in a nicer coat.
+- If you can’t say what it gets right, keep working.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/steelman
+
+### 15 · Base Rate
+
+*Start with what usually happens.* — Find the reference class your plan belongs to and start from its ordinary outcome—then adjust.
+
+**Rule of thumb:** Your plan is not a special case until you’ve checked the class it belongs to.
+
+The inside view feels vivid and unique: our plan, our team, our timing. Base Rate replaces that story with a starting point from the outside: what usually happens to projects like this? Then you can adjust for what’s genuinely different instead of starting from hope.
+
+**Takes:** a question, a decision frame, a plan, options, a claim or a situation  **Returns:** a reference class  **Time:** ~6 min
+
+**Reach for it when:**
+- A forecast is built entirely from the plan’s own narrative.
+- You’re about to say “this time is different”—maybe it is, but name why.
+- You need a reality check on a timeline or a conversion rate.
+
+**Skip it when:**
+- No reasonable reference class exists: the work is genuinely unprecedented.
+- The question is about values or taste, not likelihood.
+
+**The move:** Identify the relevant reference class, estimate its typical outcome, then adjust for the two or three things that make this case different.
+
+**Method:**
+1. Describe the class: “projects like this”—by stage, scope, type, and conditions.
+2. Find 3–5 comparable outcomes: your own records, public data, or a small sample of peers.
+3. Set the baseline: the typical range, not the best case.
+4. List the 2–3 things that genuinely make this case different.
+5. Adjust from the baseline and state your confidence in plain words.
+
+**Questions to answer:**
+- What class of thing is this? What usually happens to it?
+- What does our own history say—not our hopes?
+- What would make this case genuinely better or worse than the class?
+- What number would we put on it now, and how confident are we?
+
+**Output contract:**
+- **The reference class:** The comparable group this plan belongs to.
+- **The base rate:** What typically happens, with a source or sample.
+- **The adjustment:** The 2–3 real reasons this case differs.
+- **The forecast:** A plain-number estimate with a confidence range.
+
+**Where it goes wrong:**
+- A flattering comparison isn’t a base rate. Use cases that look like yours when nobody is watching.
+- Don’t stop at the average; the range is where the decision lives.
+
+**Worked example**
+
+Brief: We think our new trade-show booth will bring in 40 qualified leads.
+
+- **The reference class:** First-time booths at a regional B2B trade show, small product, 20-minute demos.
+- **The base rate:** Our last two shows: 18 and 22 scans, of which 5 and 7 were qualified. Vendor anecdotes put first-time booths at 15–30 scans.
+- **The adjustment:** We have a pre-booked list of nine meetings—a real difference. We have no giveaway or follow-up owner—negative.
+- **The forecast:** Base 6 qualified. Add 3 from pre-booked meetings. Call it 7–10 qualified leads, not 40; confidence low. A follow-up owner is worth more than a bigger booth.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: BASE RATE.
+
+The inside view feels vivid and unique: our plan, our team, our timing. Base Rate replaces that story with a starting point from the outside: what usually happens to projects like this? Then you can adjust for what’s genuinely different instead of starting from hope.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Identify the relevant reference class, estimate its typical outcome, then adjust for the two or three things that make this case different.
+
+HOW TO RUN IT
+1. Describe the class: “projects like this”—by stage, scope, type, and conditions.
+2. Find 3–5 comparable outcomes: your own records, public data, or a small sample of peers.
+3. Set the baseline: the typical range, not the best case.
+4. List the 2–3 things that genuinely make this case different.
+5. Adjust from the baseline and state your confidence in plain words.
+
+QUESTIONS TO ANSWER
+- What class of thing is this? What usually happens to it?
+- What does our own history say—not our hopes?
+- What would make this case genuinely better or worse than the class?
+- What number would we put on it now, and how confident are we?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The reference class: The comparable group this plan belongs to.
+- The base rate: What typically happens, with a source or sample.
+- The adjustment: The 2–3 real reasons this case differs.
+- The forecast: A plain-number estimate with a confidence range.
+
+WHAT TO AVOID
+- A flattering comparison isn’t a base rate. Use cases that look like yours when nobody is watching.
+- Don’t stop at the average; the range is where the decision lives.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/base-rate
+
+### 16 · Falsify
+
+*Name the receipt that would change your mind.* — State what evidence would prove this wrong—before you go looking for reasons it’s right.
+
+**Rule of thumb:** A belief without a falsifier isn’t a belief. It’s a commitment.
+
+Opinions feel more solid the more evidence we gather for them. Falsify turns a belief into a bet by asking: what would I expect to see if I were wrong? What would count against it? Write the test and the stopping rule before you look. Now you can learn something even when the answer is no.
+
+**Takes:** a claim, a reference class, a question, a plan, options, a decision, a decision frame or a situation  **Returns:** a test  **Time:** ~5 min
+
+**Reach for it when:**
+- You’re confident and want to know whether that confidence is earned.
+- A research question keeps collecting confirming examples.
+- You’re about to commit based on a claim nobody has tried to break.
+
+**Skip it when:**
+- You’re still forming options, not evaluating one. Use Diverge first.
+- The claim is a matter of preference; there’s nothing to falsify.
+
+**The move:** State the belief, name what you’d expect if it were false, specify the evidence that would count against it, and set a threshold that would change your mind.
+
+**Method:**
+1. Write the claim as a testable sentence: “X will cause Y, at least Z.”
+2. Ask: if this were false, what would the world look like?
+3. Name the observation that would count against it—and where you’d find it.
+4. Set the threshold in advance: how much counter-evidence would change your mind?
+5. Run the smallest honest check. Record what you found, including what you didn’t.
+
+**Questions to answer:**
+- What exactly am I claiming, and how could it be wrong?
+- What would I expect to see if this weren’t true?
+- What evidence would count against it—and where is it?
+- What would have to happen for me to change my mind?
+
+**Output contract:**
+- **The claim:** A clear, testable statement of what you believe.
+- **If false:** What the world would look like if the claim were wrong.
+- **The falsifier:** The specific evidence that would count against it.
+- **The threshold:** What would have to be true for you to change your mind.
+
+**Where it goes wrong:**
+- Don’t move the goalposts after you see the evidence.
+- A falsifier you can’t observe is just a worry. Name where and when you could check.
+
+**Worked example**
+
+Brief: I’m sure customers leave because our price is too high.
+
+- **The claim:** At least half of churned customers leave because our price is too high.
+- **If false:** Churned customers would name fit, timing, or missing features, and price would rarely come up unprompted.
+- **The falsifier:** Ask 15 churned customers, unprompted, why they left. Count how many raise price first. Check cancellation notes.
+- **The threshold:** If fewer than 5 of 15 name price before I prompt them, the price story is wrong.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: FALSIFY.
+
+Opinions feel more solid the more evidence we gather for them. Falsify turns a belief into a bet by asking: what would I expect to see if I were wrong? What would count against it? Write the test and the stopping rule before you look. Now you can learn something even when the answer is no.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+State the belief, name what you’d expect if it were false, specify the evidence that would count against it, and set a threshold that would change your mind.
+
+HOW TO RUN IT
+1. Write the claim as a testable sentence: “X will cause Y, at least Z.”
+2. Ask: if this were false, what would the world look like?
+3. Name the observation that would count against it—and where you’d find it.
+4. Set the threshold in advance: how much counter-evidence would change your mind?
+5. Run the smallest honest check. Record what you found, including what you didn’t.
+
+QUESTIONS TO ANSWER
+- What exactly am I claiming, and how could it be wrong?
+- What would I expect to see if this weren’t true?
+- What evidence would count against it—and where is it?
+- What would have to happen for me to change my mind?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The claim: A clear, testable statement of what you believe.
+- If false: What the world would look like if the claim were wrong.
+- The falsifier: The specific evidence that would count against it.
+- The threshold: What would have to be true for you to change your mind.
+
+WHAT TO AVOID
+- Don’t move the goalposts after you see the evidence.
+- A falsifier you can’t observe is just a worry. Name where and when you could check.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/falsify
+
+### 17 · Second-Order
+
+*Then what? Then what?* — Follow the consequences of the consequence for three moves—before reality does it for you.
+
+**Rule of thumb:** First-order answers are easy. The bill usually arrives second.
+
+Decisions are judged by their immediate effect. But most real outcomes show up one or two steps later: what people do in response, what becomes true because of that, what gets crowded out. Second-Order traces the chain—who adapts, what they do next, and what that makes normal.
+
+**Takes:** a plan, a decision frame, options, a decision, failure modes, a tradeoff or a situation  **Returns:** second-order effects  **Time:** ~5 min
+
+**Reach for it when:**
+- A plan looks obviously good at first glance.
+- An incentive is being planted where people can react to it.
+- You’re choosing between options with similar first-order benefits.
+
+**Skip it when:**
+- The action is trivially reversible and short-lived.
+- You need to explore genuinely different options; use Widen moves first.
+
+**The move:** For the proposed action, trace consequences three orders out: direct effect, who adapts and how, then the resulting equilibrium—and name one unintended cost and one unintended benefit.
+
+**Method:**
+1. Write the action and its first-order effect—the one everyone can see.
+2. Ask who changes their behaviour in response. List the main actors.
+3. Trace their move to a second effect, then a third.
+4. Name one benefit and one cost that appear only at order two or three.
+5. Decide: does the long tail change the choice, or does it call for a guardrail?
+
+**Questions to answer:**
+- What happens immediately, and who adapts to it?
+- Then what? What does that behaviour cause?
+- What becomes normal or attractive at the end of that chain?
+- Which delayed cost should we design a guardrail for?
+
+**Output contract:**
+- **The action:** The proposal whose ripple we’re tracing.
+- **First order:** The direct, intended effect.
+- **Second order:** How people adapt, and what their response causes.
+- **Third order:** The resulting norm, cost, or upside that’s easy to miss.
+- **The guardrail:** One change that captures the upside and blocks the late cost.
+
+**Where it goes wrong:**
+- One clever “then what” isn’t enough. Go three links—and look for who adapts.
+- Don’t treat every downstream effect as a reason to do nothing; some are upside.
+
+**Worked example**
+
+Brief: Let’s add a free tier to bring in more signups.
+
+- **The action:** Add a genuinely useful free tier with no time limit.
+- **First order:** Signups rise. Top of funnel grows; support volume rises a bit.
+- **Second order:** Sales starts quoting “stay on free”, support spends more on free users, and product prioritises free-tier requests because they’re loudest.
+- **Third order:** Positioning drifts to free, paid conversion falls, and the users we learn most from become the least profitable. Meanwhile a small group of free users becomes our best referral engine.
+- **The guardrail:** Free tier deliberately limited to one seat and one project, and a team metric for paid activation—not just signups.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: SECOND-ORDER.
+
+Decisions are judged by their immediate effect. But most real outcomes show up one or two steps later: what people do in response, what becomes true because of that, what gets crowded out. Second-Order traces the chain—who adapts, what they do next, and what that makes normal.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+For the proposed action, trace consequences three orders out: direct effect, who adapts and how, then the resulting equilibrium—and name one unintended cost and one unintended benefit.
+
+HOW TO RUN IT
+1. Write the action and its first-order effect—the one everyone can see.
+2. Ask who changes their behaviour in response. List the main actors.
+3. Trace their move to a second effect, then a third.
+4. Name one benefit and one cost that appear only at order two or three.
+5. Decide: does the long tail change the choice, or does it call for a guardrail?
+
+QUESTIONS TO ANSWER
+- What happens immediately, and who adapts to it?
+- Then what? What does that behaviour cause?
+- What becomes normal or attractive at the end of that chain?
+- Which delayed cost should we design a guardrail for?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The action: The proposal whose ripple we’re tracing.
+- First order: The direct, intended effect.
+- Second order: How people adapt, and what their response causes.
+- Third order: The resulting norm, cost, or upside that’s easy to miss.
+- The guardrail: One change that captures the upside and blocks the late cost.
+
+WHAT TO AVOID
+- One clever “then what” isn’t enough. Go three links—and look for who adapts.
+- Don’t treat every downstream effect as a reason to do nothing; some are upside.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/second-order
+
+### 18 · Crux
+
+*Find the one question that decides it.* — Isolate the single unknown that would most change your answer—and what would resolve it.
+
+**Rule of thumb:** If everything is uncertain, nothing has been prioritised. Pick the uncertainty that changes the call.
+
+When a decision feels stuck, the temptation is to learn more about everything. Crux sorts uncertainty by consequence: which unknown, if you knew the answer tomorrow, would actually flip your choice? That’s the question to spend on. Everything else is trivia until it moves.
+
+**Takes:** options, a map, failure modes, a question, a claim, a reference class, the strongest countercase, second-order effects, a decision frame or a situation  **Returns:** a question  **Time:** ~4 min
+
+**Reach for it when:**
+- There are too many unknowns and not enough time.
+- Research is sprawling and the decision remains unmade.
+- You’re debating details that don’t change the choice.
+
+**Skip it when:**
+- You don’t have options or a frame yet; do the earlier moves first.
+- A single unknown has a known, cheap test already waiting to be run. Go do it.
+
+**The move:** List the main unknowns, then choose the one that would most change the decision; state what answers would point each way and the cheapest way to find it.
+
+**Method:**
+1. Write the decision and the two options currently on the table.
+2. List the 5–8 unknowns that feel relevant.
+3. For each, ask: if I knew this tomorrow, would the choice change? If not, set it aside.
+4. Pick the one with the highest chance × impact of changing the call—the crux.
+5. Write what answers would point each way, and the cheapest way to get one.
+
+**Questions to answer:**
+- What are we choosing between, and what are we unsure about?
+- Which unknown, if resolved, would actually change the choice?
+- What would an answer in each direction make us do?
+- What’s the cheapest way to get close to an answer?
+
+**Output contract:**
+- **The choice:** The decision and the options in play.
+- **The unknowns:** What’s uncertain—and which ones don’t move the call.
+- **The crux:** The one uncertainty that most changes the answer.
+- **What would resolve it:** The signals that point each way, and the cheapest test.
+
+**Where it goes wrong:**
+- The crux often looks boring. “Will they actually use it?” beats “Which brand colour?”
+- If you list every unknown as critical, you’ve skipped the sort.
+
+**Worked example**
+
+Brief: Should we move to annual billing?
+
+- **The choice:** Offer an annual plan now, or stay monthly and revisit in six months.
+- **The unknowns:** Discount needed, cash impact, churn rate, build time, support load, competitor moves, customer appetite.
+- **The crux:** Would enough customers actually switch to make the discount worth it? Everything else is arithmetic after that.
+- **What would resolve it:** Offer annual in a price test to 30 customers. If fewer than 8 click through at 20% off, the whole question is moot.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: CRUX.
+
+When a decision feels stuck, the temptation is to learn more about everything. Crux sorts uncertainty by consequence: which unknown, if you knew the answer tomorrow, would actually flip your choice? That’s the question to spend on. Everything else is trivia until it moves.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+List the main unknowns, then choose the one that would most change the decision; state what answers would point each way and the cheapest way to find it.
+
+HOW TO RUN IT
+1. Write the decision and the two options currently on the table.
+2. List the 5–8 unknowns that feel relevant.
+3. For each, ask: if I knew this tomorrow, would the choice change? If not, set it aside.
+4. Pick the one with the highest chance × impact of changing the call—the crux.
+5. Write what answers would point each way, and the cheapest way to get one.
+
+QUESTIONS TO ANSWER
+- What are we choosing between, and what are we unsure about?
+- Which unknown, if resolved, would actually change the choice?
+- What would an answer in each direction make us do?
+- What’s the cheapest way to get close to an answer?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The choice: The decision and the options in play.
+- The unknowns: What’s uncertain—and which ones don’t move the call.
+- The crux: The one uncertainty that most changes the answer.
+- What would resolve it: The signals that point each way, and the cheapest test.
+
+WHAT TO AVOID
+- The crux often looks boring. “Will they actually use it?” beats “Which brand colour?”
+- If you list every unknown as critical, you’ve skipped the sort.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/crux
+
+## Decide — Turn thought into a move
+
+A thought becomes useful when someone can act on it—and check whether it worked.
+
+### 19 · Tradeoff
+
+*Name the price of the choice.* — Write down what each option gives up—not just what it gets—and choose the loss you can live with.
+
+**Rule of thumb:** No option is free. The real question is which price you can pay.
+
+Options are usually compared on benefits: this one’s faster, that one’s cheaper, the other’s more exciting. Tradeoff forces the other column onto the page: what it costs, what it rules out, what you’ll miss. A choice becomes easier when the loss is named, not hidden.
+
+**Takes:** options, a decision frame, a plan, the strongest countercase, second-order effects, failure modes or a decision  **Returns:** a tradeoff  **Time:** ~5 min
+
+**Reach for it when:**
+- The options look evenly matched and the debate is going in circles.
+- Someone is arguing for an option with no downside.
+- You’re avoiding a choice because every path costs something.
+
+**Skip it when:**
+- You’re still generating options; don’t kill them early.
+- The choice is between a clearly unacceptable option and a good one.
+
+**The move:** For each option in the brief, state what it gains, what it gives up, and who bears that cost; then name the loss you can live with.
+
+**Method:**
+1. List the real options—including wait or do nothing.
+2. For each, write what it gains in one line.
+3. Write what it gives up: time, money, optionality, identity, relationships, attention.
+4. Name who pays the cost, if not you.
+5. Choose the tradeoff you can live with; state what you’ll stop mourning.
+
+**Questions to answer:**
+- What are we really choosing between?
+- What does each option make impossible or expensive?
+- Which cost is reversible? Which one compounds?
+- Which loss can we live with—and who else pays it?
+
+**Output contract:**
+- **The options:** The real alternatives, including “wait” or “do nothing”.
+- **What each buys:** The gain each option is trying to sell.
+- **What each costs:** The time, money, optionality, or value each gives up.
+- **The tradeoff:** The loss you’re choosing—and the one you’re refusing.
+
+**Where it goes wrong:**
+- An option with no downside isn’t an option; it’s a pitch.
+- Include do nothing and wait. They are options, and they have prices too.
+
+**Worked example**
+
+Brief: Should we hire a full-time designer or contract one?
+
+- **The options:** Full-time hire; ongoing contract; stay with the current freelance bench.
+- **What each buys:** Hire: deep ownership and speed. Contract: range and a clean exit. Bench: cash flexibility.
+- **What each costs:** Hire: €96k a year, three months to ramp, one person’s range, a one-way commitment. Contract: €132k a year, less ownership. Bench: slower and no one leading design.
+- **The tradeoff:** Choose the hire and pay for commitment and focus; choose the contract and pay for flexibility with higher burn. The loss we can live with: cash certainty matters less than coming out of the bottleneck this year.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: TRADEOFF.
+
+Options are usually compared on benefits: this one’s faster, that one’s cheaper, the other’s more exciting. Tradeoff forces the other column onto the page: what it costs, what it rules out, what you’ll miss. A choice becomes easier when the loss is named, not hidden.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+For each option in the brief, state what it gains, what it gives up, and who bears that cost; then name the loss you can live with.
+
+HOW TO RUN IT
+1. List the real options—including wait or do nothing.
+2. For each, write what it gains in one line.
+3. Write what it gives up: time, money, optionality, identity, relationships, attention.
+4. Name who pays the cost, if not you.
+5. Choose the tradeoff you can live with; state what you’ll stop mourning.
+
+QUESTIONS TO ANSWER
+- What are we really choosing between?
+- What does each option make impossible or expensive?
+- Which cost is reversible? Which one compounds?
+- Which loss can we live with—and who else pays it?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The options: The real alternatives, including “wait” or “do nothing”.
+- What each buys: The gain each option is trying to sell.
+- What each costs: The time, money, optionality, or value each gives up.
+- The tradeoff: The loss you’re choosing—and the one you’re refusing.
+
+WHAT TO AVOID
+- An option with no downside isn’t an option; it’s a pitch.
+- Include do nothing and wait. They are options, and they have prices too.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/tradeoff
+
+### 20 · Reversibility
+
+*Match the speed to the exit.* — Ask how hard it is to undo—then spend the right amount of process on it.
+
+**Rule of thumb:** Speed is a habit. Match it to the cost of being wrong.
+
+Some decisions are two-way doors: walk through, and if you don’t like it, walk back. Others are one-way. Treating both the same is costly: overthinking reversible choices wastes weeks; underthinking irreversible ones can cost years. Reversibility sorts the decision first, then sets the process.
+
+**Takes:** a decision frame, options, a plan or a decision  **Returns:** a decision  **Time:** ~4 min
+
+**Reach for it when:**
+- A decision is being treated as permanent—or too casually.
+- The team is spending weeks on something easily undone.
+- You’re about to make a costly commitment without a way back.
+
+**Skip it when:**
+- The decision is clearly low-stakes and already settled.
+- You know it’s irreversible and the cost is obvious; go straight to deciding.
+
+**The move:** Classify the decision by what it would cost to undo, then set the process: what to decide fast, what needs a test or approval, and what makes it more reversible.
+
+**Method:**
+1. State the decision and the current default: what happens if you don’t choose?
+2. Ask: if we’re wrong, what does undo cost—time, money, trust, reputation? How long until it’s truly hard to reverse?
+3. Sort it: two-way door, one-way door, or something in between.
+4. Set the process: speed, who needs to agree, what evidence is worth gathering, what check-in catches a mistake.
+5. Make it more reversible if you can: pilot, contract-to-hire, staged release, kill switch.
+
+**Questions to answer:**
+- If this is wrong, what does the exit cost—and how long?
+- Is this a one-way or a two-way door?
+- Does the process match the exit cost?
+- What would make this more reversible?
+
+**Output contract:**
+- **The door:** Two-way, one-way, or partly reversible—with the undo cost.
+- **The mismatch:** Where current process is too heavy or too light.
+- **The process:** Speed, approvals, and evidence that fit this door.
+- **The cheaper exit:** One design choice that makes the decision easier to undo.
+
+**Where it goes wrong:**
+- Not every reversible choice should be fast. Speed is only useful when cheap.
+- One-way doors can sometimes be redesigned into two-way experiments. Ask before accepting the commitment.
+
+**Worked example**
+
+Brief: Should we sign a two-year office lease?
+
+- **The door:** Mostly one-way. A two-year lease is ~€72k committed; exit costs six months’ rent plus the move. Market conditions can make subletting slow or lossy.
+- **The mismatch:** The team wants three months of analysis, but a short co-working trial could answer the real question: can we share one floor without losing our heads?
+- **The process:** Decide within two weeks, but only commit six months with a renewal option. Both partners sign off; walk away above the rent ceiling.
+- **The cheaper exit:** A six-month lease with a three-month renewal option, or a co-working trial with a two-month exit. Pay a small premium for the exit.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: REVERSIBILITY.
+
+Some decisions are two-way doors: walk through, and if you don’t like it, walk back. Others are one-way. Treating both the same is costly: overthinking reversible choices wastes weeks; underthinking irreversible ones can cost years. Reversibility sorts the decision first, then sets the process.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Classify the decision by what it would cost to undo, then set the process: what to decide fast, what needs a test or approval, and what makes it more reversible.
+
+HOW TO RUN IT
+1. State the decision and the current default: what happens if you don’t choose?
+2. Ask: if we’re wrong, what does undo cost—time, money, trust, reputation? How long until it’s truly hard to reverse?
+3. Sort it: two-way door, one-way door, or something in between.
+4. Set the process: speed, who needs to agree, what evidence is worth gathering, what check-in catches a mistake.
+5. Make it more reversible if you can: pilot, contract-to-hire, staged release, kill switch.
+
+QUESTIONS TO ANSWER
+- If this is wrong, what does the exit cost—and how long?
+- Is this a one-way or a two-way door?
+- Does the process match the exit cost?
+- What would make this more reversible?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The door: Two-way, one-way, or partly reversible—with the undo cost.
+- The mismatch: Where current process is too heavy or too light.
+- The process: Speed, approvals, and evidence that fit this door.
+- The cheaper exit: One design choice that makes the decision easier to undo.
+
+WHAT TO AVOID
+- Not every reversible choice should be fast. Speed is only useful when cheap.
+- One-way doors can sometimes be redesigned into two-way experiments. Ask before accepting the commitment.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/reversibility
+
+### 21 · Smallest Test
+
+*Buy the answer cheaply.* — Turn the crux uncertainty into the smallest real-world test that could change your mind.
+
+**Rule of thumb:** The cheapest way to know is to try the smallest thing that could go wrong.
+
+A lot of planning is buying certainty at retail. Smallest Test finds the smallest thing you can do—not a research report, not a pilot plan, a real test—that would tell you whether the idea is worth more. It attaches a signal and a stop rule so the result can’t be argued away.
+
+**Takes:** a question, a claim, a plan, options, a decision frame, a reference class, a test, the strongest countercase or a situation  **Returns:** a test  **Time:** ~4 min
+
+**Reach for it when:**
+- You’re about to commit money, time, or reputation on a belief you could test.
+- The team is asking for a six-month pilot when a two-week test would do.
+- A decision hinges on a behaviour you haven’t observed yet.
+
+**Skip it when:**
+- You already have enough evidence; more testing is avoidance.
+- The cost of the test or the damage of a false negative is high—design an audit instead.
+
+**The move:** Take the key uncertainty and design the smallest concrete test: what you’ll do, what you’ll measure, the threshold that means go or stop, and how long it takes.
+
+**Method:**
+1. Write the belief being tested as a prediction: “We believe X will lead to Y.”
+2. Pick one observable signal that would be hard to fake.
+3. Set the smallest test: one customer, one week, one landing page, one manual run.
+4. Set the threshold before you start: what result means go, what means stop?
+5. Run it. Write down the result and what you’d do differently.
+
+**Questions to answer:**
+- What do we believe, and what would confirm or kill it?
+- What’s the smallest real thing we could do to find out?
+- What signal would be hard to explain away?
+- What result means go or stop—and by when?
+
+**Output contract:**
+- **The belief:** The assumption being tested, as a prediction.
+- **The test:** The smallest real-world action that would test it.
+- **The signal:** One concrete observation to count.
+- **The threshold:** The number or event that means go or stop, set in advance.
+- **Date:** When you’ll look, and what you’ll do with either answer.
+
+**Where it goes wrong:**
+- If the test can succeed without anyone changing their behaviour, it’s a survey, not a test.
+- Don’t move the threshold after you see the result.
+
+**Worked example**
+
+Brief: We think small businesses will pay €200 for an AI workflow audit.
+
+- **The belief:** At least 3 of 10 owners will pay €200 within two weeks for a one-hour workflow audit.
+- **The test:** Send a simple offer to 10 known owners. No landing page, no branding. If they pay, you deliver manually.
+- **The signal:** Paid bookings—not “interesting”, not “maybe later”.
+- **The threshold:** 3 paid among 10 = go. 1–2 = rework the offer and try 10 more. 0 = the price or the promise is wrong.
+- **Date:** Two weeks. Calendar reminders set; same message to everyone.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: SMALLEST TEST.
+
+A lot of planning is buying certainty at retail. Smallest Test finds the smallest thing you can do—not a research report, not a pilot plan, a real test—that would tell you whether the idea is worth more. It attaches a signal and a stop rule so the result can’t be argued away.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Take the key uncertainty and design the smallest concrete test: what you’ll do, what you’ll measure, the threshold that means go or stop, and how long it takes.
+
+HOW TO RUN IT
+1. Write the belief being tested as a prediction: “We believe X will lead to Y.”
+2. Pick one observable signal that would be hard to fake.
+3. Set the smallest test: one customer, one week, one landing page, one manual run.
+4. Set the threshold before you start: what result means go, what means stop?
+5. Run it. Write down the result and what you’d do differently.
+
+QUESTIONS TO ANSWER
+- What do we believe, and what would confirm or kill it?
+- What’s the smallest real thing we could do to find out?
+- What signal would be hard to explain away?
+- What result means go or stop—and by when?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The belief: The assumption being tested, as a prediction.
+- The test: The smallest real-world action that would test it.
+- The signal: One concrete observation to count.
+- The threshold: The number or event that means go or stop, set in advance.
+- Date: When you’ll look, and what you’ll do with either answer.
+
+WHAT TO AVOID
+- If the test can succeed without anyone changing their behaviour, it’s a survey, not a test.
+- Don’t move the threshold after you see the result.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/smallest-test
+
+### 22 · Say No
+
+*Decide what you’re not doing.* — Turn a vague “we should do fewer things” into a short, dated stop-doing list.
+
+**Rule of thumb:** A yes is only real if it comes with a no.
+
+Priorities are what you refuse. Say No converts a plan’s hidden non-choices into explicit commitments: what stops, when, who’s told, and what gets reclaimed. It’s the most direct way to turn a direction into a decision.
+
+**Takes:** a plan, options, a decision frame, a tradeoff or a situation  **Returns:** a decision  **Time:** ~4 min
+
+**Reach for it when:**
+- The plan adds commitments but removes none.
+- You’re saying yes to everything and finishing nothing.
+- A team agrees on direction but keeps every old obligation alive.
+
+**Skip it when:**
+- You don’t yet know what matters; run Frame or Tradeoff first.
+- The thing to stop is a safety or legal obligation.
+
+**The move:** List what you will stop doing, set a date for each, write the sentence you’ll tell people, and name what the freed capacity is for.
+
+**Method:**
+1. List the commitments currently consuming time, attention, or money.
+2. For each, ask: would we start this today, knowing what we know?
+3. Pick the ones that fail that test. Add what you’ll tell people and when.
+4. Say it out loud: “We are not doing X after [date].”
+5. Name what the freed time will be spent on—or it will fill itself.
+
+**Questions to answer:**
+- What are we currently doing that we wouldn’t start today?
+- What will we stop doing—by when?
+- Who needs to hear the no, and how will we say it?
+- What will the reclaimed time go toward?
+
+**Output contract:**
+- **The stop list:** 2–4 commitments you’re ending or declining.
+- **The date:** When each stops—immediately, or the end of the month.
+- **The message:** Who you’ll tell, in one plain sentence.
+- **The reclaim:** What the freed time or money is now for.
+
+**Where it goes wrong:**
+- A no that never gets communicated isn’t a decision; it’s a hope.
+- Don’t reclaim time into nothing. The empty space will be filled for you.
+
+**Worked example**
+
+Brief: We’re spread too thin across five services.
+
+- **The stop list:** Stop offering the €500 one-page website. Stop yes-anding workshop add-ons. Stop the Friday newsletter after this month.
+- **The date:** Website ends with current clients (31 January); add-ons end today; newsletter ends after the January issue.
+- **The message:** “We’re focusing on our two main services, so we won’t be taking on one-page sites after January. Here’s who I’d recommend.”
+- **The reclaim:** Roughly six hours a week—moved to one paid audit offer and a better case study.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: SAY NO.
+
+Priorities are what you refuse. Say No converts a plan’s hidden non-choices into explicit commitments: what stops, when, who’s told, and what gets reclaimed. It’s the most direct way to turn a direction into a decision.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+List what you will stop doing, set a date for each, write the sentence you’ll tell people, and name what the freed capacity is for.
+
+HOW TO RUN IT
+1. List the commitments currently consuming time, attention, or money.
+2. For each, ask: would we start this today, knowing what we know?
+3. Pick the ones that fail that test. Add what you’ll tell people and when.
+4. Say it out loud: “We are not doing X after [date].”
+5. Name what the freed time will be spent on—or it will fill itself.
+
+QUESTIONS TO ANSWER
+- What are we currently doing that we wouldn’t start today?
+- What will we stop doing—by when?
+- Who needs to hear the no, and how will we say it?
+- What will the reclaimed time go toward?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The stop list: 2–4 commitments you’re ending or declining.
+- The date: When each stops—immediately, or the end of the month.
+- The message: Who you’ll tell, in one plain sentence.
+- The reclaim: What the freed time or money is now for.
+
+WHAT TO AVOID
+- A no that never gets communicated isn’t a decision; it’s a hope.
+- Don’t reclaim time into nothing. The empty space will be filled for you.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/say-no
+
+### 23 · Decide
+
+*Make the call. Leave a receipt.* — Commit to one option, write down why, and decide when you’ll check if you were right.
+
+**Rule of thumb:** A decision without a record is just a guess with a meeting attached.
+
+Thinking doesn’t become a decision until someone can act on it. Decide closes the loop: choose, state confidence, name the evidence that would change your mind, and set a date to revisit. The record makes it easier to act now and learn later.
+
+**Takes:** a tradeoff, options, a test, a decision, a question, a plan, the strongest countercase, second-order effects, failure modes, a reference class or a decision frame  **Returns:** a decision record  **Time:** ~3 min
+
+**Reach for it when:**
+- The debate has enough substance and needs to end.
+- You’ve been circling a choice and calling it “still exploring”.
+- You want the team to remember why the choice was made.
+
+**Skip it when:**
+- You haven’t got the crux or tradeoff on the table yet.
+- The choice is so reversible the answer is “try it now”.
+
+**The move:** Choose one option, state the reason, confidence, what you’re giving up, and the date and signal for review. Write it as a record someone could act on.
+
+**Method:**
+1. State the decision in one sentence. No “consider” or “explore”—a choice.
+2. Pick the option. Write the date and who’s accountable.
+3. Name what you’re giving up and why that’s acceptable.
+4. Write your confidence: “I’m about 70% sure this is right.”
+5. Set a review date and the one signal you’ll check. Put it in the calendar.
+
+**Questions to answer:**
+- What exactly are we choosing, and what’s the choice?
+- What are we giving up—and why is that acceptable?
+- How sure are we? What would change our mind?
+- When will we check, and what will we look at?
+
+**Output contract:**
+- **The decision:** One sentence: what we’re doing, from when.
+- **The reason:** The case in three sentences—not a transcript.
+- **Confidence:** A plain-number estimate and what it’s based on.
+- **The review:** Date, signal, and what would trigger a change.
+
+**Where it goes wrong:**
+- A decision that names no owner and no date is a discussion with a title.
+- Don’t set the review date and then ignore it. Put it in the calendar.
+
+**Worked example**
+
+Brief: We’ve debated annual billing for a month.
+
+- **The decision:** Offer annual billing at 20% off from 1 March; keep monthly as the default.
+- **The reason:** The crux test got 11 of 30 clicks at 20% off. Annual improves runway by roughly two months, and build is two days.
+- **Confidence:** 70%. The audience was existing customers, not new ones; the discount may need to be 25%.
+- **The review:** 1 June. Check annual mix and churn. If annual take-up is under 10%, raise the discount or pull the offer.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: DECIDE.
+
+Thinking doesn’t become a decision until someone can act on it. Decide closes the loop: choose, state confidence, name the evidence that would change your mind, and set a date to revisit. The record makes it easier to act now and learn later.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Choose one option, state the reason, confidence, what you’re giving up, and the date and signal for review. Write it as a record someone could act on.
+
+HOW TO RUN IT
+1. State the decision in one sentence. No “consider” or “explore”—a choice.
+2. Pick the option. Write the date and who’s accountable.
+3. Name what you’re giving up and why that’s acceptable.
+4. Write your confidence: “I’m about 70% sure this is right.”
+5. Set a review date and the one signal you’ll check. Put it in the calendar.
+
+QUESTIONS TO ANSWER
+- What exactly are we choosing, and what’s the choice?
+- What are we giving up—and why is that acceptable?
+- How sure are we? What would change our mind?
+- When will we check, and what will we look at?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The decision: One sentence: what we’re doing, from when.
+- The reason: The case in three sentences—not a transcript.
+- Confidence: A plain-number estimate and what it’s based on.
+- The review: Date, signal, and what would trigger a change.
+
+WHAT TO AVOID
+- A decision that names no owner and no date is a discussion with a title.
+- Don’t set the review date and then ignore it. Put it in the calendar.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/decide
+
+### 24 · Review
+
+*Book the return trip.* — Set a date and a signal to check whether the decision was right—and what to do differently.
+
+**Rule of thumb:** You don’t learn from experience. You learn from a check you actually scheduled.
+
+Most decisions are never revisited: the outcome is chalked up to intuition or luck. Review turns a decision into a learning loop. Before the result arrives, pick the date, the signal, and the question—so a surprise becomes information, not a story.
+
+**Takes:** a decision record, a decision, a plan or a test  **Returns:** a review date  **Time:** ~3 min
+
+**Reach for it when:**
+- You’ve made a decision and want to get better at making them.
+- An outcome will be visible in a few weeks or months.
+- You’re running a test and need to protect the read.
+
+**Skip it when:**
+- The outcome is already obvious and the lesson is trivial.
+- You haven’t recorded what you expected; run Decide first.
+
+**The move:** Set a review date, choose one or two signals to check, write what would count as success, and name what you’d do differently in either case.
+
+**Method:**
+1. Dig up the original decision and what you expected.
+2. Pick a date when the signal will be visible—not too early, not never.
+3. Name one or two observables to check, in advance.
+4. Write the question: “Was this right because of our reasoning, or despite it?”
+5. Schedule it. On the date, write what you’d do differently next time.
+
+**Questions to answer:**
+- What did we decide, and what did we expect?
+- When will the result be visible—and what exactly will we look at?
+- Was it right because of the reasoning, or despite it?
+- What will we do differently next time?
+
+**Output contract:**
+- **The decision:** What was decided and what was expected.
+- **The date:** When the result will be visible enough to read.
+- **The signals:** One or two observables to check, named in advance.
+- **The lesson:** What was right, what was luck, and what to change.
+
+**Where it goes wrong:**
+- A review without a predicted expectation is just a post-mortem of your mood.
+- Don’t move the date because you’re nervous. The date exists to make you look.
+
+**Worked example**
+
+Brief: We raised prices 20% in November and want to know if it was right.
+
+- **The decision:** Raise list prices 20% on new projects from 1 November; expected 10–15% fewer inbound, same revenue.
+- **The date:** 1 February—90 days is enough for the new pipeline to show.
+- **The signals:** Close rate on new proposals, average deal value, and two lost-deal conversations.
+- **The lesson:** If close rate holds and average deal value rose, the increase worked. If close rate dropped more than 20%, test a smaller raise or a packaging change. Write the finding in the decision log.
+
+**Prompt**
+
+```text
+You are a careful thinking partner. Use one move from The Thinking Library: REVIEW.
+
+Most decisions are never revisited: the outcome is chalked up to intuition or luck. Review turns a decision into a learning loop. Before the result arrives, pick the date, the signal, and the question—so a surprise becomes information, not a story.
+
+THE BRIEF
+[Paste your brief here. A few sentences is plenty — what’s happening, what’s at stake, and what you’re trying to decide.]
+
+THE MOVE
+Set a review date, choose one or two signals to check, write what would count as success, and name what you’d do differently in either case.
+
+HOW TO RUN IT
+1. Dig up the original decision and what you expected.
+2. Pick a date when the signal will be visible—not too early, not never.
+3. Name one or two observables to check, in advance.
+4. Write the question: “Was this right because of our reasoning, or despite it?”
+5. Schedule it. On the date, write what you’d do differently next time.
+
+QUESTIONS TO ANSWER
+- What did we decide, and what did we expect?
+- When will the result be visible—and what exactly will we look at?
+- Was it right because of the reasoning, or despite it?
+- What will we do differently next time?
+
+WHAT TO RETURN
+Use these labels as headings:
+- The decision: What was decided and what was expected.
+- The date: When the result will be visible enough to read.
+- The signals: One or two observables to check, named in advance.
+- The lesson: What was right, what was luck, and what to change.
+
+WHAT TO AVOID
+- A review without a predicted expectation is just a post-mortem of your mood.
+- Don’t move the date because you’re nervous. The date exists to make you look.
+
+Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
+```
+
+Read it on the site: /parts/review
+
+## The five stacks
+
+### The One-Way Door
+
+*For the decision you can’t quietly undo.*
+
+A hire, a big contract, a move, a public bet—something that would be expensive to take back. You want a decision you can defend, and a way to make it less permanent.
+
+Sequence: Make the choice explicit, check how permanent it really is, then try to break it before you commit.
+
+You leave with: A decision you can defend, the cheapest test that could change it, and a date to look again.
+
+Example brief: Should we hire a full-time designer?
+
+Parts: Frame → Reversibility → Invert → Crux → Smallest Test → Decide → Review
+
+Run it: /workbench?recipe=one-way-door
+
+### The Stuck Problem
+
+*For when the same answer keeps coming back.*
+
+You’ve tried the obvious fixes and the problem keeps returning. You need to understand the machine before you touch it again.
+
+Sequence: Cut the problem down, trace the loops, then widen and test—in that order.
+
+You leave with: A map of what’s really happening, a wider set of options, and one small test to run next.
+
+Example brief: Users sign up, then disappear after week one.
+
+Parts: Decompose → Causal Map → Constrain → Diverge → Crux → Smallest Test
+
+Run it: /workbench?recipe=stuck-problem
+
+### The Too-Good Plan
+
+*For the plan everyone already loves.*
+
+The room agrees too quickly. The deck has no slide for “what would prove us wrong”. You want to find the weak point before reality does.
+
+Sequence: Run the failure story first, then use the outside view and a falsifying test to correct for optimism.
+
+You leave with: The real risks, the number that would change your mind, and a call with a tripwire.
+
+Example brief: We’re launching the new pricing next month.
+
+Parts: Premortem → Crux → Base Rate → Falsify → Decide → Review
+
+Run it: /workbench?recipe=too-good-plan
+
+### The Clean No
+
+*For deciding what to stop.*
+
+You know something has to go, but every commitment has a constituency. You need a decision that names what ends, when, and what the space is for.
+
+Sequence: Decide what goes, price the loss honestly, then make the no explicit and put it on the record.
+
+You leave with: A short, dated stop-doing list, the message you’ll send, and a date to check the space paid off.
+
+Example brief: Our cheapest package eats our week. Should we drop it?
+
+Parts: Frame → Subtract → Tradeoff → Say No → Decide → Review
+
+Run it: /workbench?recipe=clean-no
+
+### The Blank Page
+
+*For an idea you can’t quite see yet.*
+
+The brief is fuzzy, the usual references are tired, and you need a direction worth testing. You want range without losing the thread.
+
+Sequence: Frame the question, borrow and bend mechanisms, generate range, then isolate what to test.
+
+You leave with: A sharper question, a wider option set, and one cheap way to see which idea has legs.
+
+Example brief: How do we make onboarding feel less like paperwork?
+
+Parts: Frame → Analogy → What If → Diverge → Crux → Smallest Test
+
+Run it: /workbench?recipe=blank-page
+
+## Specimen 001 — Should we hire a full-time designer?
+
+A four-person studio keeps turning down design work. One partner wants to hire now; the other wants to wait. Seven parts later, the question is no longer “can we afford a designer?” It is “will anyone pay for design before we commit?”
+
+**Original brief:** We’re a four-person product studio. Design work keeps landing on the two founders, and we’re turning down projects because of it. A strong designer we’ve worked with before is available from March. A full-time hire costs about €96k a year; we have 14 months of runway. The partners disagree: one wants to hire now; the other wants to wait until we’ve sold more work.
+
+**The call:** Do not hire yet. Sell two paid design sprints in the next 14 days. If they clear, make a three-month contract-to-hire offer—with a real exit and a date to use it.
+
+**What changed:** The hire became a two-way door. The question became a 14-day demand test with a number attached.
+
+### Frame
+
+- **Decision question:** Should we commit to a full-time product designer by 1 March—and on what terms?
+- **Chooser:** The two partners, in a 45-minute session on 24 January.
+- **Deadline:** 24 January. If the call slips, the candidate takes another offer.
+- **The payoff:** A clear answer on the hire, a role we can describe in one paragraph, and the conditions under which we would walk away.
+- **Not this:** Whether we like the candidate. That matters—but the spend and the shape of the role are the real question.
+
+### Reversibility
+
+- **The door:** A full-time hire is mostly one-way: roughly €24k to recruit and onboard, three months to ramp, and a second hire’s worth of time to recover from a misfire. The exit exists, but it is slow and expensive.
+- **The mismatch:** The current plan treats it as a binary: hire, or keep improvising. That is the wrong door to walk through first.
+- **The process:** Do not commit to permanent headcount before the demand is paid for. Start with a three-month contract-to-hire and an explicit conversion review.
+- **The cheaper exit:** A six-week contract, or a three-month contract-to-hire with a written 30/60/90. Pay slightly more per month for the right to stop at 90 days.
+
+### Invert
+
+- **The goal:** The hire works: in six months, design is no longer the bottleneck and the studio is taking the work it used to turn down.
+- **Ways to guarantee failure:** Hire ahead of demand. Leave “what the designer owns” vague. Have both partners brief separately. Give them production-only work. Start in the busiest month. Skip the 30-day check-in. Let every client request route directly to the new designer. Expect the hire to rescue the partners’ overflow.
+- **What we’re already doing:** We are choosing the busiest possible start month—March—and we cannot yet name the first three projects the designer would own.
+- **Counter-moves:** Name the first three projects and one owner before any offer. Book the 30-day review on day one. Write a one-page “how we work” brief. Keep billing and client contact with the partners.
+
+### Crux
+
+- **The choice:** Commit to a full-time designer on 1 March, or wait until after Q2.
+- **The unknowns:** Whether there is enough paid design demand; how fast the candidate would ramp; what the role actually owns; whether clients would pay a design premium; whether the partners can manage design.
+- **The crux:** Will at least two current or past clients commit to paid design work in the next 14 days—enough demand to keep a designer 70% utilised? If yes, the hire is funded by work we would otherwise turn down. If no, we are hiring ahead of demand.
+- **What would resolve it:** Two paid design proposals accepted, or four concrete briefs with budget, before 7 February. No invoice, no signal.
+
+### Smallest Test
+
+- **The belief:** There is enough paid design demand to keep a full-time designer busy and worthwhile by Q3.
+- **The test:** Send a paid, two-week design sprint offer (€4,500) to ten past clients and three warm prospects. Sell two slots before 7 February.
+- **The signal:** Signed scope and deposit—not “we might need design help”.
+- **The threshold:** 2+ sold → hire on a contract-to-hire. 1 → take the contract, not the full-time hire. 0 → don’t hire; keep a bench.
+- **Date:** Offers go out Monday; replies by 7 February. The candidate is asked whether she would take a three-month contract by 24 January.
+
+### Decide
+
+- **The decision:** Run the two-week demand test now. If at least two paid design sprints are signed by 7 February, offer a three-month contract-to-hire at €96k pro rata, with a 30/60/90 review and conversion decided on 31 May. If fewer than two sell, do not hire; keep the bench and revisit in September.
+- **The reason:** The constraint is real, but demand isn’t proven. A contract-to-hire buys the answer without a permanent commitment, and the two-sprint test makes demand concrete before the offer.
+- **Confidence:** 65% that we end up hiring on these terms. The main uncertainty: whether past clients will buy design as a separate scope quickly enough.
+- **The review:** 1 May for the working bet; 31 May for convert or don’t. Check: two sprints delivered, designer utilisation ≥60%, design-related revenue ≥€18k, partner design hours under 8 a week. If utilisation is under 35% at 30 days, pause and re-scope.
+
+### Review
+
+- **The decision:** Contract-to-hire only after the demand test clears. Review the decision on 1 May and conversion on 31 May.
+- **The date:** 1 May for the working bet; 31 May for convert or don’t.
+- **The signals:** Design revenue ≥€18k, utilisation ≥60%, partner design hours under 8 a week, and two clients willing to buy again.
+- **The lesson:** On 1 May we’ll ask: did the test actually predict paid demand? If the sprints sold but the work didn’t repeat, the bottleneck wasn’t capacity—it was positioning. If the work repeats and utilisation is still low, our selling was the bottleneck.
+
+Read the full record: /specimen
+
+---
+
+The Thinking Library is a BuildUseful project. Free to use and copy. No account, no tracking.
