@@ -6,7 +6,7 @@ A thinking library, built like a component library: **24 small, typed, reusable 
 
 > A framework tells you what to think about. A part gives you something to do.
 
-**Live:** [the-thinking-library.vercel.app](https://the-thinking-library.vercel.app) · **Repo:** [DisruptionEngineer/thinking-library](https://github.com/DisruptionEngineer/thinking-library) · **Readiness:** [READINESS-REVIEW.md](READINESS-REVIEW.md) · **Launch copy:** [docs/linkedin-follow-up.md](docs/linkedin-follow-up.md)
+**Live:** [the-thinking-library.vercel.app](https://the-thinking-library.vercel.app) · **Repo:** [DisruptionEngineer/thinking-library](https://github.com/DisruptionEngineer/thinking-library) · **Readiness:** [READINESS-REVIEW.md](READINESS-REVIEW.md) · **Launch copy:** [docs/linkedin-follow-up.md](docs/linkedin-follow-up.md) · **Launch log:** [LAUNCH-LOG.md](LAUNCH-LOG.md)
 
 Questions or a part that should exist in Volume 02: [howdy@builduseful.io](mailto:howdy@builduseful.io).
 

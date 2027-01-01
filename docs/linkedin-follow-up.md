@@ -5,6 +5,8 @@
 **Link to share:** https://the-thinking-library.vercel.app  
 **Image if attaching manually:** [`public/og.png`](../public/og.png) (1200 × 630)
 
+**Posted:** 1 Jan 2027, primary draft with direct link — [view post](https://www.linkedin.com/feed/update/urn:li:activity:7544748987560484865/) · metrics snapshot in [`LAUNCH-LOG.md`](../LAUNCH-LOG.md).
+
 The draft picks up the last line of the original post and turns it into the missing part: not another framework, a set of parts. It uses the two-rule origin story as the hook, and the Workbench enforcement as proof that the rules are real.
 
 ---
