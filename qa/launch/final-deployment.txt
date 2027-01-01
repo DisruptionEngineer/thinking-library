@@ -1,0 +1,38 @@
+checked: 2027-01-01T06:44:13Z
+release commit: 96ffc36
+live: https://the-thinking-library.vercel.app
+
+--- index headers ---
+HTTP/2 200 
+cache-control: public, max-age=0, must-revalidate
+last-modified: Fri, 01 Jan 2027 06:43:26 GMT
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+
+--- hashed asset headers ---
+HTTP/2 200 
+cache-control: public, max-age=31536000, immutable
+content-type: application/javascript; charset=utf-8
+content-length: 472603
+
+--- http -> https ---
+HTTP/1.0 308 Permanent Redirect
+Location: https://the-thinking-library.vercel.app/
+
+--- routes ---
+200 /
+200 /library
+200 /parts/frame
+200 /parts/premortem
+200 /stacks
+200 /specimen
+200 /about
+200 /workbench?recipe=one-way-door
+200 /sitemap.xml
+200 /robots.txt
+200 /llms.txt
+200 /thinking-library.json
+200 /og.png
