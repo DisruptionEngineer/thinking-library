@@ -114,7 +114,7 @@ export function Stacks() {
                     {check.parts.map((part, index) => {
                       const family = FAMILY_BY_ID[part.family];
                       const incoming =
-                        index === 0 ? part.takes[0] : check.parts[index - 1].makes;
+                        index === 0 ? "situation" : check.parts[index - 1].makes;
                       return (
                         <li key={`${part.slug}-${index}`}>
                           <Link

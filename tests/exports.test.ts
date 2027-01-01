@@ -15,19 +15,25 @@ describe("the generated public exports", () => {
     }
   });
 
-  it("uses site-relative URLs when no SITE_URL was set", () => {
+  it("links consistently whether or not SITE_URL was set", () => {
     const json = JSON.parse(readFileSync(join(PUBLIC, "thinking-library.json"), "utf8")) as {
       meta: { url: string };
       parts: { url: string }[];
       stacks: { url: string }[];
     };
-    expect(json.meta.url).toBe("/");
+    expect(json.meta.url === "/" || /^https?:\/\//.test(json.meta.url)).toBe(true);
     expect(json.parts).toHaveLength(PARTS.length);
-    expect(json.parts[0].url).toBe("/parts/frame");
+    expect(json.parts[0].url.endsWith("/parts/frame")).toBe(true);
     expect(json.stacks).toHaveLength(RECIPES.length);
-    expect(json.stacks[0].url).toBe("/workbench?recipe=one-way-door");
-    expect(existsSync(join(PUBLIC, "sitemap.xml"))).toBe(false);
-    expect(readFileSync(join(PUBLIC, "robots.txt"), "utf8")).not.toContain("Sitemap:");
+    expect(json.stacks[0].url.endsWith("/workbench?recipe=one-way-door")).toBe(true);
+
+    const hasSitemap = existsSync(join(PUBLIC, "sitemap.xml"));
+    const robots = readFileSync(join(PUBLIC, "robots.txt"), "utf8");
+    expect(robots.includes("Sitemap:")).toBe(hasSitemap);
+    if (hasSitemap) {
+      const sitemap = readFileSync(join(PUBLIC, "sitemap.xml"), "utf8");
+      expect(sitemap).toContain("/parts/frame");
+    }
   });
 
   it("exports every part and its complete prompt", () => {

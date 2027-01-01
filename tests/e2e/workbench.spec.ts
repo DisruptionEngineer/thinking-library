@@ -88,6 +88,12 @@ test.describe("the workbench", () => {
     await expect(
       page.locator(".picker__group-head h3").filter({ hasText: "Loose links" }),
     ).toBeVisible();
+
+    // A recipe that opens on Premortem still receives a situation first.
+    await page.goto("/workbench?recipe=too-good-plan");
+    expect(await page.locator(".wb-item__ports").first().innerText()).toMatch(
+      /in\s+situation\s+→\s+out\s+risks/i,
+    );
   });
 
   test("suggests a route from the brief, then lets the picker add a loose link", async ({
