@@ -66,7 +66,7 @@ export function SiteFooter() {
 
         <div className="site-footer__bottom">
           <p className="mono">
-            © 2026 The Thinking Library · A BuildUseful project
+            © 2026–2027 The Thinking Library · A BuildUseful project
           </p>
           <p className="mono">
             Set in Instrument Serif, Archivo &amp; IBM Plex Mono · No cookies · No tracking

@@ -4,9 +4,10 @@ import { FAMILIES, TYPE_DESCRIPTIONS, TYPE_LABELS, typeList } from "../src/data/
 import { PARTS } from "../src/data/parts";
 import { RECIPES } from "../src/data/stacks";
 import { SPECIMEN } from "../src/data/specimen";
+import { SITE_URL } from "../src/lib/site";
 import { compilePartPrompt, compileStackPrompt } from "../src/lib/stack";
 
-const BASE_URL = (process.env.SITE_URL ?? "").trim().replace(/\/$/, "");
+const BASE_URL = (process.env.SITE_URL ?? SITE_URL).trim().replace(/\/$/, "");
 const url = (path: string) => `${BASE_URL}${path}`;
 const siteLine = BASE_URL
   ? `Canonical URL: ${BASE_URL}`

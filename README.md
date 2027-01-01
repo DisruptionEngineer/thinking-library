@@ -6,6 +6,8 @@ A thinking library, built like a component library: **24 small, typed, reusable 
 
 > A framework tells you what to think about. A part gives you something to do.
 
+**Live:** [the-thinking-library.vercel.app](https://the-thinking-library.vercel.app) · **Readiness:** [READINESS-REVIEW.md](READINESS-REVIEW.md) · **Launch copy:** [docs/linkedin-follow-up.md](docs/linkedin-follow-up.md)
+
 ![The Thinking Library — cover](docs/screenshots/home-desktop.png)
 
 ## The brief, and the two rules
@@ -118,15 +120,16 @@ Playwright uses the bundled Chromium (`npx playwright install chromium` once if 
 - `public/thinking-library.json` — all 24 parts with prompts, five stacks, the specimen, families and types
 - `public/llms.txt` — compact index for language models
 - `public/llms-full.txt` — the whole library as plain text
-- `public/robots.txt` (plus `public/sitemap.xml` when a public origin is configured)
+- `public/sitemap.xml` — all pages and parts
+- `public/robots.txt` — allows crawling and points to the sitemap
 
-By default those exports use **site-relative links** and no sitemap, so nothing ships hard-coded to localhost. Set the public origin before building for absolute canonical links, a sitemap and the sitemap line in robots.txt:
+The public origin defaults to `https://the-thinking-library.vercel.app`; the same value drives canonical links, `og:url`, `og:image`, the exports and the sitemap. For another domain, set it before building:
 
 ```sh
 SITE_URL=https://your-domain.example npm run build
 ```
 
-`vercel.json` (SPA rewrite for Vercel) and `public/_redirects` (Netlify) are included. The production output is a fully static site in `dist/`.
+`vercel.json` carries the SPA rewrite plus `nosniff`, frame-denial, referrer and permissions-policy headers; `public/_redirects` covers Netlify. The production output is a fully static site in `dist/`. The Vercel project is `thinking-library` under `disruptionengineer’s projects` at **https://the-thinking-library.vercel.app/**.
 
 ## How it is built
 

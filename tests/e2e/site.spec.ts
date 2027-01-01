@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { SITE_URL } from "../../src/lib/site";
 
 test.describe("the cover", () => {
   test("loads with the headline, the rule band, and all 24 parts in the catalogue", async ({
@@ -49,6 +50,18 @@ test.describe("the library", () => {
     await expect(page).toHaveURL(/\/parts\/premortem$/);
     await expect(page.locator("h1")).toHaveText("Premortem");
     await expect(page).toHaveTitle(/^Premortem: .* — The Thinking Library$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `${SITE_URL}/parts/premortem`,
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      `${SITE_URL}/parts/premortem`,
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      `${SITE_URL}/og.png`,
+    );
   });
 
   test("filters by job and clears through the URL-backed controls", async ({ page }) => {
@@ -119,7 +132,10 @@ test.describe("stacks and navigation", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: /That page isn’t in the library\./ }),
     ).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
     await page.getByRole("link", { name: /Browse the library/i }).click();
     await expect(page).toHaveURL(/\/library$/);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${SITE_URL}/library`);
   });
 });

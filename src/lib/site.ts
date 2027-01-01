@@ -1,4 +1,5 @@
 export const SITE_NAME = "The Thinking Library";
+export const SITE_URL = "https://the-thinking-library.vercel.app";
 export const SITE_TAGLINE = "A component library for the work of thinking.";
 export const SITE_DESCRIPTION =
   "Twenty-four small, reusable thinking moves—each with a clear input, a clear output, and a prompt that runs anywhere. Frame a decision, widen your options, test the idea, and make the call.";

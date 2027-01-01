@@ -1,16 +1,69 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SITE_DESCRIPTION, SITE_NAME } from "./site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
 
-/** Set the document title and meta description for a page. */
-export function usePageMeta(title?: string, description?: string): void {
+function setMeta(attribute: "name" | "property", key: string, content: string): void {
+  let meta = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.setAttribute(attribute, key);
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute("content", content);
+}
+
+function setCanonical(href: string): void {
+  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement("link");
+    link.setAttribute("rel", "canonical");
+    document.head.appendChild(link);
+  }
+  link.setAttribute("href", href);
+}
+
+/** Set the document title, description, canonical and social metadata for a page. */
+export function usePageMeta(
+  title?: string,
+  description?: string,
+  options?: { noindex?: boolean },
+): void {
+  const noindex = options?.noindex ?? false;
   useEffect(() => {
-    document.title = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Have a second thought.`;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", description ?? SITE_DESCRIPTION);
+    const pageTitle = title
+      ? `${title} — ${SITE_NAME}`
+      : `${SITE_NAME} — Have a second thought.`;
+    const pageDescription = description ?? SITE_DESCRIPTION;
+    document.title = pageTitle;
+    setMeta("name", "description", pageDescription);
+    setMeta("property", "og:title", pageTitle);
+    setMeta("property", "og:description", pageDescription);
+    setMeta("name", "twitter:title", pageTitle);
+    setMeta("name", "twitter:description", pageDescription);
+
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
+    const canonical = `${SITE_URL}${path === "/" ? "/" : path}`;
+    setCanonical(canonical);
+    setMeta("property", "og:url", canonical);
+
+    let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (noindex) {
+      if (!robots) {
+        robots = document.createElement("meta");
+        robots.setAttribute("name", "robots");
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute("content", "noindex");
+    } else {
+      robots?.remove();
+    }
+
     return () => {
       document.title = `${SITE_NAME} — Have a second thought.`;
+      if (noindex) {
+        document.head.querySelector('meta[name="robots"]')?.remove();
+      }
     };
-  }, [title, description]);
+  }, [title, description, noindex]);
 }
 
 /** Copy text to the clipboard with a small execCommand fallback. */

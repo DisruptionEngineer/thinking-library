@@ -3,7 +3,7 @@ import { usePageMeta } from "../lib/hooks";
 import { ArrowRight } from "../components/Icons";
 
 export function NotFound() {
-  usePageMeta("Page not found");
+  usePageMeta("Page not found", undefined, { noindex: true });
   return (
     <main id="main" className="page">
       <div className="wrap">

@@ -3,8 +3,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PARTS } from "../src/data/parts";
 import { RECIPES } from "../src/data/stacks";
+import { SITE_URL } from "../src/lib/site";
 
 const PUBLIC = join(process.cwd(), "public");
+const ORIGIN = (process.env.SITE_URL ?? SITE_URL).replace(/\/$/, "");
 
 describe("the generated public exports", () => {
   it("ships no hard-coded localhost origin", () => {
@@ -15,25 +17,25 @@ describe("the generated public exports", () => {
     }
   });
 
-  it("links consistently whether or not SITE_URL was set", () => {
+  it("uses the production origin for absolute links, sitemap and robots", () => {
     const json = JSON.parse(readFileSync(join(PUBLIC, "thinking-library.json"), "utf8")) as {
       meta: { url: string };
       parts: { url: string }[];
       stacks: { url: string }[];
     };
-    expect(json.meta.url === "/" || /^https?:\/\//.test(json.meta.url)).toBe(true);
+    expect(json.meta.url).toBe(ORIGIN);
     expect(json.parts).toHaveLength(PARTS.length);
-    expect(json.parts[0].url.endsWith("/parts/frame")).toBe(true);
+    expect(json.parts[0].url).toBe(`${ORIGIN}/parts/frame`);
     expect(json.stacks).toHaveLength(RECIPES.length);
-    expect(json.stacks[0].url.endsWith("/workbench?recipe=one-way-door")).toBe(true);
+    expect(json.stacks[0].url).toBe(`${ORIGIN}/workbench?recipe=one-way-door`);
 
-    const hasSitemap = existsSync(join(PUBLIC, "sitemap.xml"));
+    expect(existsSync(join(PUBLIC, "sitemap.xml"))).toBe(true);
+    const sitemap = readFileSync(join(PUBLIC, "sitemap.xml"), "utf8");
+    expect(sitemap).toContain(`<loc>${ORIGIN}/</loc>`);
+    expect(sitemap).toContain(`<loc>${ORIGIN}/parts/frame</loc>`);
+    expect(sitemap).toContain(`<loc>${ORIGIN}/specimen</loc>`);
     const robots = readFileSync(join(PUBLIC, "robots.txt"), "utf8");
-    expect(robots.includes("Sitemap:")).toBe(hasSitemap);
-    if (hasSitemap) {
-      const sitemap = readFileSync(join(PUBLIC, "sitemap.xml"), "utf8");
-      expect(sitemap).toContain("/parts/frame");
-    }
+    expect(robots).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
   });
 
   it("exports every part and its complete prompt", () => {

@@ -1,0 +1,83 @@
+
+> thinking-library@1.0.0 test:e2e
+> playwright test
+
+
+Running 26 tests using 1 worker
+
+(node:59838) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on / (4.5s)
+  ✓   2 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /library (2.0s)
+  ✓   3 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /parts/frame (1.5s)
+  ✓   4 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /stacks (1.8s)
+  ✘   5 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /specimen (2.2s)
+(node:59970) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /about (1.8s)
+  ✓   7 [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /workbench?recipe=one-way-door (2.3s)
+  ✓   8 [chrome] › tests/e2e/a11y.spec.ts:27:3 › accessibility › workbench run, prompt, and record states stay clean (4.6s)
+  ✓   9 [chrome] › tests/e2e/a11y.spec.ts:58:3 › accessibility › the part picker dialog is labelled and accessible (1.9s)
+  ✓  10 [chrome] › tests/e2e/site.spec.ts:4:3 › the cover › loads with the headline, the rule band, and all 24 parts in the catalogue (1.2s)
+  ✓  11 [chrome] › tests/e2e/site.spec.ts:20:3 › the cover › turns a hero brief into a suggested stack in the workbench (1.6s)
+  ✓  12 [chrome] › tests/e2e/site.spec.ts:38:3 › the library › searches, filters, and opens a part (1.4s)
+  ✓  13 [chrome] › tests/e2e/site.spec.ts:54:3 › the library › filters by job and clears through the URL-backed controls (714ms)
+  ✓  14 [chrome] › tests/e2e/site.spec.ts:65:3 › the library › has a useful empty state and a slash shortcut (880ms)
+  ✓  15 [chrome] › tests/e2e/site.spec.ts:83:3 › a part page › shows its spec, copies its prompt, and adds itself to a stack (1.5s)
+  ✓  16 [chrome] › tests/e2e/site.spec.ts:104:3 › stacks and navigation › lists five stacks and opens one in the workbench (906ms)
+  ✓  17 [chrome] › tests/e2e/site.spec.ts:117:3 › stacks and navigation › offers a real 404 route (1.2s)
+  ✓  18 [chrome] › tests/e2e/workbench.spec.ts:4:3 › the workbench › compiles a stack, runs the worksheet, and builds a thinking record (6.0s)
+  ✓  19 [chrome] › tests/e2e/workbench.spec.ts:59:3 › the workbench › house rule 01 stops a 15-second question before suggesting a stack (1.6s)
+  ✓  20 [chrome] › tests/e2e/workbench.spec.ts:76:3 › the workbench › shows the incoming type on each card and flags an end-of-route picker (1.8s)
+  ✓  21 [chrome] › tests/e2e/workbench.spec.ts:99:3 › the workbench › suggests a route from the brief, then lets the picker add a loose link (1.8s)
+  ✓  22 [chrome] › tests/e2e/workbench.spec.ts:126:3 › the workbench › reorders, removes, and starts fresh; loose starts are flagged but runnable (1.2s)
+  ✓  23 [chrome] › tests/e2e/workbench.spec.ts:145:3 › the workbench › copies a share link that restores the brief and stack (2.1s)
+  ✓  24 [chrome] › tests/e2e/workbench.spec.ts:167:3 › the workbench › adds a first part from the picker on a blank workbench (2.1s)
+(node:60358) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [mobile-chrome] › tests/e2e/mobile.spec.ts:14:3 › mobile › no route scrolls sideways at 390px and the menu works (6.7s)
+  ✓  26 [mobile-chrome] › tests/e2e/mobile.spec.ts:55:3 › mobile › a hero brief and a workbench session work at phone width (2.7s)
+
+
+  1) [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /specimen 
+
+    Error: page.evaluate: Execution context was destroyed, most likely because of a navigation
+     Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md
+
+      17 |       await page.goto(route);
+      18 |       await page.waitForTimeout(350);
+    > 19 |       const results = await new AxeBuilder({ page }).analyze();
+         |                       ^
+      20 |       const serious = results.violations.filter(
+      21 |         (violation) => violation.impact === "serious" || violation.impact === "critical",
+      22 |       );
+        at AxeBuilder.analyze (/Users/disruptionengineer/Code/thinking-library/node_modules/@axe-core/playwright/dist/index.mjs:236:13)
+        at /Users/disruptionengineer/Code/thinking-library/tests/e2e/a11y.spec.ts:19:23
+    [cause]: Error: page.evaluate: Execution context was destroyed, most likely because of a navigation
+        at AxeBuilder.axeConfigure (/Users/disruptionengineer/Code/thinking-library/node_modules/@axe-core/playwright/dist/index.mjs:358:43)
+        at AxeBuilder.finishRun (/Users/disruptionengineer/Code/thinking-library/node_modules/@axe-core/playwright/dist/index.mjs:339:41)
+        at AxeBuilder.analyze (/Users/disruptionengineer/Code/thinking-library/node_modules/@axe-core/playwright/dist/index.mjs:234:14)
+        at /Users/disruptionengineer/Code/thinking-library/tests/e2e/a11y.spec.ts:19:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-accessibility-no-seri-975ba--axe-violations-on-specimen-chrome/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/a11y-accessibility-no-seri-975ba--axe-violations-on-specimen-chrome/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/a11y-accessibility-no-seri-975ba--axe-violations-on-specimen-chrome/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/a11y-accessibility-no-seri-975ba--axe-violations-on-specimen-chrome/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/a11y-accessibility-no-seri-975ba--axe-violations-on-specimen-chrome/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chrome] › tests/e2e/a11y.spec.ts:16:5 › accessibility › no serious or critical axe violations on /specimen 
+  25 passed (1.0m)
+EXIT=1

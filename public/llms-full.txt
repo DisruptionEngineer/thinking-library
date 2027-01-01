@@ -2,7 +2,7 @@
 
 > A component library for the work of thinking: 24 small, typed, reusable moves for framing, widening, testing, and deciding.
 
-Links in this file are site-relative; resolve them against the deployed origin.
+Canonical URL: https://the-thinking-library.vercel.app
 
 ## The two rules
 
@@ -115,7 +115,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/frame
+Read it on the site: https://the-thinking-library.vercel.app/parts/frame
 
 ### 02 · Decompose
 
@@ -210,7 +210,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/decompose
+Read it on the site: https://the-thinking-library.vercel.app/parts/decompose
 
 ### 03 · Zoom
 
@@ -305,7 +305,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/zoom
+Read it on the site: https://the-thinking-library.vercel.app/parts/zoom
 
 ### 04 · Backcast
 
@@ -400,7 +400,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/backcast
+Read it on the site: https://the-thinking-library.vercel.app/parts/backcast
 
 ### 05 · Constrain
 
@@ -498,7 +498,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/constrain
+Read it on the site: https://the-thinking-library.vercel.app/parts/constrain
 
 ### 06 · Causal Map
 
@@ -593,7 +593,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/causal-map
+Read it on the site: https://the-thinking-library.vercel.app/parts/causal-map
 
 ## Widen — Get past the first two options
 
@@ -692,7 +692,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/diverge
+Read it on the site: https://the-thinking-library.vercel.app/parts/diverge
 
 ### 08 · Analogy
 
@@ -787,7 +787,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/analogy
+Read it on the site: https://the-thinking-library.vercel.app/parts/analogy
 
 ### 09 · Invert
 
@@ -882,7 +882,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/invert
+Read it on the site: https://the-thinking-library.vercel.app/parts/invert
 
 ### 10 · Subtract
 
@@ -977,7 +977,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/subtract
+Read it on the site: https://the-thinking-library.vercel.app/parts/subtract
 
 ### 11 · What If
 
@@ -1072,7 +1072,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/what-if
+Read it on the site: https://the-thinking-library.vercel.app/parts/what-if
 
 ### 12 · Combine
 
@@ -1167,7 +1167,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/combine
+Read it on the site: https://the-thinking-library.vercel.app/parts/combine
 
 ## Test — Try to break it before reality does
 
@@ -1266,7 +1266,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/premortem
+Read it on the site: https://the-thinking-library.vercel.app/parts/premortem
 
 ### 14 · Steelman
 
@@ -1361,7 +1361,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/steelman
+Read it on the site: https://the-thinking-library.vercel.app/parts/steelman
 
 ### 15 · Base Rate
 
@@ -1456,7 +1456,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/base-rate
+Read it on the site: https://the-thinking-library.vercel.app/parts/base-rate
 
 ### 16 · Falsify
 
@@ -1551,7 +1551,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/falsify
+Read it on the site: https://the-thinking-library.vercel.app/parts/falsify
 
 ### 17 · Second-Order
 
@@ -1649,7 +1649,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/second-order
+Read it on the site: https://the-thinking-library.vercel.app/parts/second-order
 
 ### 18 · Crux
 
@@ -1744,7 +1744,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/crux
+Read it on the site: https://the-thinking-library.vercel.app/parts/crux
 
 ## Decide — Turn thought into a move
 
@@ -1843,7 +1843,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/tradeoff
+Read it on the site: https://the-thinking-library.vercel.app/parts/tradeoff
 
 ### 20 · Reversibility
 
@@ -1938,7 +1938,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/reversibility
+Read it on the site: https://the-thinking-library.vercel.app/parts/reversibility
 
 ### 21 · Smallest Test
 
@@ -2036,7 +2036,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/smallest-test
+Read it on the site: https://the-thinking-library.vercel.app/parts/smallest-test
 
 ### 22 · Say No
 
@@ -2131,7 +2131,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/say-no
+Read it on the site: https://the-thinking-library.vercel.app/parts/say-no
 
 ### 23 · Decide
 
@@ -2226,7 +2226,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/decide
+Read it on the site: https://the-thinking-library.vercel.app/parts/decide
 
 ### 24 · Review
 
@@ -2321,7 +2321,7 @@ WHAT TO AVOID
 Rules: use my words and facts only. Mark anything you assume. Do not flatter me or pad the answer. If something essential is missing, name the assumption and proceed. Keep it under 350 words.
 ```
 
-Read it on the site: /parts/review
+Read it on the site: https://the-thinking-library.vercel.app/parts/review
 
 ## The five stacks
 
@@ -2339,7 +2339,7 @@ Example brief: Should we hire a full-time designer?
 
 Parts: Frame → Reversibility → Invert → Crux → Smallest Test → Decide → Review
 
-Run it: /workbench?recipe=one-way-door
+Run it: https://the-thinking-library.vercel.app/workbench?recipe=one-way-door
 
 ### The Stuck Problem
 
@@ -2355,7 +2355,7 @@ Example brief: Users sign up, then disappear after week one.
 
 Parts: Decompose → Causal Map → Constrain → Diverge → Crux → Smallest Test
 
-Run it: /workbench?recipe=stuck-problem
+Run it: https://the-thinking-library.vercel.app/workbench?recipe=stuck-problem
 
 ### The Too-Good Plan
 
@@ -2371,7 +2371,7 @@ Example brief: We’re launching the new pricing next month.
 
 Parts: Premortem → Crux → Base Rate → Falsify → Decide → Review
 
-Run it: /workbench?recipe=too-good-plan
+Run it: https://the-thinking-library.vercel.app/workbench?recipe=too-good-plan
 
 ### The Clean No
 
@@ -2387,7 +2387,7 @@ Example brief: Our cheapest package eats our week. Should we drop it?
 
 Parts: Frame → Subtract → Tradeoff → Say No → Decide → Review
 
-Run it: /workbench?recipe=clean-no
+Run it: https://the-thinking-library.vercel.app/workbench?recipe=clean-no
 
 ### The Blank Page
 
@@ -2403,7 +2403,7 @@ Example brief: How do we make onboarding feel less like paperwork?
 
 Parts: Frame → Analogy → What If → Diverge → Crux → Smallest Test
 
-Run it: /workbench?recipe=blank-page
+Run it: https://the-thinking-library.vercel.app/workbench?recipe=blank-page
 
 ## Specimen 001 — Should we hire a full-time designer?
 
@@ -2466,7 +2466,7 @@ A four-person studio keeps turning down design work. One partner wants to hire n
 - **The signals:** Design revenue ≥€18k, utilisation ≥60%, partner design hours under 8 a week, and two clients willing to buy again.
 - **The lesson:** On 1 May we’ll ask: did the test actually predict paid demand? If the sprints sold but the work didn’t repeat, the bottleneck wasn’t capacity—it was positioning. If the work repeats and utilisation is still low, our selling was the bottleneck.
 
-Read the full record: /specimen
+Read the full record: https://the-thinking-library.vercel.app/specimen
 
 ---
 
